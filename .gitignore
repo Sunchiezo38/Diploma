@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Envs
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Heavy data and artifacts
+data/
+outputs/cache/
+outputs/renders/
+*.wav
+*.mp3
+*.flac
+*.zip
+*.rar
+*.7z
+*.pkl
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.ckpt
+
+# Temp / logs
+*.log
+tmp/
+temp/
