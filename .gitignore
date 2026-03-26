@@ -38,3 +38,6 @@ outputs/renders/
 *.log
 tmp/
 temp/
+
+.claude/
+*.local.json
