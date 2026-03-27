@@ -1,0 +1,8 @@
+step,A_title,B_title,exit_t_orig,exit_t_new,outro_applied,entry_t_orig,entry_t_new,drop_applied,skip_reason,drop_sec,outro_sec
+1,Tommee Profitt - In The End (Mellen Gi R,Atilla - В самолете.mp3,75.26,75.26,False,21.08,48.92,True,,48.92,221.29
+2,Atilla - В самолете.mp3,commonvoice - Weeping Dryads.mp3,75.93,75.93,False,36.32,36.32,False,,23.45,116.38
+3,commonvoice - Weeping Dryads.mp3,Samus - Together Forever.mp3,62.02,62.02,False,44.95,67.27,True,,67.27,111.99
+4,Samus - Together Forever.mp3,Berner - Miss Me (feat. Wiz Khalifa & St,80.34,80.34,False,30.53,55.61,True,,55.61,102.68
+5,Berner - Miss Me (feat. Wiz Khalifa & St,Mos Elian - Улетаю (feat. Badda Boo).mp3,71.54,71.54,False,38.2,38.2,False,unsafe: drop=81.5 >= next_exit=80.3-8.0,81.46,220.98
+6,Mos Elian - Улетаю (feat. Badda Boo).mp3,JJ - My Life.mp3,80.29,80.29,False,41.63,41.63,False,,12.47,132.96
+7,JJ - My Life.mp3,alt-J - Intro.mp3,78.41,78.41,False,34.02,81.41,True,,81.41,92.69

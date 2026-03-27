@@ -1,0 +1,7 @@
+step,B_path,raw_dwell_sec,body_sec,dwell_pass,too_short_bridge,reason
+1,E:\Диплом\data\self_made\chill\Atilla - В самолете.mp3,27.009,9.51,True,False,ok_defaults
+2,E:\Диплом\data\self_made\chill\commonvoice - Weeping Dryads.mp3,25.704,8.28,True,False,ok_defaults
+3,E:\Диплом\data\self_made\chill\Samus - Together Forever.mp3,13.071,4.07,True,False,adj_post=2.0s
+4,E:\Диплом\data\self_made\chill\Berner - Miss Me (feat. Wiz Khalifa & Styles P).mp3,15.931,6.0,True,False,adj_post=5.9s
+5,E:\Диплом\data\self_made\chill\Mos Elian - Улетаю (feat. Badda Boo).mp3,42.098,25.1,True,False,ok_defaults
+6,E:\Диплом\data\self_made\chill\JJ - My Life.mp3,36.78,18.74,True,False,ok_defaults
