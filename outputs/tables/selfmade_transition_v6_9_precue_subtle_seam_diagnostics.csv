@@ -1,0 +1,13 @@
+seam_type,step,track_path,track_title,orig_position,transition_style,ola_stitch_ms,seam_risk
+trans_b_to_body,1,E:\Диплом\data\self_made\chill\Ma Ria - MORE.mp3,Ma Ria - MORE.mp3,48.247,phrase_fade,10.0,medium
+body_to_trans_a,1,E:\Диплом\data\self_made\chill\Ma Ria - MORE.mp3,Ma Ria - MORE.mp3,53.03,phrase_fade,10.0,medium
+trans_b_to_body,2,E:\Диплом\data\self_made\chill\PHARAOH - Без ключа.mp3,PHARAOH - Без ключа.mp3,53.472,phrase_fade,10.0,high
+body_to_trans_a,2,E:\Диплом\data\self_made\chill\PHARAOH - Без ключа.mp3,PHARAOH - Без ключа.mp3,58.254,phrase_fade,10.0,medium
+trans_b_to_body,3,E:\Диплом\data\self_made\chill\Mantus - Insel.mp3,Mantus - Insel.mp3,56.459,filter_fade,10.0,medium
+body_to_trans_a,3,E:\Диплом\data\self_made\chill\Mantus - Insel.mp3,Mantus - Insel.mp3,69.203,filter_fade,10.0,medium
+trans_b_to_body,4,E:\Диплом\data\self_made\chill\rubchanskii - When You.mp3,rubchanskii - When You.mp3,37.919,filter_fade,10.0,medium
+body_to_trans_a,4,E:\Диплом\data\self_made\chill\rubchanskii - When You.mp3,rubchanskii - When You.mp3,42.557,filter_fade,10.0,medium
+trans_b_to_body,5,E:\Диплом\data\self_made\chill\Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,Tommee Profitt - In The End (Mellen Gi R,45.004,phrase_fade,10.0,medium
+body_to_trans_a,5,E:\Диплом\data\self_made\chill\Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,Tommee Profitt - In The End (Mellen Gi R,70.821,phrase_fade,10.0,medium
+trans_b_to_body,6,E:\Диплом\data\self_made\chill\Atilla - В самолете.mp3,Atilla - В самолете.mp3,29.692,phrase_fade,10.0,medium
+body_to_trans_a,6,E:\Диплом\data\self_made\chill\Atilla - В самолете.mp3,Atilla - В самолете.mp3,71.234,phrase_fade,10.0,medium
