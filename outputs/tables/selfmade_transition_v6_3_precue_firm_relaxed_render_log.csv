@@ -1,0 +1,15 @@
+kind,track,start_orig,end_orig,playback_rate,heard_sec,variant,step,A_title,B_title,transition_style,fade_sec_base,fade_sec_used,eff_pre_roll,post_roll_used,rate_a,rate_b,energy_jump,key_distance,stretch_ratio,cursor_clamped,precue_applied,precue_duck_db,precue_ramp_sec
+intro,7Б - Молодые ветра.mp3,38.22,63.22,1.0,25.05,,,,,,,,,,,,,,,,,,
+transition,,,,,17.0,precue_firm_relaxed,1.0,7Б - Молодые ветра.mp3,slowme - empty.mp3,phrase_fade,4.0,5.0,6.0,6.0,1.0,0.9583,0.011095308489744254,1.0,0.9583333333333333,False,True,-3.0,1.0
+body,slowme - empty.mp3,26.28,74.85,0.9583,50.73,precue_firm_relaxed,,,,,,,,,,,,,,,,,
+transition,,,,,12.0,precue_firm_relaxed,2.0,slowme - empty.mp3,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,filter_fade,3.0,4.0,6.0,2.0,0.9583,0.875,0.017941097455298975,1.0,0.9130434782608696,False,True,-3.0,1.0
+body,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,51.06,54.92,0.875,4.47,precue_firm_relaxed,,,,,,,,,,,,,,,,,
+transition,,,,,12.0,precue_firm_relaxed,3.0,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,Lee Tonya - Тебе.mp3,phrase_fade,4.0,5.0,1.0,6.0,0.875,0.9167,0.028302159424316586,1.0,1.0476190476190477,False,False,0.0,0.0
+transition,,,,,11.0,precue_firm_relaxed,4.0,Lee Tonya - Тебе.mp3,Meimuna - Voyage Voyage.mp3,phrase_fade,4.0,5.0,0.0,6.0,0.9167,0.9167,0.02957966271256763,1.0,1.0,True,False,0.0,0.0
+body,Meimuna - Voyage Voyage.mp3,34.86,71.75,0.9167,40.3,precue_firm_relaxed,,,,,,,,,,,,,,,,,
+transition,,,,,16.0,precue_firm_relaxed,5.0,Meimuna - Voyage Voyage.mp3,KXLLSWXTCH - WASTE.mp3,filter_fade,3.0,4.0,6.0,6.0,0.9167,0.8333,0.01180234927783664,1.0,0.9090909090909092,False,True,-3.0,1.0
+body,KXLLSWXTCH - WASTE.mp3,52.61,62.92,0.8333,12.43,precue_firm_relaxed,,,,,,,,,,,,,,,,,
+transition,,,,,13.0,precue_firm_relaxed,6.0,KXLLSWXTCH - WASTE.mp3,alt-J - Intro.mp3,bass_swap,3.0,5.0,6.0,2.0,0.8333,0.75,0.18239251828187028,0.0,0.9,False,True,-3.0,1.0
+body,alt-J - Intro.mp3,45.93,48.27,0.75,3.18,precue_firm_relaxed,,,,,,,,,,,,,,,,,
+transition,,,,,15.5,precue_firm_relaxed,7.0,alt-J - Intro.mp3,JJ - My Life.mp3,single_phrase_blend,6.0,8.5,1.0,6.0,0.75,0.75,0.018372926526154295,1.0,1.0,False,False,0.0,0.0
+outro,JJ - My Life.mp3,50.93,,0.75,15.0,precue_firm_relaxed,,,,,,,,,,,,,,,,,

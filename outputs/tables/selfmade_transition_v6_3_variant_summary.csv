@@ -1,0 +1,3 @@
+variant,precue_label,continuity,rewind_count,dwell_pass,seam_stitches,n_body,n_precue_applied,precue_steps,style_counts,wav_size_mb,dur_sec
+precue_subtle,duck -1.5dB / 0.5s ramp,PASS,0,5/6,10,5,4,"[1, 2, 5, 6]","{'phrase_fade': 3, 'filter_fade': 2, 'bass_swap': 1, 'single_phrase_blend': 1}",41.7,248.0
+precue_firm_relaxed,duck -3.0dB / 1.0s ramp (score2 >= 0.90),PASS,0,5/6,10,5,4,"[1, 2, 5, 6]","{'phrase_fade': 3, 'filter_fade': 2, 'bass_swap': 1, 'single_phrase_blend': 1}",41.7,248.0
