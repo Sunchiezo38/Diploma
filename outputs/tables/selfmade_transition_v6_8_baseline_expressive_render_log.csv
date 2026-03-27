@@ -1,0 +1,16 @@
+kind,track,start_orig,end_orig,playback_rate,heard_sec,step,A_title,B_title,transition_style,fade_sec_base,fade_sec_used,eff_pre_roll,post_roll_used,rate_a,rate_b,energy_jump,key_distance,score2,cursor_clamped,precue_applied,precue_duck_db
+intro,McEvoy - Wicked Game.mp3,45.95,70.95,1.0,25.05,,,,,,,,,,,,,,,,
+transition,,,,,20.31,1.0,McEvoy - Wicked Game.mp3,Ma Ria - MORE.mp3,single_phrase_blend,6.0,8.5,6.0,5.81,1.0,0.9565,0.01496055937744456,0.0,1.2004,False,False,0.0
+body,Ma Ria - MORE.mp3,49.68,53.03,0.9565,3.55,,,,,,,,,,,,,,,,
+transition,,,,,8.11,2.0,Ma Ria - MORE.mp3,PHARAOH - Без ключа.mp3,phrase_fade,4.0,5.0,1.0,2.11,0.9565,0.9565,0.00370849810431154,2.0,1.0358,False,False,0.0
+body,PHARAOH - Без ключа.mp3,53.47,58.25,0.9565,5.05,,,,,,,,,,,,,,,,
+transition,,,,,11.0,3.0,PHARAOH - Без ключа.mp3,Mantus - Insel.mp3,filter_fade,3.0,4.0,1.0,6.0,0.9565,0.8696,0.012248698002103797,0.0,1.2313,False,False,0.0
+body,Mantus - Insel.mp3,56.46,69.2,0.8696,14.71,,,,,,,,,,,,,,,,
+transition,,,,,16.0,4.0,Mantus - Insel.mp3,rubchanskii - When You.mp3,filter_fade,3.0,4.0,6.0,6.0,0.8696,0.7826,0.13651048711748737,1.0,0.9125,False,False,0.0
+body,rubchanskii - When You.mp3,37.92,42.56,0.7826,5.99,,,,,,,,,,,,,,,,
+transition,,,,,17.0,5.0,rubchanskii - When You.mp3,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,phrase_fade,4.0,5.0,6.0,6.0,0.7826,0.7391,0.022734965968507586,1.0,1.0934,False,False,0.0
+body,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,45.0,70.82,0.7391,35.0,,,,,,,,,,,,,,,,
+transition,,,,,17.0,6.0,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,Atilla - В самолете.mp3,phrase_fade,4.0,5.0,6.0,6.0,0.7391,0.7826,0.0751469057060822,0.0,1.2118,False,False,0.0
+body,Atilla - В самолете.mp3,29.69,71.23,0.7826,53.14,,,,,,,,,,,,,,,,
+transition,,,,,17.0,7.0,Atilla - В самолете.mp3,commonvoice - Weeping Dryads.mp3,phrase_fade,4.0,5.0,6.0,6.0,0.7826,0.7826,0.11495481562295683,2.0,0.9492,False,False,0.0
+outro,commonvoice - Weeping Dryads.mp3,44.92,,0.7826,15.0,,,,,,,,,,,,,,,,
