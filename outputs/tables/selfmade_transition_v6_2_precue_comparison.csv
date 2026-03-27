@@ -1,0 +1,8 @@
+step,A_title,B_title,eff_pre_roll,score2,style,baseline_expressive_precue_applied,baseline_expressive_duck_db,baseline_expressive_duck_ramp_sec,precue_subtle_precue_applied,precue_subtle_duck_db,precue_subtle_duck_ramp_sec,precue_firm_precue_applied,precue_firm_duck_db,precue_firm_duck_ramp_sec,note
+1,7Б - Молодые ветра.mp3,slowme - empty.mp3,6.0,1.1299,phrase_fade,False,0.0,0.0,True,-1.5,0.5,True,-3.0,1.0,ok
+2,slowme - empty.mp3,M4ND4RIN BE4TS PRODUCTION - По,6.0,1.0466,filter_fade,False,0.0,0.0,True,-1.5,0.5,False,0.0,0.0,ok
+3,M4ND4RIN BE4TS PRODUCTION - По,Lee Tonya - Тебе.mp3,1.0,1.1048,phrase_fade,False,0.0,0.0,False,0.0,0.0,False,0.0,0.0,cursor-clamped: precue not applied
+4,Lee Tonya - Тебе.mp3,Meimuna - Voyage Voyage.mp3,0.0,1.0651,phrase_fade,False,0.0,0.0,False,0.0,0.0,False,0.0,0.0,cursor-clamped: precue not applied
+5,Meimuna - Voyage Voyage.mp3,KXLLSWXTCH - WASTE.mp3,6.0,1.0113,filter_fade,False,0.0,0.0,True,-1.5,0.5,False,0.0,0.0,ok
+6,KXLLSWXTCH - WASTE.mp3,alt-J - Intro.mp3,6.0,0.9744,bass_swap,False,0.0,0.0,True,-1.5,0.5,False,0.0,0.0,main candidate: bass_swap+energy_jump=0.182
+7,alt-J - Intro.mp3,JJ - My Life.mp3,1.0,1.2864,single_phrase_blend,False,0.0,0.0,False,0.0,0.0,False,0.0,0.0,cursor-clamped: precue not applied; artistic candidate: single_phrase_blend but clamped

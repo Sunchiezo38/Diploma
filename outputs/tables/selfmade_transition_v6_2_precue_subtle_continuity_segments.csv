@@ -1,0 +1,22 @@
+step,kind,track_path,track_title,original_start_sec,original_end_sec,heard_sec,playback_rate,monotonic_ok,overlap_with_prev_same_track_sec,rewind_sec,gap_from_prev_same_track_sec
+1,intro,E:\Диплом\data\self_made\chill\7Б - Молодые ветра.mp3,7Б - Молодые ветра.mp3,38.219,63.219,25.05,1.0,True,0.0,0.0,0.0
+2,trans_a,E:\Диплом\data\self_made\chill\7Б - Молодые ветра.mp3,7Б - Молодые ветра.mp3,63.219,74.219,11.0,1.0,True,0.0,0.0,0.0
+3,trans_b,E:\Диплом\data\self_made\chill\slowme - empty.mp3,slowme - empty.mp3,15.743,26.285,11.0,0.9583,True,0.0,0.0,0.0
+4,body,E:\Диплом\data\self_made\chill\slowme - empty.mp3,slowme - empty.mp3,26.285,74.846,50.726,0.9583,True,0.0,0.0,0.0
+5,trans_a,E:\Диплом\data\self_made\chill\slowme - empty.mp3,slowme - empty.mp3,74.846,84.43,10.0,0.9583,True,0.0,0.0,0.0
+6,trans_b,E:\Диплом\data\self_made\chill\M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,M4ND4RIN BE4TS PRODUCTION - Поговори с т,45.813,51.063,6.0,0.875,True,0.0,0.0,0.0
+7,body,E:\Диплом\data\self_made\chill\M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,M4ND4RIN BE4TS PRODUCTION - Поговори с т,51.063,54.923,4.469,0.875,True,0.0,0.0,0.0
+8,trans_a,E:\Диплом\data\self_made\chill\M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,M4ND4RIN BE4TS PRODUCTION - Поговори с т,54.923,60.173,6.0,0.875,True,0.0,0.0,0.0
+9,trans_b,E:\Диплом\data\self_made\chill\Lee Tonya - Тебе.mp3,Lee Tonya - Тебе.mp3,42.214,52.297,11.0,0.9167,True,0.0,0.0,0.0
+10,trans_a,E:\Диплом\data\self_made\chill\Lee Tonya - Тебе.mp3,Lee Tonya - Тебе.mp3,52.297,56.881,5.0,0.9167,True,0.0,0.0,0.0
+11,trans_b,E:\Диплом\data\self_made\chill\Meimuna - Voyage Voyage.mp3,Meimuna - Voyage Voyage.mp3,24.776,34.859,11.0,0.9167,True,0.0,0.0,0.0
+12,body,E:\Диплом\data\self_made\chill\Meimuna - Voyage Voyage.mp3,Meimuna - Voyage Voyage.mp3,34.859,71.753,40.303,0.9167,True,0.0,0.0,0.0
+13,trans_a,E:\Диплом\data\self_made\chill\Meimuna - Voyage Voyage.mp3,Meimuna - Voyage Voyage.mp3,71.753,80.919,10.0,0.9167,True,0.0,0.0,0.0
+14,trans_b,E:\Диплом\data\self_made\chill\KXLLSWXTCH - WASTE.mp3,KXLLSWXTCH - WASTE.mp3,44.28,52.614,10.0,0.8333,True,0.0,0.0,0.0
+15,body,E:\Диплом\data\self_made\chill\KXLLSWXTCH - WASTE.mp3,KXLLSWXTCH - WASTE.mp3,52.614,62.918,12.426,0.8333,True,0.0,0.0,0.0
+16,trans_a,E:\Диплом\data\self_made\chill\KXLLSWXTCH - WASTE.mp3,KXLLSWXTCH - WASTE.mp3,62.918,72.085,11.0,0.8333,True,0.0,0.0,0.0
+17,trans_b,E:\Диплом\data\self_made\chill\alt-J - Intro.mp3,alt-J - Intro.mp3,40.681,45.931,7.0,0.75,True,0.0,0.0,0.0
+18,body,E:\Диплом\data\self_made\chill\alt-J - Intro.mp3,alt-J - Intro.mp3,45.931,48.267,3.181,0.75,True,0.0,0.0,0.0
+19,trans_a,E:\Диплом\data\self_made\chill\alt-J - Intro.mp3,alt-J - Intro.mp3,48.267,55.392,9.5,0.75,True,0.0,0.0,0.0
+20,trans_b,E:\Диплом\data\self_made\chill\JJ - My Life.mp3,JJ - My Life.mp3,40.054,50.929,14.5,0.75,True,0.0,0.0,0.0
+21,outro,E:\Диплом\data\self_made\chill\JJ - My Life.mp3,JJ - My Life.mp3,50.929,62.179,15.0,0.75,True,0.0,0.0,0.0

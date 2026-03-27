@@ -1,0 +1,8 @@
+step,variant,A_title,B_title,exit_t,entry_t,cursor_a_before,a_start_clamped,eff_pre_roll,post_roll_used,chosen_style,style_reason,fade_sec_base,fade_sec_used,score2,energy_jump,key_distance,stretch_ratio,precue_applied,precue_duck_db,precue_ramp_sec
+1,precue_firm,7Б - Молодые ветра.mp3,slowme - empty.mp3,69.22,15.74,63.22,63.22,6.0,6.0,phrase_fade,default_score2=1.130_eff_pre=6.0s,4.0,5.0,1.1299,0.0111,1.0,0.9583,True,-3.0,1.0
+2,precue_firm,slowme - empty.mp3,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,80.6,45.81,74.85,74.85,6.0,2.0,filter_fade,stretch_dev=0.131>0.12,3.0,4.0,1.0466,0.0179,1.0,0.913,False,0.0,0.0
+3,precue_firm,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,Lee Tonya - Тебе.mp3,55.8,42.21,54.92,54.92,1.0,6.0,phrase_fade,default_score2=1.105_eff_pre=1.0s,4.0,5.0,1.1048,0.0283,1.0,1.0476,False,0.0,0.0
+4,precue_firm,Lee Tonya - Тебе.mp3,Meimuna - Voyage Voyage.mp3,44.26,24.78,52.3,52.3,0.0,6.0,phrase_fade,very_constrained_eff_pre=0.0s,4.0,5.0,1.0651,0.0296,1.0,1.0,False,0.0,0.0
+5,precue_firm,Meimuna - Voyage Voyage.mp3,KXLLSWXTCH - WASTE.mp3,77.25,44.28,71.75,71.75,6.0,6.0,filter_fade,stretch_dev=0.138>0.12,3.0,4.0,1.0113,0.0118,1.0,0.9091,False,0.0,0.0
+6,precue_firm,KXLLSWXTCH - WASTE.mp3,alt-J - Intro.mp3,67.92,40.68,62.92,62.92,6.0,2.0,bass_swap,same_key_dist=0_energy_jump=0.182>0.10,3.0,5.0,0.9744,0.1824,0.0,0.9,False,0.0,0.0
+7,precue_firm,alt-J - Intro.mp3,JJ - My Life.mp3,49.02,40.05,48.27,48.27,1.0,6.0,single_phrase_blend,score2=1.286_eff_pre=1.0s>=0.8s,6.0,8.5,1.2864,0.0184,1.0,1.0,False,0.0,0.0

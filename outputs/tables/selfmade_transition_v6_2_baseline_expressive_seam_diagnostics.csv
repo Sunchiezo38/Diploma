@@ -1,0 +1,11 @@
+seam_type,step,variant,track_path,track_title,orig_position,transition_style,ola_stitch_ms,seam_risk
+trans_b_to_body,1,baseline_expressive,E:\Диплом\data\self_made\chill\slowme - empty.mp3,slowme - empty.mp3,26.285,phrase_fade,10.0,medium
+body_to_trans_a,1,baseline_expressive,E:\Диплом\data\self_made\chill\slowme - empty.mp3,slowme - empty.mp3,74.846,phrase_fade,10.0,medium
+trans_b_to_body,2,baseline_expressive,E:\Диплом\data\self_made\chill\M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,M4ND4RIN BE4TS PRODUCTION - Поговори с т,51.063,filter_fade,10.0,high
+body_to_trans_a,2,baseline_expressive,E:\Диплом\data\self_made\chill\M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,M4ND4RIN BE4TS PRODUCTION - Поговори с т,54.923,filter_fade,10.0,medium
+trans_b_to_body,4,baseline_expressive,E:\Диплом\data\self_made\chill\Meimuna - Voyage Voyage.mp3,Meimuna - Voyage Voyage.mp3,34.859,phrase_fade,10.0,medium
+body_to_trans_a,4,baseline_expressive,E:\Диплом\data\self_made\chill\Meimuna - Voyage Voyage.mp3,Meimuna - Voyage Voyage.mp3,71.753,phrase_fade,10.0,medium
+trans_b_to_body,5,baseline_expressive,E:\Диплом\data\self_made\chill\KXLLSWXTCH - WASTE.mp3,KXLLSWXTCH - WASTE.mp3,52.614,filter_fade,10.0,medium
+body_to_trans_a,5,baseline_expressive,E:\Диплом\data\self_made\chill\KXLLSWXTCH - WASTE.mp3,KXLLSWXTCH - WASTE.mp3,62.918,filter_fade,10.0,medium
+trans_b_to_body,6,baseline_expressive,E:\Диплом\data\self_made\chill\alt-J - Intro.mp3,alt-J - Intro.mp3,45.931,bass_swap,10.0,high
+body_to_trans_a,6,baseline_expressive,E:\Диплом\data\self_made\chill\alt-J - Intro.mp3,alt-J - Intro.mp3,48.267,bass_swap,10.0,medium
