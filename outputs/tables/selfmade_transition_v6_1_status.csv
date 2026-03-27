@@ -1,0 +1,11 @@
+key,value
+bundle,OK (60/60)
+anchor,OK: [chill] 7Б - Молодые ветра.mp3
+route,"OK (7 transitions, mode=smooth)"
+dwell,OK (5/6 pass)
+csv_shared,OK
+wav_balanced,"OK (41.2 MB, ~245s, continuity=PASS)"
+wav_expressive,"OK (41.7 MB, ~248s, continuity=PASS)"
+wav_bold,"OK (41.8 MB, ~249s, continuity=PASS)"
+comparison,OK
+variant_summary,OK

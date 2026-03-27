@@ -1,0 +1,4 @@
+variant,continuity,rewind_count,dwell_pass,seam_stitches,n_body,style_counts,wav_size_mb,dur_sec,verdict
+balanced,PASS,0,5/6,10,5,"{'phrase_fade': 4, 'filter_fade': 2, 'bass_swap': 1}",41.2,245.0,SAFE
+expressive,PASS,0,5/6,10,5,"{'phrase_fade': 3, 'filter_fade': 2, 'bass_swap': 1, 'single_phrase_blend': 1}",41.7,248.0,EXPRESSIVE
+bold,PASS,0,5/6,10,5,"{'phrase_fade': 3, 'filter_fade': 2, 'bass_swap': 1, 'single_phrase_blend': 1}",41.8,249.0,EXPRESSIVE

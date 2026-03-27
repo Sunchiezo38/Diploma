@@ -1,0 +1,15 @@
+kind,track,start_orig,end_orig,playback_rate,heard_sec,variant,step,A_title,B_title,transition_style,phrase_curve,filter_curve,bass_swap_mode,fade_sec_base,fade_sec_used,eff_pre_roll,post_roll_used,rate_a,rate_b,energy_jump,key_distance,stretch_ratio,cursor_clamped
+intro,7Б - Молодые ветра.mp3,38.22,63.22,1.0,25.05,,,,,,,,,,,,,,,,,,
+transition,,,,,17.5,bold,1.0,7Б - Молодые ветра.mp3,slowme - empty.mp3,phrase_fade,asymmetric_bold,log_extreme,v2_full_control,4.0,5.5,6.0,6.0,1.0,0.9583,0.011095308489744254,1.0,0.9583333333333333,False
+body,slowme - empty.mp3,26.76,74.85,0.9583,50.23,bold,,,,,,,,,,,,,,,,,
+transition,,,,,12.5,bold,2.0,slowme - empty.mp3,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,filter_fade,asymmetric_bold,log_extreme,v2_full_control,3.0,4.5,6.0,2.0,0.9583,0.875,0.017941097455298975,1.0,0.9130434782608696,False
+body,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,51.5,54.92,0.875,3.97,bold,,,,,,,,,,,,,,,,,
+transition,,,,,12.5,bold,3.0,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,Lee Tonya - Тебе.mp3,phrase_fade,asymmetric_bold,log_extreme,v2_full_control,4.0,5.5,1.0,6.0,0.875,0.9167,0.028302159424316586,1.0,1.0476190476190477,False
+transition,,,,,11.5,bold,4.0,Lee Tonya - Тебе.mp3,Meimuna - Voyage Voyage.mp3,phrase_fade,asymmetric_bold,log_extreme,v2_full_control,4.0,5.5,0.0,6.0,0.9167,0.9167,0.02957966271256763,1.0,1.0,True
+body,Meimuna - Voyage Voyage.mp3,35.32,71.75,0.9167,39.8,bold,,,,,,,,,,,,,,,,,
+transition,,,,,16.5,bold,5.0,Meimuna - Voyage Voyage.mp3,KXLLSWXTCH - WASTE.mp3,filter_fade,asymmetric_bold,log_extreme,v2_full_control,3.0,4.5,6.0,6.0,0.9167,0.8333,0.01180234927783664,1.0,0.9090909090909092,False
+body,KXLLSWXTCH - WASTE.mp3,53.03,62.92,0.8333,11.93,bold,,,,,,,,,,,,,,,,,
+transition,,,,,13.5,bold,6.0,KXLLSWXTCH - WASTE.mp3,alt-J - Intro.mp3,bass_swap,asymmetric_bold,log_extreme,v2_full_control,3.0,5.5,6.0,2.0,0.8333,0.75,0.18239251828187028,0.0,0.9,False
+body,alt-J - Intro.mp3,46.31,48.27,0.75,2.68,bold,,,,,,,,,,,,,,,,,
+transition,,,,,16.0,bold,7.0,alt-J - Intro.mp3,JJ - My Life.mp3,single_phrase_blend,asymmetric_bold,log_extreme,v2_full_control,6.0,9.0,1.0,6.0,0.75,0.75,0.018372926526154295,1.0,1.0,False
+outro,JJ - My Life.mp3,51.3,,0.75,15.0,bold,,,,,,,,,,,,,,,,,
