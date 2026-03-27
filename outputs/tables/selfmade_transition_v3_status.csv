@@ -1,0 +1,7 @@
+step,status
+bundle,"OK (60/60, self_made only, cache reused)"
+anchor,OK: [chill] 7Б - Молодые ветра.mp3
+route,"OK (7 transitions, mode=smooth)"
+csv,OK
+wav,"OK (41.1 MB, ~244s)"
+continuity,PASS

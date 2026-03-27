@@ -1,0 +1,40 @@
+section,name,status,detail
+A.paths,PROJECT_ROOT,OK,E:\Диплом_Claude
+A.paths,SOURCE_ROOT,OK,E:\Диплом
+A.paths,DATA_DIR,OK,E:\Диплом\data
+A.paths,LIBRARY_DB,OK,E:\Диплом\data\library.db
+A.paths,SELF_MADE_DIR,OK,E:\Диплом\data\self_made
+A.paths,REGISTRY_DIR,OK,E:\Диплом\data\registry
+A.paths,SOURCE_NB_DIR,OK,E:\Диплом\notebooks
+B.dirs,outputs,OK,exists + writable
+B.dirs,outputs\cache,OK,exists + writable
+B.dirs,outputs\renders,OK,exists + writable
+B.dirs,outputs\tables,OK,exists + writable
+B.dirs,reports,OK,exists + writable
+B.dirs,docs,OK,exists + writable
+C.imports,dj_route.config,OK,
+C.imports,dj_route.presets,OK,
+C.imports,dj_route.schemas,OK,
+C.imports,dj_route.outputs,OK,
+C.imports,dj_route.context,OK,
+C.imports,dj_route.anchors,OK,
+C.imports,dj_route.bootstrap,OK,
+C.imports,dj_route.structure,OK,
+D.bootstrap,RegistryBootstrapConfig import,OK,
+D.bootstrap,db_relative value,OK,E:\Диплом\data\library.db
+D.bootstrap,db_relative is_absolute,OK,True
+D.bootstrap,db_relative exists,OK,E:\Диплом\data\library.db
+D.bootstrap,resolve_registry_paths(PROJECT_ROOT),OK,db=E:\Диплом\data\library.db
+E.structure,StructureService init,OK,"cfg keys=['sr', 'hop', 'n_fft', 'intro_frac']…"
+E.structure,cache dirs created,OK,"struct=True, vocal=True"
+E.structure,"_safe_cosine([1,0,0],[1,0,0])",OK,1.0
+E.structure,"_safe_cosine(zeros,…)",OK,0.0
+E.structure,"_norm01([0,5,10])",OK,"[0.0, 0.5, 1.0]"
+E.structure,choose_transition_policy_v2 (normal),OK,"short_xfade, fade=2.8"
+E.structure,choose_transition_policy_v2 (high vocal),OK,"cut, fade=0.15"
+F.env,python,OK,3.8.16
+F.env,numpy,OK,1.24.4
+F.env,pandas,OK,2.0.3
+F.env,librosa,OK,0.11.0
+F.env,scipy,OK,1.10.1
+F.env,soundfile,OK,0.13.1

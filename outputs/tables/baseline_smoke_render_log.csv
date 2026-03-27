@@ -1,0 +1,10 @@
+kind,track,start_orig,end_orig,playback_rate,heard_sec,step,A_title,B_title,transition_type,fade_sec,rate_a,rate_b,energy_jump,key_distance,stretch_ratio
+intro,8.ALW042_PeterClamat_DaheimundUnterwegs_Captain_Khorgh.excerpt40.mp3,1.0109748840332031,11.010974884033203,1.0,10.05,,,,,,,,,,
+transition,,,,,25.0,1.0,8.ALW042_PeterClamat_DaheimundUnterwegs_Captain_Khorgh.excerpt40.mp3,[DigitalDiamonds040L]_03_Trilingo_-_Kalix.excerpt40.mp3,micro_xfade,1.0,1.0,0.9545454545454546,0.05883988186626813,0.0,0.9545454545454546
+transition,,,,,25.2,2.0,[DigitalDiamonds040L]_03_Trilingo_-_Kalix.excerpt40.mp3,[DigitalDiamonds030L]_09_Quite-K_-_Vasya_Exhale_(Alic_Remix).excerpt40.mp3,micro_xfade,1.2,0.9545454545454546,0.9090909090909091,0.014018424525026142,0.0,0.9523809523809523
+transition,,,,,28.2,3.0,[DigitalDiamonds030L]_09_Quite-K_-_Vasya_Exhale_(Alic_Remix).excerpt40.mp3,[DigitalDiamonds030L]_02_Mammal_Footwork_-_Feathers.excerpt40.mp3,short_xfade,4.2,0.9090909090909091,0.9090909090909091,0.014942720363471041,1.0,1.0
+transition,,,,,28.2,4.0,[DigitalDiamonds030L]_02_Mammal_Footwork_-_Feathers.excerpt40.mp3,brq101_nico_grubert_-_echoes_-_04_limbo_chicks.excerpt40.mp3,short_xfade,4.2,0.9090909090909091,0.9090909090909091,0.007803251536543926,0.0,1.0
+transition,,,,,25.2,5.0,brq101_nico_grubert_-_echoes_-_04_limbo_chicks.excerpt40.mp3,1.ALW042_PeterClamat_DaheimundUnterwegs_ChristmasTimer.excerpt40.mp3,micro_xfade,1.2,0.9090909090909091,0.9545454545454546,0.015613327260440884,0.0,1.05
+transition,,,,,28.2,6.0,1.ALW042_PeterClamat_DaheimundUnterwegs_ChristmasTimer.excerpt40.mp3,[DigitalDiamonds030L]_08_Possessed_By_Food_-_Meta.excerpt40.mp3,short_xfade,4.2,0.9545454545454546,0.9545454545454546,0.010034026471885216,1.0,1.0
+transition,,,,,28.2,7.0,[DigitalDiamonds030L]_08_Possessed_By_Food_-_Meta.excerpt40.mp3,[DigitalDiamonds033]_A2_Trilingo_-_Mateo.excerpt40.mp3,short_xfade,4.2,0.9545454545454546,0.9545454545454546,0.02464619775616495,1.0,1.0
+outro,[DigitalDiamonds033]_A2_Trilingo_-_Mateo.excerpt40.mp3,36.601756529374555,,0.9545454545454546,10.0,,,,,,,,,,

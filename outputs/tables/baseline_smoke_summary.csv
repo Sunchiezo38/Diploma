@@ -1,0 +1,2 @@
+name,steps,mean_score2,mean_base_sim,mean_energy_jump,mean_key_distance,mean_stretch_dev,mean_timbre_sim,mean_chroma_sim,mean_boundary_bonus,chill_count_as_target,dance_count_as_target,elec_count_as_target,energy_count_as_target,route_mode
+selected_anchor_route,7,1.2942536559531217,0.9697571396827698,0.02084254711140004,0.42857142857142855,0.0296989788059047,0.9553794264793396,0.9121887683868408,0.5894118752330542,0,0,0,0,smooth

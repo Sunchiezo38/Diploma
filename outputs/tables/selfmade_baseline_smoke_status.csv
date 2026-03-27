@@ -1,0 +1,8 @@
+step,status
+precheck,OK (465/799 файлов доступны)
+bundle,"OK (60/60 треков, self_made only)"
+anchor,OK: [chill] 7Б - Молодые ветра.mp3
+route,"OK (7 переходов, mode=smooth)"
+csv,OK
+diag,OK: all route tracks are self_made
+wav,"OK (33.5 MB, ~199s)"

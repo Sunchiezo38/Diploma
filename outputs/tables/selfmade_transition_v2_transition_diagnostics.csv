@@ -1,0 +1,8 @@
+step,A_title,B_title,exit_t,entry_t,old_transition_type,old_fade_sec,new_transition_type,new_fade_sec,reason,vocal_risk,stretch_ratio,key_distance,energy_jump,score2,chroma_sim
+1,7Б - Молодые ветра.mp3,slowme - empty.mp3,69.22,15.74,micro_xfade,1.0,short_xfade,4.0,default_smooth,True,0.9583,1.0,0.0111,1.1299,0.8706
+2,slowme - empty.mp3,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,80.6,45.81,micro_xfade,1.0,micro_xfade,3.0,tempo_mismatch_12pct,True,0.913,1.0,0.0179,1.0466,0.6903
+3,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,Lee Tonya - Тебе.mp3,55.8,42.21,micro_xfade,1.0,short_xfade,4.0,default_smooth,True,1.0476,1.0,0.0283,1.1048,0.8961
+4,Lee Tonya - Тебе.mp3,Meimuna - Voyage Voyage.mp3,44.26,24.78,short_xfade,4.2,short_xfade,4.0,default_smooth,True,1.0,1.0,0.0296,1.0651,0.7547
+5,Meimuna - Voyage Voyage.mp3,KXLLSWXTCH - WASTE.mp3,77.25,44.28,micro_xfade,1.0,micro_xfade,3.0,tempo_mismatch_12pct,True,0.9091,1.0,0.0118,1.0113,0.6635
+6,KXLLSWXTCH - WASTE.mp3,alt-J - Intro.mp3,67.92,40.68,cut,0.2,micro_xfade,3.0,tempo_mismatch_12pct,True,0.9,0.0,0.1824,0.9744,0.8448
+7,alt-J - Intro.mp3,JJ - My Life.mp3,49.02,40.05,short_xfade,4.2,long_xfade,6.0,high_score_smooth,True,1.0,1.0,0.0184,1.2864,0.8634

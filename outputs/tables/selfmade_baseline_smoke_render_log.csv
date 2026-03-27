@@ -1,0 +1,10 @@
+kind,track,start_orig,end_orig,playback_rate,heard_sec,step,A_title,B_title,transition_type,fade_sec,rate_a,rate_b,energy_jump,key_distance,stretch_ratio
+intro,7Б - Молодые ветра.mp3,0.0,5.089885711669922,1.0,5.14,,,,,,,,,,
+transition,,,,,25.2,1.0,7Б - Молодые ветра.mp3,McEvoy - Wicked Game.mp3,micro_xfade,1.2,1.0,0.9583333333333333,0.011188628387901236,0.0,0.9583333333333333
+transition,,,,,25.0,2.0,McEvoy - Wicked Game.mp3,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,micro_xfade,1.0,0.9583333333333333,0.9166666666666665,0.01949315832538964,2.0,0.9565217391304347
+transition,,,,,28.2,3.0,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,Meimuna - Voyage Voyage.mp3,short_xfade,4.2,0.9166666666666665,0.9166666666666665,0.03157652195229959,0.0,1.0
+transition,,,,,24.2,4.0,Meimuna - Voyage Voyage.mp3,BATO - Many Lies.mp3,cut,0.2,0.9166666666666665,0.8333333333333333,0.08616141534985693,0.0,0.9090909090909092
+transition,,,,,28.2,5.0,BATO - Many Lies.mp3,AFELIA - Глупо.mp3,short_xfade,4.2,0.8333333333333333,0.8333333333333333,0.00804016190157651,0.0,1.0
+transition,,,,,25.0,6.0,AFELIA - Глупо.mp3,Dan Korshunov - На Заре (Phonk Remix).mp3,micro_xfade,1.0,0.8333333333333333,0.9166666666666665,0.0017309296654851318,0.0,1.0999999999999999
+transition,,,,,28.2,7.0,Dan Korshunov - На Заре (Phonk Remix).mp3,ROMANTICA - CRIMEWAVE.mp3,short_xfade,4.2,0.9166666666666665,0.9166666666666665,0.016068460132057524,2.0,1.0
+outro,ROMANTICA - CRIMEWAVE.mp3,44.20453643798828,,0.9166666666666665,10.0,,,,,,,,,,

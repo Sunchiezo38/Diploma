@@ -1,0 +1,13 @@
+kind,track,start_orig,end_orig,playback_rate,heard_sec,step,A_title,B_title,transition_type,fade_sec,eff_pre_roll,rate_a,rate_b,energy_jump,key_distance,stretch_ratio,cursor_clamped
+intro,7Б - Молодые ветра.mp3,38.22,63.22,1.0,25.05,,,,,,,,,,,,
+transition,,,,,16.0,1.0,7Б - Молодые ветра.mp3,slowme - empty.mp3,short_xfade,4.0,6.0,1.0,0.9583,0.011095308489744254,1.0,0.9583333333333333,False
+body,slowme - empty.mp3,25.33,74.85,0.9583,51.73,,,,,,,,,,,,
+transition,,,,,15.0,2.0,slowme - empty.mp3,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,micro_xfade,3.0,6.0,0.9583,0.875,0.017941097455298975,1.0,0.9130434782608696,False
+transition,,,,,12.41,3.0,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,Lee Tonya - Тебе.mp3,short_xfade,4.0,2.41,0.875,0.9167,0.028302159424316586,1.0,1.0476190476190477,True
+transition,,,,,10.0,4.0,Lee Tonya - Тебе.mp3,Meimuna - Voyage Voyage.mp3,short_xfade,4.0,0.0,0.9167,0.9167,0.02957966271256763,1.0,1.0,True
+body,Meimuna - Voyage Voyage.mp3,33.94,71.75,0.9167,41.3,,,,,,,,,,,,
+transition,,,,,15.0,5.0,Meimuna - Voyage Voyage.mp3,KXLLSWXTCH - WASTE.mp3,micro_xfade,3.0,6.0,0.9167,0.8333,0.01180234927783664,1.0,0.9090909090909092,False
+body,KXLLSWXTCH - WASTE.mp3,51.78,62.92,0.8333,13.43,,,,,,,,,,,,
+transition,,,,,15.0,6.0,KXLLSWXTCH - WASTE.mp3,alt-J - Intro.mp3,micro_xfade,3.0,6.0,0.8333,0.75,0.18239251828187028,0.0,0.9,False
+transition,,,,,14.11,7.0,alt-J - Intro.mp3,JJ - My Life.mp3,long_xfade,6.0,2.11,0.75,0.75,0.018372926526154295,1.0,1.0,True
+outro,JJ - My Life.mp3,49.05,,0.75,15.0,,,,,,,,,,,,
