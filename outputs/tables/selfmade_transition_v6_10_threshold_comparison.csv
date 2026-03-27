@@ -1,0 +1,5 @@
+threshold,label,vocal_risk_steps,total_steps,downgrade_count,affected_styles,note
+0.6,v6.9 baseline,7,7,1,step1:single_phrase_blend->phrase_fade,все треки corpus vocal_risk
+0.75,hr>0.75,7,7,1,step1:single_phrase_blend->phrase_fade,"100% треков vocal_risk, 1 dg"
+0.8,hr>0.80,5,7,1,step1:single_phrase_blend->phrase_fade,"71% треков vocal_risk, 1 dg"
+0.85,hr>0.85,5,7,1,step1:single_phrase_blend->phrase_fade,"71% треков vocal_risk, 1 dg"
