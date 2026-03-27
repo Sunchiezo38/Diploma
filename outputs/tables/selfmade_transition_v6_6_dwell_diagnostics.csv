@@ -1,0 +1,7 @@
+step,track_title,track_path,entry_t,next_exit_t,raw_dwell_sec,body_sec_default,body_sec,post_roll_used,pre_roll_next_used,bridge_only_track,unavoidable,too_short_bridge,min_dwell_target_sec,dwell_pass,reason
+1,slowme - empty.mp3,E:\Диплом\data\self_made\chill\slowme - empty.mp3,15.743,80.596,64.853,51.67,51.67,6.0,6.0,False,False,False,4.0,True,ok_with_defaults
+2,M4ND4RIN BE4TS PRODUCTION - Поговори с т,E:\Диплом\data\self_made\chill\M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,45.813,55.798,9.985,0.0,5.41,2.0,1.0,False,False,False,4.0,True,adjusted_post=2.0s_pre=1.0s
+3,Lee Tonya - Тебе.mp3,E:\Диплом\data\self_made\chill\Lee Tonya - Тебе.mp3,42.214,44.257,2.043,0.0,0.0,2.0,1.0,True,True,True,4.0,False,too_short_bridge_raw_dwell=2.04s
+4,Meimuna - Voyage Voyage.mp3,E:\Диплом\data\self_made\chill\Meimuna - Voyage Voyage.mp3,24.776,77.253,52.477,41.25,41.25,6.0,6.0,False,False,False,4.0,True,ok_with_defaults
+5,KXLLSWXTCH - WASTE.mp3,E:\Диплом\data\self_made\chill\KXLLSWXTCH - WASTE.mp3,44.28,67.918,23.638,13.37,13.37,6.0,6.0,False,False,False,4.0,True,ok_with_defaults
+6,alt-J - Intro.mp3,E:\Диплом\data\self_made\chill\alt-J - Intro.mp3,40.681,49.017,8.336,0.0,5.11,2.0,1.0,False,False,False,4.0,True,adjusted_post=2.0s_pre=1.0s

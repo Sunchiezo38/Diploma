@@ -1,0 +1,8 @@
+step,A_title,B_title,exit_t,entry_t,cursor_a_before,a_start_clamped,eff_pre_roll,post_roll_used,chosen_style,fade_sec_used,score2,precue_applied,precue_duck_db
+1,7Б - Молодые ветра.mp3,slowme - empty.mp3,69.22,15.74,63.22,63.22,6.0,6.0,phrase_fade,5.0,1.1299,True,-1.5
+2,slowme - empty.mp3,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,80.6,45.81,74.85,74.85,6.0,2.0,filter_fade,4.0,1.0466,True,-1.5
+3,M4ND4RIN BE4TS PRODUCTION - Поговори с тишиной.mp3,Lee Tonya - Тебе.mp3,55.8,42.21,54.92,54.92,1.0,2.0,phrase_fade,5.0,1.1048,False,0.0
+4,Lee Tonya - Тебе.mp3,Meimuna - Voyage Voyage.mp3,44.26,24.78,48.63,48.63,0.0,6.0,phrase_fade,5.0,1.0651,False,0.0
+5,Meimuna - Voyage Voyage.mp3,KXLLSWXTCH - WASTE.mp3,77.25,44.28,71.75,71.75,6.0,6.0,filter_fade,4.0,1.0113,True,-1.5
+6,KXLLSWXTCH - WASTE.mp3,alt-J - Intro.mp3,67.92,40.68,62.92,62.92,6.0,2.0,bass_swap,5.0,0.9744,True,-1.5
+7,alt-J - Intro.mp3,JJ - My Life.mp3,49.02,40.05,48.27,48.27,1.0,6.0,single_phrase_blend,8.5,1.2864,False,0.0
