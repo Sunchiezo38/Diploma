@@ -1,0 +1,99 @@
+step,A_title,B_title,exit_t,entry_t,cursor_a_before,ideal_a_start,a_start,eff_pre,pre_roll_used,post_roll_used,style,fade_sec,cursor_clamped,precue_eligible,harmonic_ratio_a,vocal_risk,seed,anchor_title
+1,McEvoy - Wicked Game.mp3,Ma Ria - MORE.mp3,76.95,35.99,70.951,70.951,70.951,6.0,6.0,5.81,phrase_fade,7.0,False,True,0.8923,True,43,McEvoy - Wicked Game.mp3
+2,Ma Ria - MORE.mp3,PHARAOH - Без ключа.mp3,53.99,46.67,53.03,53.03,53.03,1.0,1.0,2.11,phrase_fade,5.0,False,False,0.8576,True,43,McEvoy - Wicked Game.mp3
+3,PHARAOH - Без ключа.mp3,Mantus - Insel.mp3,59.21,47.76,58.254,58.254,58.254,1.0,1.0,6.0,filter_fade,3.0,False,False,0.7628,False,43,McEvoy - Wicked Game.mp3
+4,Mantus - Insel.mp3,rubchanskii - When You.mp3,74.42,30.09,69.203,69.203,69.203,6.0,6.0,6.0,filter_fade,4.0,False,True,0.8619,True,43,McEvoy - Wicked Game.mp3
+5,rubchanskii - When You.mp3,Tommee Profitt - In The End (Mellen,47.25,36.87,42.557,42.557,42.557,6.0,6.0,6.0,phrase_fade,6.0,False,True,0.7593,False,43,McEvoy - Wicked Game.mp3
+6,Tommee Profitt - In The End (Mellen,Atilla - В самолете.mp3,75.26,21.08,70.821,70.821,70.821,6.0,6.0,6.0,phrase_fade,5.0,False,True,0.8756,True,43,McEvoy - Wicked Game.mp3
+7,Atilla - В самолете.mp3,commonvoice - Weeping Dryads.mp3,75.93,36.32,71.234,71.234,71.234,6.0,6.0,6.0,phrase_fade,5.0,False,True,0.8822,True,43,McEvoy - Wicked Game.mp3
+1,commonvoice - Weeping Dryads.mp3,Samus - Together Forever.mp3,62.02,44.95,56.021,56.021,56.021,6.0,6.0,6.0,phrase_fade,4.0,False,True,0.9016,True,44,commonvoice - Weeping Dryads.mp3
+2,Samus - Together Forever.mp3,Berner - Miss Me (feat. Wiz Khalifa,80.34,30.53,74.674,74.674,74.674,6.0,6.0,6.0,filter_fade,4.0,False,True,0.9038,True,44,commonvoice - Weeping Dryads.mp3
+3,Berner - Miss Me (feat. Wiz Khalifa,Mos Elian - Улетаю (feat. Badda Boo,71.54,38.2,66.207,66.207,66.207,6.0,6.0,6.0,phrase_fade,4.0,False,True,0.7058,False,44,commonvoice - Weeping Dryads.mp3
+4,Mos Elian - Улетаю (feat. Badda Boo,JJ - My Life.mp3,80.29,41.63,74.628,74.628,74.628,6.0,6.0,6.0,filter_fade,4.0,False,True,0.9156,True,44,commonvoice - Weeping Dryads.mp3
+5,JJ - My Life.mp3,alt-J - Intro.mp3,78.41,34.02,72.414,72.414,72.414,6.0,6.0,6.0,phrase_fade,4.0,False,True,0.957,True,44,commonvoice - Weeping Dryads.mp3
+6,alt-J - Intro.mp3,KXLLSWXTCH - WASTE.mp3,60.7,46.11,54.697,54.697,54.697,6.0,6.0,2.0,filter_fade,3.0,False,True,0.8265,False,44,commonvoice - Weeping Dryads.mp3
+7,KXLLSWXTCH - WASTE.mp3,BATO - Many Lies.mp3,51.57,36.9,51.67,50.46,51.67,0.0,1.0,6.0,phrase_fade,1.25,True,False,0.88,True,44,commonvoice - Weeping Dryads.mp3
+1,Aortaa - Sippin (Original Mix).mp3,callmeownslayer - В глубинке метели,62.11,46.37,56.113,56.113,56.113,6.0,6.0,6.0,filter_fade,4.0,False,True,0.9404,True,45,Aortaa - Sippin (Original Mix).mp3
+2,callmeownslayer - В глубинке метели,COMEDOZ - Ямайка (Remix).mp3,66.92,31.83,61.491,61.491,61.491,6.0,6.0,6.0,phrase_fade,4.0,False,True,0.825,False,45,Aortaa - Sippin (Original Mix).mp3
+3,COMEDOZ - Ямайка (Remix).mp3,Grey Killer - Cosmic River.mp3,53.8,28.4,48.372,48.372,48.372,6.0,6.0,6.0,phrase_fade,4.0,False,True,0.8467,False,45,Aortaa - Sippin (Original Mix).mp3
+4,Grey Killer - Cosmic River.mp3,BATO - Many Lies.mp3,47.25,38.82,41.824,41.824,41.824,6.0,6.0,6.0,filter_fade,3.0,False,True,0.7435,False,45,Aortaa - Sippin (Original Mix).mp3
+5,BATO - Many Lies.mp3,ROMANTICA - CRIMEWAVE.mp3,73.33,29.54,67.329,67.329,67.329,6.0,6.0,6.0,single_phrase_blend,5.5,False,True,0.7454,False,45,Aortaa - Sippin (Original Mix).mp3
+6,ROMANTICA - CRIMEWAVE.mp3,Dan Korshunov - На Заре (Phonk Remi,56.68,38.15,50.394,50.394,50.394,6.0,6.0,5.94,phrase_fade,4.0,False,True,0.6559,False,45,Aortaa - Sippin (Original Mix).mp3
+7,Dan Korshunov - На Заре (Phonk Remi,AFELIA - Глупо.mp3,54.85,24.75,53.798,53.798,53.798,1.0,1.0,6.0,filter_fade,3.0,False,False,0.7582,False,45,Aortaa - Sippin (Original Mix).mp3
+1,Mantus - Insel.mp3,PHARAOH - Без ключа.mp3,63.0,32.09,56.996,56.996,56.996,6.0,6.0,6.0,filter_fade,4.0,False,True,0.8619,True,46,Mantus - Insel.mp3
+2,PHARAOH - Без ключа.mp3,Space Men - Space Melody (Sunset Ch,63.37,46.56,56.767,56.767,56.767,6.0,6.0,2.0,phrase_fade,6.0,False,True,0.7628,False,46,Mantus - Insel.mp3
+3,Space Men - Space Melody (Sunset Ch,T-Fest - Разбуди меня.mp3,54.54,25.57,55.356,53.444,55.356,0.0,1.0,6.0,phrase_fade,3.0,True,False,0.7413,False,46,Mantus - Insel.mp3
+4,T-Fest - Разбуди меня.mp3,callmeownslayer - В глубинке метели,67.78,46.37,61.779,61.779,61.779,6.0,6.0,6.0,phrase_fade,7.0,False,True,0.8559,True,46,Mantus - Insel.mp3
+5,callmeownslayer - В глубинке метели,COMEDOZ - Ямайка (Remix).mp3,66.92,31.83,65.97,65.97,65.97,1.0,1.0,6.0,phrase_fade,6.0,False,False,0.825,False,46,Mantus - Insel.mp3
+6,COMEDOZ - Ямайка (Remix).mp3,Grey Killer - Cosmic River.mp3,53.8,28.4,48.101,48.101,48.101,6.0,6.0,6.0,phrase_fade,6.0,False,True,0.8467,False,46,Mantus - Insel.mp3
+7,Grey Killer - Cosmic River.mp3,BATO - Many Lies.mp3,47.25,38.82,46.303,46.303,46.303,1.0,1.0,6.0,filter_fade,3.0,False,False,0.7435,False,46,Mantus - Insel.mp3
+1,Post Malone - Sunflower (Spider-Man,Lil Sleep - 2 Faced (feat. $LICK).m,75.09,45.4,69.093,69.093,69.093,6.0,6.0,2.0,phrase_fade,6.0,False,True,0.6261,False,47,Post Malone - Sunflower (Spider-Man- Into the Spider-Verse).mp3
+2,Lil Sleep - 2 Faced (feat. $LICK).m,DJ Sashok - Ляляля(slowed).mp3,42.72,43.26,53.395,41.725,53.395,0.0,1.0,6.0,phrase_fade,5.0,True,False,0.9338,True,47,Post Malone - Sunflower (Spider-Man- Into the Spider-Verse).mp3
+1,Jay Sean - Ride It.mp3,Kamro - Voyage Enigma (Slowed + Rev,56.63,42.33,50.633,50.633,50.633,6.0,6.0,6.0,phrase_fade,6.0,False,True,0.766,False,48,Jay Sean - Ride It.mp3
+2,Kamro - Voyage Enigma (Slowed + Rev,NBSPLV - Midsummer.mp3,78.88,47.62,72.45,72.45,72.45,6.0,6.0,4.64,phrase_fade,6.0,False,True,0.7669,False,48,Jay Sean - Ride It.mp3
+3,NBSPLV - Midsummer.mp3,Slow Stantion - Enigmatic.mp3,66.64,40.77,65.498,65.498,65.498,1.0,1.0,6.0,phrase_fade,6.0,False,False,0.8059,False,48,Jay Sean - Ride It.mp3
+4,Slow Stantion - Enigmatic.mp3,NBSPLV - Operose.mp3,78.27,38.59,71.417,71.417,71.417,6.0,6.0,3.54,phrase_fade,6.0,False,True,0.8433,False,48,Jay Sean - Ride It.mp3
+5,NBSPLV - Operose.mp3,Bebe - Siempre Me Quedará.mp3,56.35,47.32,55.212,55.212,55.212,1.0,1.0,6.0,bass_swap,7.0,False,False,0.8267,False,48,Jay Sean - Ride It.mp3
+6,Bebe - Siempre Me Quedará.mp3,KAIY - Цена риска.mp3,73.82,40.05,66.531,66.531,66.531,6.0,6.0,2.0,bass_swap,7.0,False,True,0.7778,False,48,Jay Sean - Ride It.mp3
+7,KAIY - Цена риска.mp3,alt-J - Intro.mp3,51.66,32.35,51.626,50.379,51.626,0.03,1.0,6.0,phrase_fade,5.0,True,False,0.9191,True,48,Jay Sean - Ride It.mp3
+1,Gruppa Skryptonite - Берегом.mp3,ALBLAK 52 - Спокойной ночи.mp3,66.29,33.99,60.293,60.293,60.293,6.0,6.0,6.0,phrase_fade,4.0,False,True,0.8521,True,49,Gruppa Skryptonite - Берегом.mp3
+2,ALBLAK 52 - Спокойной ночи.mp3,Mos Elian - Улетаю (feat. Badda Boo,80.32,46.0,74.634,74.634,74.634,6.0,6.0,6.0,filter_fade,1.25,False,True,0.8718,True,49,Gruppa Skryptonite - Берегом.mp3
+3,Mos Elian - Улетаю (feat. Badda Boo,JJ - My Life.mp3,80.29,41.63,74.926,74.926,74.926,6.0,6.0,6.0,filter_fade,4.0,False,True,0.9156,True,49,Gruppa Skryptonite - Берегом.mp3
+4,JJ - My Life.mp3,alt-J - Intro.mp3,78.41,34.02,72.73,72.73,72.73,6.0,6.0,6.0,phrase_fade,4.0,False,True,0.957,True,49,Gruppa Skryptonite - Берегом.mp3
+5,alt-J - Intro.mp3,KXLLSWXTCH - WASTE.mp3,60.7,46.11,55.013,55.013,55.013,6.0,6.0,6.0,filter_fade,3.0,False,True,0.8265,False,49,Gruppa Skryptonite - Берегом.mp3
+6,KXLLSWXTCH - WASTE.mp3,BATO - Many Lies.mp3,51.57,36.9,55.589,45.256,55.589,0.0,6.0,6.0,phrase_fade,1.25,True,False,0.88,True,49,Gruppa Skryptonite - Берегом.mp3
+7,BATO - Many Lies.mp3,Grey Killer - Cosmic River.mp3,77.14,38.68,70.505,70.505,70.505,6.0,6.0,6.0,filter_fade,3.0,False,True,0.7454,False,49,Gruppa Skryptonite - Берегом.mp3
+1,AFELIA - Глупо.mp3,Dan Korshunov - На Заре (Phonk Remi,63.51,25.61,57.507,57.507,57.507,6.0,6.0,6.0,filter_fade,3.0,False,True,0.8156,False,50,AFELIA - Глупо.mp3
+2,Dan Korshunov - На Заре (Phonk Remi,Max Detal' - Trip.mp3,42.31,45.14,41.207,41.207,41.207,1.0,1.0,2.0,filter_fade,3.0,False,False,0.7582,False,50,AFELIA - Глупо.mp3
+3,Max Detal' - Trip.mp3,commonvoice - Weeping Dryads.mp3,45.14,43.17,50.14,44.14,50.14,0.0,1.0,6.0,phrase_fade,4.0,True,False,0.8551,True,50,AFELIA - Глупо.mp3
+4,commonvoice - Weeping Dryads.mp3,Samus - Together Forever.mp3,62.02,44.95,56.621,56.621,56.621,6.0,6.0,6.0,phrase_fade,4.0,False,True,0.9016,True,50,AFELIA - Глупо.mp3
+5,Samus - Together Forever.mp3,Berner - Miss Me (feat. Wiz Khalifa,80.34,30.53,75.241,75.241,75.241,6.0,6.0,6.0,filter_fade,4.0,False,True,0.9038,True,50,AFELIA - Глупо.mp3
+6,Berner - Miss Me (feat. Wiz Khalifa,Mos Elian - Улетаю (feat. Badda Boo,71.54,38.2,66.741,66.741,66.741,6.0,6.0,6.0,phrase_fade,4.0,False,True,0.7058,False,50,AFELIA - Глупо.mp3
+7,Mos Elian - Улетаю (feat. Badda Boo,JJ - My Life.mp3,80.29,41.63,75.195,75.195,75.195,6.0,6.0,6.0,filter_fade,4.0,False,True,0.9156,True,50,AFELIA - Глупо.mp3
+1,alt-J - Intro.mp3,JJ - My Life.mp3,49.02,40.05,43.017,43.017,43.017,6.0,6.0,2.0,single_phrase_blend,10.0,False,True,0.8265,False,51,alt-J - Intro.mp3
+2,JJ - My Life.mp3,ALBLAK 52 - Спокойной ночи.mp3,52.87,32.32,52.054,51.872,52.054,0.817,1.0,6.0,phrase_fade,7.0,True,False,0.957,True,51,alt-J - Intro.mp3
+3,ALBLAK 52 - Спокойной ночи.mp3,Mos Elian - Улетаю (feat. Badda Boo,80.32,46.0,74.318,74.318,74.318,6.0,6.0,2.0,filter_fade,5.0,False,True,0.8718,True,51,alt-J - Intro.mp3
+4,Mos Elian - Улетаю (feat. Badda Boo,Berner - Miss Me (feat. Wiz Khalifa,52.22,47.25,52.61,51.277,52.61,0.0,1.0,6.0,phrase_fade,5.0,True,False,0.9156,True,51,alt-J - Intro.mp3
+5,Berner - Miss Me (feat. Wiz Khalifa,Samus - Together Forever.mp3,77.65,20.34,72.314,72.314,72.314,6.0,6.0,6.0,bass_swap,7.0,False,True,0.7058,False,51,alt-J - Intro.mp3
+6,Samus - Together Forever.mp3,commonvoice - Weeping Dryads.mp3,69.59,34.6,63.924,63.924,63.924,6.0,6.0,6.0,phrase_fade,5.0,False,True,0.9038,True,51,alt-J - Intro.mp3
+7,commonvoice - Weeping Dryads.mp3,Max Detal' - Trip.mp3,56.89,45.14,50.889,50.889,50.889,6.0,6.0,6.0,filter_fade,4.0,False,True,0.9016,True,51,alt-J - Intro.mp3
+1,Mania - Фразами к тебе.mp3,NNX LXSY - Konosoo.mp3,65.06,34.83,59.062,59.062,59.062,6.0,6.0,6.0,phrase_fade,5.0,False,True,0.8923,True,52,Mania - Фразами к тебе.mp3
+2,NNX LXSY - Konosoo.mp3,JJ - My Life.mp3,78.32,40.05,71.988,71.988,71.988,6.0,6.0,6.0,phrase_fade,6.0,False,True,0.7851,False,52,Mania - Фразами к тебе.mp3
+3,JJ - My Life.mp3,alt-J - Intro.mp3,78.41,34.02,72.414,72.414,72.414,6.0,6.0,6.0,phrase_fade,7.0,False,True,0.957,True,52,Mania - Фразами к тебе.mp3
+4,alt-J - Intro.mp3,KXLLSWXTCH - WASTE.mp3,60.7,46.11,54.697,54.697,54.697,6.0,6.0,2.0,filter_fade,3.0,False,True,0.8265,False,52,Mania - Фразами к тебе.mp3
+5,KXLLSWXTCH - WASTE.mp3,BATO - Many Lies.mp3,51.57,36.9,51.67,50.46,51.67,0.0,1.0,6.0,phrase_fade,5.0,True,False,0.88,True,52,Mania - Фразами к тебе.mp3
+6,BATO - Many Lies.mp3,Grey Killer - Cosmic River.mp3,77.14,38.68,70.137,70.137,70.137,6.0,6.0,2.0,filter_fade,3.0,False,True,0.7454,False,52,Mania - Фразами к тебе.mp3
+7,Grey Killer - Cosmic River.mp3,Mos Elian - Улетаю (feat. Badda Boo,42.12,39.75,43.962,41.065,43.962,0.0,1.0,6.0,phrase_fade,3.0,True,False,0.7435,False,52,Mania - Фразами к тебе.mp3
+1,Kamro - Voyage Enigma (Slowed + Rev,Jay Sean - Ride It.mp3,52.18,36.2,46.175,46.175,46.175,6.0,6.0,6.0,phrase_fade,6.0,False,True,0.7669,False,53,Kamro - Voyage Enigma (Slowed + Reverb).mp3
+1,Tommee Profitt - In The End (Mellen,Atilla - В самолете.mp3,75.26,21.08,69.256,69.256,69.256,6.0,6.0,6.0,phrase_fade,5.0,False,True,0.8756,True,54,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3
+2,Atilla - В самолете.mp3,commonvoice - Weeping Dryads.mp3,75.93,36.32,69.576,69.576,69.576,6.0,6.0,6.0,phrase_fade,5.0,False,True,0.8822,True,54,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3
+3,commonvoice - Weeping Dryads.mp3,Samus - Together Forever.mp3,62.02,44.95,55.668,55.668,55.668,6.0,6.0,6.0,phrase_fade,7.0,False,True,0.9016,True,54,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3
+4,Samus - Together Forever.mp3,Berner - Miss Me (feat. Wiz Khalifa,80.34,30.53,74.341,74.341,74.341,6.0,6.0,6.0,filter_fade,5.0,False,True,0.9038,True,54,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3
+5,Berner - Miss Me (feat. Wiz Khalifa,Mos Elian - Улетаю (feat. Badda Boo,71.54,38.2,65.894,65.894,65.894,6.0,6.0,6.0,phrase_fade,6.0,False,True,0.7058,False,54,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3
+6,Mos Elian - Улетаю (feat. Badda Boo,JJ - My Life.mp3,80.29,41.63,74.295,74.295,74.295,6.0,6.0,6.0,filter_fade,5.0,False,True,0.9156,True,54,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3
+7,JJ - My Life.mp3,alt-J - Intro.mp3,78.41,34.02,72.061,72.061,72.061,6.0,6.0,6.0,phrase_fade,7.0,False,True,0.957,True,54,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3
+1,Kamro - Voyage Enigma (Slowed + Rev,Jay Sean - Ride It.mp3,52.18,36.2,46.175,46.175,46.175,6.0,6.0,6.0,phrase_fade,6.0,False,True,0.7669,False,55,Kamro - Voyage Enigma (Slowed + Reverb).mp3
+1,Post Malone - Sunflower (Spider-Man,Lil Sleep - 2 Faced (feat. $LICK).m,75.09,45.4,69.093,69.093,69.093,6.0,6.0,2.0,phrase_fade,6.0,False,True,0.6261,False,56,Post Malone - Sunflower (Spider-Man- Into the Spider-Verse).mp3
+2,Lil Sleep - 2 Faced (feat. $LICK).m,DJ Sashok - Ляляля(slowed).mp3,42.72,43.26,53.395,41.725,53.395,0.0,1.0,6.0,phrase_fade,5.0,True,False,0.9338,True,56,Post Malone - Sunflower (Spider-Man- Into the Spider-Verse).mp3
+1,Mantus - Insel.mp3,PHARAOH - Без ключа.mp3,63.0,32.09,56.996,56.996,56.996,6.0,6.0,6.0,filter_fade,4.0,False,True,0.8619,True,57,Mantus - Insel.mp3
+2,PHARAOH - Без ключа.mp3,Space Men - Space Melody (Sunset Ch,63.37,46.56,56.767,56.767,56.767,6.0,6.0,2.0,phrase_fade,6.0,False,True,0.7628,False,57,Mantus - Insel.mp3
+3,Space Men - Space Melody (Sunset Ch,T-Fest - Разбуди меня.mp3,54.54,25.57,55.356,53.444,55.356,0.0,1.0,6.0,phrase_fade,3.0,True,False,0.7413,False,57,Mantus - Insel.mp3
+4,T-Fest - Разбуди меня.mp3,callmeownslayer - В глубинке метели,67.78,46.37,61.779,61.779,61.779,6.0,6.0,6.0,phrase_fade,7.0,False,True,0.8559,True,57,Mantus - Insel.mp3
+5,callmeownslayer - В глубинке метели,COMEDOZ - Ямайка (Remix).mp3,66.92,31.83,65.97,65.97,65.97,1.0,1.0,6.0,phrase_fade,6.0,False,False,0.825,False,57,Mantus - Insel.mp3
+6,COMEDOZ - Ямайка (Remix).mp3,Grey Killer - Cosmic River.mp3,53.8,28.4,48.101,48.101,48.101,6.0,6.0,6.0,phrase_fade,6.0,False,True,0.8467,False,57,Mantus - Insel.mp3
+7,Grey Killer - Cosmic River.mp3,BATO - Many Lies.mp3,47.25,38.82,46.303,46.303,46.303,1.0,1.0,6.0,filter_fade,3.0,False,False,0.7435,False,57,Mantus - Insel.mp3
+1,Gacabe & Jecabe - Interstellar - Ma,McEvoy - Wicked Game.mp3,46.25,34.5,40.254,40.254,40.254,6.0,6.0,6.0,filter_fade,4.0,False,True,0.9009,True,58,Gacabe & Jecabe - Interstellar - Main Theme.mp3
+2,McEvoy - Wicked Game.mp3,Ma Ria - MORE.mp3,76.95,35.99,71.643,71.643,71.643,6.0,6.0,6.0,phrase_fade,7.0,False,True,0.8923,True,58,Gacabe & Jecabe - Interstellar - Main Theme.mp3
+3,Ma Ria - MORE.mp3,PHARAOH - Без ключа.mp3,53.99,46.67,53.14,53.14,53.14,1.0,1.0,3.82,phrase_fade,5.0,False,False,0.8576,True,58,Gacabe & Jecabe - Interstellar - Main Theme.mp3
+4,PHARAOH - Без ключа.mp3,Mantus - Insel.mp3,59.21,47.76,58.365,58.365,58.365,1.0,1.0,6.0,filter_fade,3.0,False,False,0.7628,False,58,Gacabe & Jecabe - Interstellar - Main Theme.mp3
+5,Mantus - Insel.mp3,rubchanskii - When You.mp3,74.42,30.09,69.805,69.805,69.805,6.0,6.0,6.0,filter_fade,4.0,False,True,0.8619,True,58,Gacabe & Jecabe - Interstellar - Main Theme.mp3
+6,rubchanskii - When You.mp3,Tommee Profitt - In The End (Mellen,47.25,36.87,43.099,43.099,43.099,6.0,6.0,6.0,phrase_fade,6.0,False,True,0.7593,False,58,Gacabe & Jecabe - Interstellar - Main Theme.mp3
+7,Tommee Profitt - In The End (Mellen,Atilla - В самолете.mp3,75.26,21.08,71.333,71.333,71.333,6.0,6.0,6.0,phrase_fade,5.0,False,True,0.8756,True,58,Gacabe & Jecabe - Interstellar - Main Theme.mp3
+1,Gizmo Varillas - El Dorado.mp3,Kamro - Dernière Enigma (Slowed + R,76.07,30.72,70.069,70.069,70.069,6.0,6.0,6.0,phrase_fade,5.0,False,True,0.8569,True,59,Gizmo Varillas - El Dorado.mp3
+1,Antaares - Se Acaba el Tiempo.mp3,7Б - Молодые ветра.mp3,63.53,42.31,57.53,57.53,57.53,6.0,6.0,6.0,filter_fade,4.0,False,True,0.9159,True,60,Antaares - Se Acaba el Tiempo.mp3
+2,7Б - Молодые ветра.mp3,slowme - empty.mp3,69.22,15.74,63.885,63.885,63.885,6.0,6.0,6.0,phrase_fade,6.0,False,True,0.7403,False,60,Antaares - Se Acaba el Tiempo.mp3
+3,slowme - empty.mp3,M4ND4RIN BE4TS PRODUCTION - Поговор,80.6,45.81,75.485,75.485,75.485,6.0,6.0,2.84,filter_fade,4.0,False,True,0.8785,True,60,Antaares - Se Acaba el Tiempo.mp3
+4,M4ND4RIN BE4TS PRODUCTION - Поговор,Lee Tonya - Тебе.mp3,55.8,42.21,55.02,55.02,55.02,1.0,1.0,2.0,phrase_fade,6.0,False,False,0.7459,False,60,Antaares - Se Acaba el Tiempo.mp3
+5,Lee Tonya - Тебе.mp3,Meimuna - Voyage Voyage.mp3,44.26,24.78,48.732,43.442,48.732,0.0,1.0,6.0,phrase_fade,5.0,True,False,0.9255,True,60,Antaares - Se Acaba el Tiempo.mp3
+6,Meimuna - Voyage Voyage.mp3,KXLLSWXTCH - WASTE.mp3,77.25,44.28,72.364,72.364,72.364,6.0,6.0,6.0,filter_fade,4.0,False,True,0.9244,True,60,Antaares - Se Acaba el Tiempo.mp3
+7,KXLLSWXTCH - WASTE.mp3,alt-J - Intro.mp3,67.92,40.68,63.474,63.474,63.474,6.0,6.0,6.0,filter_fade,4.0,False,True,0.88,True,60,Antaares - Se Acaba el Tiempo.mp3

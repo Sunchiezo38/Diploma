@@ -1,0 +1,22 @@
+step,A_title,B_title,exit_t,entry_t,cursor_a_before,ideal_a_start,a_start,eff_pre,pre_roll_used,post_roll_used,style,fade_sec,cursor_clamped,precue_eligible,harmonic_ratio_a,vocal_risk,seed
+1,Aortaa - Sippin (Original Mix).mp3,callmeownslayer - В глубинке метели,62.11,46.37,56.113,56.113,56.113,6.0,6.0,6.0,filter_fade,4.0,False,True,0.9404,True,45
+2,callmeownslayer - В глубинке метели,COMEDOZ - Ямайка (Remix).mp3,66.92,31.83,61.491,61.491,61.491,6.0,6.0,6.0,phrase_fade,4.0,False,True,0.825,False,45
+3,COMEDOZ - Ямайка (Remix).mp3,Grey Killer - Cosmic River.mp3,53.8,28.4,48.372,48.372,48.372,6.0,6.0,6.0,phrase_fade,4.0,False,True,0.8467,False,45
+4,Grey Killer - Cosmic River.mp3,BATO - Many Lies.mp3,47.25,38.82,41.824,41.824,41.824,6.0,6.0,6.0,filter_fade,3.0,False,True,0.7435,False,45
+5,BATO - Many Lies.mp3,ROMANTICA - CRIMEWAVE.mp3,73.33,29.54,67.329,67.329,67.329,6.0,6.0,6.0,single_phrase_blend,5.5,False,True,0.7454,False,45
+6,ROMANTICA - CRIMEWAVE.mp3,Dan Korshunov - На Заре (Phonk Remi,56.68,38.15,50.394,50.394,50.394,6.0,6.0,5.94,phrase_fade,4.0,False,True,0.6559,False,45
+7,Dan Korshunov - На Заре (Phonk Remi,AFELIA - Глупо.mp3,54.85,24.75,53.798,53.798,53.798,1.0,1.0,6.0,filter_fade,3.0,False,False,0.7582,False,45
+1,Gruppa Skryptonite - Берегом.mp3,ALBLAK 52 - Спокойной ночи.mp3,66.29,33.99,60.293,60.293,60.293,6.0,6.0,6.0,phrase_fade,4.0,False,True,0.8521,True,49
+2,ALBLAK 52 - Спокойной ночи.mp3,Mos Elian - Улетаю (feat. Badda Boo,80.32,46.0,74.634,74.634,74.634,6.0,6.0,6.0,filter_fade,1.25,False,True,0.8718,True,49
+3,Mos Elian - Улетаю (feat. Badda Boo,JJ - My Life.mp3,80.29,41.63,74.926,74.926,74.926,6.0,6.0,6.0,filter_fade,4.0,False,True,0.9156,True,49
+4,JJ - My Life.mp3,alt-J - Intro.mp3,78.41,34.02,72.73,72.73,72.73,6.0,6.0,6.0,phrase_fade,4.0,False,True,0.957,True,49
+5,alt-J - Intro.mp3,KXLLSWXTCH - WASTE.mp3,60.7,46.11,55.013,55.013,55.013,6.0,6.0,6.0,filter_fade,3.0,False,True,0.8265,False,49
+6,KXLLSWXTCH - WASTE.mp3,BATO - Many Lies.mp3,51.57,36.9,55.589,45.256,55.589,0.0,6.0,6.0,phrase_fade,1.25,True,False,0.88,True,49
+7,BATO - Many Lies.mp3,Grey Killer - Cosmic River.mp3,77.14,38.68,70.505,70.505,70.505,6.0,6.0,6.0,filter_fade,3.0,False,True,0.7454,False,49
+1,Tommee Profitt - In The End (Mellen,Atilla - В самолете.mp3,75.26,21.08,69.256,69.256,69.256,6.0,6.0,6.0,phrase_fade,5.0,False,True,0.8756,True,54
+2,Atilla - В самолете.mp3,commonvoice - Weeping Dryads.mp3,75.93,36.32,69.576,69.576,69.576,6.0,6.0,6.0,phrase_fade,5.0,False,True,0.8822,True,54
+3,commonvoice - Weeping Dryads.mp3,Samus - Together Forever.mp3,62.02,44.95,55.668,55.668,55.668,6.0,6.0,6.0,phrase_fade,7.0,False,True,0.9016,True,54
+4,Samus - Together Forever.mp3,Berner - Miss Me (feat. Wiz Khalifa,80.34,30.53,74.341,74.341,74.341,6.0,6.0,6.0,filter_fade,5.0,False,True,0.9038,True,54
+5,Berner - Miss Me (feat. Wiz Khalifa,Mos Elian - Улетаю (feat. Badda Boo,71.54,38.2,65.894,65.894,65.894,6.0,6.0,6.0,phrase_fade,6.0,False,True,0.7058,False,54
+6,Mos Elian - Улетаю (feat. Badda Boo,JJ - My Life.mp3,80.29,41.63,74.295,74.295,74.295,6.0,6.0,6.0,filter_fade,5.0,False,True,0.9156,True,54
+7,JJ - My Life.mp3,alt-J - Intro.mp3,78.41,34.02,72.061,72.061,72.061,6.0,6.0,6.0,phrase_fade,7.0,False,True,0.957,True,54
