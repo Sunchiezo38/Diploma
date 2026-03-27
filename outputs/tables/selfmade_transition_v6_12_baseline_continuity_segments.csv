@@ -1,0 +1,23 @@
+step,kind,track_path,track_title,original_start_sec,original_end_sec,heard_sec,playback_rate,monotonic_ok,overlap_with_prev_same_track_sec,rewind_sec,gap_from_prev_same_track_sec
+1,intro,E:\Диплом\data\self_made\chill\McEvoy - Wicked Game.mp3,McEvoy - Wicked Game.mp3,45.951,70.951,25.05,1.0,True,0.0,0.0,0.0
+2,trans_a,E:\Диплом\data\self_made\chill\McEvoy - Wicked Game.mp3,McEvoy - Wicked Game.mp3,70.951,83.951,13.0,1.0,True,0.0,0.0,0.0
+3,trans_b,E:\Диплом\data\self_made\chill\Ma Ria - MORE.mp3,Ma Ria - MORE.mp3,35.991,48.247,12.813,0.9565,True,0.0,0.0,0.0
+4,body,E:\Диплом\data\self_made\chill\Ma Ria - MORE.mp3,Ma Ria - MORE.mp3,48.247,53.03,5.053,0.9565,True,0.0,0.0,0.0
+5,trans_a,E:\Диплом\data\self_made\chill\Ma Ria - MORE.mp3,Ma Ria - MORE.mp3,53.03,58.769,6.0,0.9565,True,0.0,0.0,0.0
+6,trans_b,E:\Диплом\data\self_made\chill\PHARAOH - Без ключа.mp3,PHARAOH - Без ключа.mp3,46.672,53.472,7.109,0.9565,True,0.0,0.0,0.0
+7,body,E:\Диплом\data\self_made\chill\PHARAOH - Без ключа.mp3,PHARAOH - Без ключа.mp3,53.472,58.254,5.053,0.9565,True,0.0,0.0,0.0
+8,trans_a,E:\Диплом\data\self_made\chill\PHARAOH - Без ключа.mp3,PHARAOH - Без ключа.mp3,58.254,62.08,4.0,0.9565,True,0.0,0.0,0.0
+9,trans_b,E:\Диплом\data\self_made\chill\Mantus - Insel.mp3,Mantus - Insel.mp3,47.763,55.59,9.0,0.8696,True,0.0,0.0,0.0
+10,body,E:\Диплом\data\self_made\chill\Mantus - Insel.mp3,Mantus - Insel.mp3,55.59,69.203,15.712,0.8696,True,0.0,0.0,0.0
+11,trans_a,E:\Диплом\data\self_made\chill\Mantus - Insel.mp3,Mantus - Insel.mp3,69.203,77.898,10.0,0.8696,True,0.0,0.0,0.0
+12,trans_b,E:\Диплом\data\self_made\chill\rubchanskii - When You.mp3,rubchanskii - When You.mp3,30.093,37.919,10.0,0.7826,True,0.0,0.0,0.0
+13,body,E:\Диплом\data\self_made\chill\rubchanskii - When You.mp3,rubchanskii - When You.mp3,37.919,42.557,5.99,0.7826,True,0.0,0.0,0.0
+14,trans_a,E:\Диплом\data\self_made\chill\rubchanskii - When You.mp3,rubchanskii - When You.mp3,42.557,51.948,12.0,0.7826,True,0.0,0.0,0.0
+15,trans_b,E:\Диплом\data\self_made\chill\Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,Tommee Profitt - In The End (Mellen Gi R,36.873,45.743,12.0,0.7391,True,0.0,0.0,0.0
+16,body,E:\Диплом\data\self_made\chill\Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,Tommee Profitt - In The End (Mellen Gi R,45.743,70.821,33.997,0.7391,True,0.0,0.0,0.0
+17,trans_a,E:\Диплом\data\self_made\chill\Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,Tommee Profitt - In The End (Mellen Gi R,70.821,78.952,11.0,0.7391,True,0.0,0.0,0.0
+18,trans_b,E:\Диплом\data\self_made\chill\Atilla - В самолете.mp3,Atilla - В самолете.mp3,21.084,29.692,11.0,0.7826,True,0.0,0.0,0.0
+19,body,E:\Диплом\data\self_made\chill\Atilla - В самолете.mp3,Atilla - В самолете.mp3,29.692,71.234,53.144,0.7826,True,0.0,0.0,0.0
+20,trans_a,E:\Диплом\data\self_made\chill\Atilla - В самолете.mp3,Atilla - В самолете.mp3,71.234,79.842,11.0,0.7826,True,0.0,0.0,0.0
+21,trans_b,E:\Диплом\data\self_made\chill\commonvoice - Weeping Dryads.mp3,commonvoice - Weeping Dryads.mp3,36.316,44.925,11.0,0.7826,True,0.0,0.0,0.0
+22,outro,E:\Диплом\data\self_made\chill\commonvoice - Weeping Dryads.mp3,commonvoice - Weeping Dryads.mp3,44.925,56.664,15.0,0.7826,True,0.0,0.0,0.0

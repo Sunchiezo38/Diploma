@@ -1,0 +1,16 @@
+kind,track,start_orig,end_orig,playback_rate,heard_sec,step,A_title,B_title,transition_style,style_original,vocal_risk,vocal_downgraded,harmonic_ratio_a,fade_sec_base,fade_sec_used,eff_pre_roll,post_roll_used,rate_a,rate_b,energy_jump,score2,cursor_clamped,precue_applied
+intro,McEvoy - Wicked Game.mp3,45.95,70.95,1.0,25.05,,,,,,,,,,,,,,,,,,
+transition,,,,,18.81,1.0,McEvoy - Wicked Game.mp3,Ma Ria - MORE.mp3,phrase_fade,single_phrase_blend,True,True,0.8923,6.0,7.0,6.0,5.81,1.0,0.9565,0.01496055937744456,1.2004,False,True
+body,Ma Ria - MORE.mp3,48.25,53.03,0.9565,5.05,,,,,,,,,,,,,,,,,,
+transition,,,,,8.11,2.0,Ma Ria - MORE.mp3,PHARAOH - Без ключа.mp3,phrase_fade,phrase_fade,True,False,0.8576,4.0,5.0,1.0,2.11,0.9565,0.9565,0.00370849810431154,1.0358,False,False
+body,PHARAOH - Без ключа.mp3,53.47,58.25,0.9565,5.05,,,,,,,,,,,,,,,,,,
+transition,,,,,10.0,3.0,PHARAOH - Без ключа.mp3,Mantus - Insel.mp3,filter_fade,filter_fade,False,False,0.7628,2.0,3.0,1.0,6.0,0.9565,0.8696,0.012248698002103797,1.2313,False,False
+body,Mantus - Insel.mp3,55.59,69.2,0.8696,15.71,,,,,,,,,,,,,,,,,,
+transition,,,,,16.0,4.0,Mantus - Insel.mp3,rubchanskii - When You.mp3,filter_fade,filter_fade,True,False,0.8619,3.0,4.0,6.0,6.0,0.8696,0.7826,0.13651048711748737,0.9125,False,True
+body,rubchanskii - When You.mp3,37.92,42.56,0.7826,5.99,,,,,,,,,,,,,,,,,,
+transition,,,,,18.0,5.0,rubchanskii - When You.mp3,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,phrase_fade,phrase_fade,False,False,0.7593,5.0,6.0,6.0,6.0,0.7826,0.7391,0.022734965968507586,1.0934,False,True
+body,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,45.74,70.82,0.7391,34.0,,,,,,,,,,,,,,,,,,
+transition,,,,,17.0,6.0,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,Atilla - В самолете.mp3,phrase_fade,phrase_fade,True,False,0.8756,4.0,5.0,6.0,6.0,0.7391,0.7826,0.0751469057060822,1.2118,False,True
+body,Atilla - В самолете.mp3,29.69,71.23,0.7826,53.14,,,,,,,,,,,,,,,,,,
+transition,,,,,17.0,7.0,Atilla - В самолете.mp3,commonvoice - Weeping Dryads.mp3,phrase_fade,phrase_fade,True,False,0.8822,4.0,5.0,6.0,6.0,0.7826,0.7826,0.11495481562295683,0.9492,False,True
+outro,commonvoice - Weeping Dryads.mp3,44.92,,0.7826,15.0,,,,,,,,,,,,,,,,,,

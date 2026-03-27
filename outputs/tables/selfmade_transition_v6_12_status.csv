@@ -1,0 +1,14 @@
+key,value
+bundle,OK (60/60)
+anchor,OK: [chill] McEvoy - Wicked Game.mp3
+route,OK (7 transitions)
+dwell,"OK (6/6 pass, too_short=0)"
+csv_shared,OK
+wav_baseline,"OK (44.4 MB, ~264s, continuity=PASS, precue=5/7, trim=0/7)"
+continuity_baseline,PASS
+wav_fade_trimmed,"OK (44.4 MB, ~264s, continuity=PASS, precue=5/7, trim=1/7)"
+continuity_fade_trimmed,PASS
+trim_steps,1/7
+precue_baseline,5/7
+precue_trimmed,5/7
+eff_pre_changed,0/7
