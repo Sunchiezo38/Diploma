@@ -1,0 +1,8 @@
+step,A_title,B_title,exit_t,entry_t,cursor_a_before,a_start_clamped,eff_pre_roll,post_roll_used,chosen_style,style_original,vocal_risk,vocal_downgraded,harmonic_ratio_a,fade_sec_used,score2,precue_applied
+1,McEvoy - Wicked Game.mp3,Ma Ria - MORE.mp3,76.95,35.99,70.95,70.95,6.0,5.81,phrase_fade,single_phrase_blend,True,True,0.8923,7.0,1.2004,True
+2,Ma Ria - MORE.mp3,PHARAOH - Без ключа.mp3,53.99,46.67,53.03,53.03,1.0,2.11,phrase_fade,phrase_fade,True,False,0.8576,5.0,1.0358,False
+3,PHARAOH - Без ключа.mp3,Mantus - Insel.mp3,59.21,47.76,58.25,58.25,1.0,6.0,filter_fade,filter_fade,False,False,0.7628,3.0,1.2313,False
+4,Mantus - Insel.mp3,rubchanskii - When You.mp3,74.42,30.09,69.2,69.2,6.0,6.0,filter_fade,filter_fade,True,False,0.8619,4.0,0.9125,True
+5,rubchanskii - When You.mp3,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,47.25,36.87,42.56,42.56,6.0,6.0,phrase_fade,phrase_fade,False,False,0.7593,6.0,1.0934,True
+6,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,Atilla - В самолете.mp3,75.26,21.08,70.82,70.82,6.0,6.0,phrase_fade,phrase_fade,True,False,0.8756,5.0,1.2118,True
+7,Atilla - В самолете.mp3,commonvoice - Weeping Dryads.mp3,75.93,36.32,71.23,71.23,6.0,6.0,phrase_fade,phrase_fade,True,False,0.8822,5.0,0.9492,True

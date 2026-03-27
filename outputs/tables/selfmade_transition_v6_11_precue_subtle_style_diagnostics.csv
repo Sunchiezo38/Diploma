@@ -1,0 +1,8 @@
+step,A_title,B_title,harmonic_ratio_a,vocal_risk,style_original,chosen_style,vocal_downgraded,reason,fade_sec_base,fade_sec_used,eff_pre_roll,score2,energy_jump,key_distance,stretch_ratio,cursor_clamped,precue_applied,precue_duck_db,precue_ramp_sec
+1,McEvoy - Wicked Game.mp3,Ma Ria - MORE.mp3,0.8923,True,single_phrase_blend,phrase_fade,True,vocal_downgrade:single_phrase_blend->phrase_fade | score2=1.200_eff_pre=6.0s>=0.8s,6.0,7.0,6.0,1.2004,0.015,0.0,0.9565,False,True,-1.5,0.5
+2,Ma Ria - MORE.mp3,PHARAOH - Без ключа.mp3,0.8576,True,phrase_fade,phrase_fade,False,default_score2=1.036_eff_pre=1.0s,4.0,5.0,1.0,1.0358,0.0037,2.0,1.0,False,False,0.0,0.0
+3,PHARAOH - Без ключа.mp3,Mantus - Insel.mp3,0.7628,False,filter_fade,filter_fade,False,stretch_dev=0.138>0.12,2.0,3.0,1.0,1.2313,0.0122,0.0,0.9091,False,False,0.0,0.0
+4,Mantus - Insel.mp3,rubchanskii - When You.mp3,0.8619,True,filter_fade,filter_fade,False,stretch_dev=0.152>0.12,3.0,4.0,6.0,0.9125,0.1365,1.0,0.9,False,True,-1.5,0.5
+5,rubchanskii - When You.mp3,Tommee Profitt - In The End (M,0.7593,False,phrase_fade,phrase_fade,False,default_score2=1.093_eff_pre=6.0s,5.0,6.0,6.0,1.0934,0.0227,1.0,0.9444,False,True,-1.5,0.5
+6,Tommee Profitt - In The End (M,Atilla - В самолете.mp3,0.8756,True,phrase_fade,phrase_fade,False,default_score2=1.212_eff_pre=6.0s,4.0,5.0,6.0,1.2118,0.0751,0.0,1.0588,False,True,-1.5,0.5
+7,Atilla - В самолете.mp3,commonvoice - Weeping Dryads.m,0.8822,True,phrase_fade,phrase_fade,False,default_score2=0.949_eff_pre=6.0s,4.0,5.0,6.0,0.9492,0.115,2.0,1.0,False,True,-1.5,0.5

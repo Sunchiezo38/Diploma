@@ -1,0 +1,7 @@
+step,track_title,track_path,entry_t,next_exit_t,raw_dwell_sec,body_sec_default,body_sec,post_roll_used,pre_roll_next_used,bridge_only_track,unavoidable,too_short_bridge,min_dwell_target_sec,dwell_pass,reason
+1,Ma Ria - MORE.mp3,E:\Диплом\data\self_made\chill\Ma Ria - MORE.mp3,35.991,53.986,17.995,0.81,6.0,5.81,1.0,False,False,False,4.0,True,adjusted_post=5.8s_pre=1.0s
+2,PHARAOH - Без ключа.mp3,E:\Диплом\data\self_made\chill\PHARAOH - Без ключа.mp3,46.672,59.211,12.539,0.0,6.0,2.11,1.0,False,False,False,4.0,True,adjusted_post=2.1s_pre=1.0s
+3,Mantus - Insel.mp3,E:\Диплом\data\self_made\chill\Mantus - Insel.mp3,47.763,74.42,26.657,16.65,16.65,6.0,6.0,False,False,False,4.0,True,ok_with_defaults
+4,rubchanskii - When You.mp3,E:\Диплом\data\self_made\chill\rubchanskii - When You.mp3,30.093,47.253,17.16,6.93,6.93,6.0,6.0,False,False,False,4.0,True,ok_with_defaults
+5,Tommee Profitt - In The End (Mellen Gi R,E:\Диплом\data\self_made\chill\Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,36.873,75.256,38.383,34.93,34.93,6.0,6.0,False,False,False,4.0,True,ok_with_defaults
+6,Atilla - В самолете.mp3,E:\Диплом\data\self_made\chill\Atilla - В самолете.mp3,21.084,75.929,54.846,54.08,54.08,6.0,6.0,False,False,False,4.0,True,ok_with_defaults
