@@ -1,0 +1,8 @@
+step,seed,A_title,B_title,exit_t,entry_t,b_read_from,drop_applied,drop_sec_used,cursor_a_before,eff_pre_roll,chosen_style,style_original,vocal_risk,vocal_downgraded,harmonic_ratio_a,fade_sec_used,score2,cursor_clamped,precue_applied
+1,54,Tommee Profitt - In The End (M,Atilla - В самолете.mp3,75.26,21.08,48.92,True,48.92,69.256,6.0,phrase_fade,phrase_fade,True,False,0.8756,5.0,1.2118,False,True
+2,54,Atilla - В самолете.mp3,commonvoice - Weeping Dryads.m,75.93,36.32,36.32,False,36.32,69.576,6.0,phrase_fade,phrase_fade,True,False,0.8822,5.0,0.9492,False,True
+3,54,commonvoice - Weeping Dryads.m,Samus - Together Forever.mp3,62.02,44.95,67.27,True,67.27,55.668,6.0,phrase_fade,single_phrase_blend,True,True,0.9016,7.0,1.2055,False,True
+4,54,Samus - Together Forever.mp3,Berner - Miss Me (feat. Wiz Kh,80.34,30.53,55.61,True,55.61,74.341,6.0,filter_fade,bass_swap,True,True,0.9038,5.0,1.0864,False,True
+5,54,Berner - Miss Me (feat. Wiz Kh,Mos Elian - Улетаю (feat. Badd,71.54,38.2,81.46,True,81.46,65.894,6.0,phrase_fade,phrase_fade,False,False,0.7058,6.0,0.9945,False,True
+6,54,Mos Elian - Улетаю (feat. Badd,JJ - My Life.mp3,80.29,41.63,41.63,False,41.63,74.295,6.0,filter_fade,bass_swap,True,True,0.9156,5.0,0.8855,False,True
+7,54,JJ - My Life.mp3,alt-J - Intro.mp3,78.41,34.02,81.41,True,81.41,72.061,6.0,phrase_fade,single_phrase_blend,True,True,0.957,7.0,1.3143,False,True
