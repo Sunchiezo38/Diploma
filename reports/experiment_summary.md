@@ -19,6 +19,12 @@
 | v6.6 | 42 | 5/6 | 4/7 | PASS | 1 | too_short_bridge fix: post_roll MIN при raw_dwell < threshold |
 | v6.7 | 43 | 6/6 | 5/7 | PASS | 0 | route reopt: перебор seed 42–46, seed=43 — чистый маршрут |
 | v6.8 | 43 | 6/6 | 5/7 | PASS | 0 | финальный рендер: baseline_expressive + precue_subtle |
+| v6.9 | 43 | 6/6 | 5/7 | PASS | 0 | vocal_risk detection: hr>0.60 → downgrade single_phrase_blend/bass_swap |
+| v6.10 | 43 | — | — | — | — | HR threshold sweep: 0.75/0.80/0.85 — оптимальный 0.85 |
+| v6.11 | 43 | 6/6 | 5/7 | PASS | 0 | vocal threshold 0.60→0.85: vocal_risk 7/7→5/7, downgrade 1/7 |
+| v6.12 | 43 | 6/6 | 5/7 | PASS | 0 | fade_trim experiment: eff_pre не меняется (cursor-determined) |
+| v6.13 | scan | — | — | — | — | seed sweep 43-60: seed=54 → 7/7 precue eligible, 0 constrained |
+| v6.15 | **54** | **6/6** | **7/7** | **PASS** | **0** | **full benchmark: seed=54 PRODUCTION WINNER** |
 
 **Условные обозначения:**
 - `dwell` — количество bridge-треков с достаточным dwell-временем (body ≥ 4.0s)
@@ -98,7 +104,8 @@ Seed scan 42–46:
 
 ## Вывод
 
-**v6.8 seed=43 — production candidate.**
+**v6.15 seed=54 — ФИНАЛЬНЫЙ production candidate.**
+**v6.8 seed=43 — резервный production candidate (первый чистый маршрут).**
 
 Маршрут seed=43 решает все ключевые ограничения seed=42:
 - Устранён Lee Tonya too_short_bridge (raw_dwell=2.04s)

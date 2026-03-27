@@ -1,0 +1,16 @@
+key,value
+prefix,selfmade_transition_v6_15
+seeds,"[43, 45, 49, 54]"
+ok_seeds,"[43, 45, 49, 54]"
+seed43_continuity,PASS
+seed43_precue,5/7
+seed43_dwell,6/6
+seed45_continuity,PASS
+seed45_precue,6/7
+seed45_dwell,6/6
+seed49_continuity,PASS
+seed49_precue,6/7
+seed49_dwell,5/6
+seed54_continuity,PASS
+seed54_precue,7/7
+seed54_dwell,6/6

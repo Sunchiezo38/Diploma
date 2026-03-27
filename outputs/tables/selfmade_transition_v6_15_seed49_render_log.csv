@@ -1,0 +1,15 @@
+kind,track,heard_sec,step,A_title,B_title,style,fade_sec,eff_pre_roll,precue_applied
+intro,Gruppa Skryptonite - Берегом.mp3,25.05,,,,,,,
+transition,,16.0,1.0,Gruppa Skryptonite - Берегом.mp3,ALBLAK 52 - Спокойной ночи.mp3,phrase_fade,4.0,6.0,True
+body,ALBLAK 52 - Спокойной ночи.mp3,32.95,,,,,,,
+transition,,13.25,2.0,ALBLAK 52 - Спокойной ночи.mp3,Mos Elian - Улетаю (feat. Badda Boo).mp3,filter_fade,1.25,6.0,True
+body,Mos Elian - Улетаю (feat. Badda Boo).mp3,25.14,,,,,,,
+transition,,16.0,3.0,Mos Elian - Улетаю (feat. Badda Boo).mp3,JJ - My Life.mp3,filter_fade,4.0,6.0,True
+body,JJ - My Life.mp3,22.88,,,,,,,
+transition,,16.0,4.0,JJ - My Life.mp3,alt-J - Intro.mp3,phrase_fade,4.0,6.0,True
+body,alt-J - Intro.mp3,12.21,,,,,,,
+transition,,15.0,5.0,alt-J - Intro.mp3,KXLLSWXTCH - WASTE.mp3,filter_fade,3.0,6.0,True
+transition,,7.25,6.0,KXLLSWXTCH - WASTE.mp3,BATO - Many Lies.mp3,phrase_fade,1.25,0.0,False
+body,BATO - Many Lies.mp3,23.2,,,,,,,
+transition,,15.0,7.0,BATO - Many Lies.mp3,Grey Killer - Cosmic River.mp3,filter_fade,3.0,6.0,True
+outro,Grey Killer - Cosmic River.mp3,15.0,,,,,,,

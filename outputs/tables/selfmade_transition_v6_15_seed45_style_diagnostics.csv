@@ -1,0 +1,8 @@
+step,seed,A_title,B_title,exit_t,entry_t,cursor_a_before,eff_pre_roll,chosen_style,style_original,vocal_risk,vocal_downgraded,harmonic_ratio_a,fade_sec_used,score2,cursor_clamped,precue_applied,precue_duck_db
+1,45,Aortaa - Sippin (Original Mix),callmeownslayer - В глубинке м,62.11,46.37,56.113,6.0,filter_fade,filter_fade,True,False,0.9404,4.0,1.0841,False,True,-1.5
+2,45,callmeownslayer - В глубинке м,COMEDOZ - Ямайка (Remix).mp3,66.92,31.83,61.491,6.0,phrase_fade,phrase_fade,False,False,0.825,4.0,1.154,False,True,-1.5
+3,45,COMEDOZ - Ямайка (Remix).mp3,Grey Killer - Cosmic River.mp3,53.8,28.4,48.372,6.0,phrase_fade,phrase_fade,False,False,0.8467,4.0,1.022,False,True,-1.5
+4,45,Grey Killer - Cosmic River.mp3,BATO - Many Lies.mp3,47.25,38.82,41.824,6.0,filter_fade,filter_fade,False,False,0.7435,3.0,1.2624,False,True,-1.5
+5,45,BATO - Many Lies.mp3,ROMANTICA - CRIMEWAVE.mp3,73.33,29.54,67.329,6.0,single_phrase_blend,single_phrase_blend,False,False,0.7454,5.5,1.2037,False,True,-1.5
+6,45,ROMANTICA - CRIMEWAVE.mp3,Dan Korshunov - На Заре (Phonk,56.68,38.15,50.394,6.0,phrase_fade,phrase_fade,False,False,0.6559,4.0,0.9162,False,True,-1.5
+7,45,Dan Korshunov - На Заре (Phonk,AFELIA - Глупо.mp3,54.85,24.75,53.798,1.0,filter_fade,filter_fade,False,False,0.7582,3.0,1.2146,False,False,0.0

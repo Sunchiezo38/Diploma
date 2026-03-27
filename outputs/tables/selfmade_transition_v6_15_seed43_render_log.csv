@@ -1,0 +1,16 @@
+kind,track,heard_sec,step,A_title,B_title,style,fade_sec,eff_pre_roll,precue_applied
+intro,McEvoy - Wicked Game.mp3,25.05,,,,,,,
+transition,,18.81,1.0,McEvoy - Wicked Game.mp3,Ma Ria - MORE.mp3,phrase_fade,7.0,6.0,True
+body,Ma Ria - MORE.mp3,5.05,,,,,,,
+transition,,8.11,2.0,Ma Ria - MORE.mp3,PHARAOH - Без ключа.mp3,phrase_fade,5.0,1.0,False
+body,PHARAOH - Без ключа.mp3,5.05,,,,,,,
+transition,,10.0,3.0,PHARAOH - Без ключа.mp3,Mantus - Insel.mp3,filter_fade,3.0,1.0,False
+body,Mantus - Insel.mp3,15.71,,,,,,,
+transition,,16.0,4.0,Mantus - Insel.mp3,rubchanskii - When You.mp3,filter_fade,4.0,6.0,True
+body,rubchanskii - When You.mp3,5.99,,,,,,,
+transition,,18.0,5.0,rubchanskii - When You.mp3,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,phrase_fade,6.0,6.0,True
+body,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,34.0,,,,,,,
+transition,,17.0,6.0,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,Atilla - В самолете.mp3,phrase_fade,5.0,6.0,True
+body,Atilla - В самолете.mp3,53.14,,,,,,,
+transition,,17.0,7.0,Atilla - В самолете.mp3,commonvoice - Weeping Dryads.mp3,phrase_fade,5.0,6.0,True
+outro,commonvoice - Weeping Dryads.mp3,15.0,,,,,,,

@@ -1,0 +1,7 @@
+step,B_path,raw_dwell_sec,body_sec,dwell_pass,too_short_bridge,reason
+1,E:\Диплом\data\self_made\chill\callmeownslayer - В глубинке метели (prod. by COLDNIGHT).mp3,20.55,7.71,True,False,ok_defaults
+2,E:\Диплом\data\self_made\chill\COMEDOZ - Ямайка (Remix).mp3,21.966,9.28,True,False,ok_defaults
+3,E:\Диплом\data\self_made\chill\Grey Killer - Cosmic River.mp3,18.855,5.84,True,False,ok_defaults
+4,E:\Диплом\data\self_made\chill\BATO - Many Lies.mp3,34.505,20.5,True,False,ok_defaults
+5,E:\Диплом\data\self_made\chill\ROMANTICA - CRIMEWAVE.mp3,27.144,10.91,True,False,ok_defaults
+6,E:\Диплом\data\self_made\chill\Dan Korshunov - На Заре (Phonk Remix).mp3,16.695,6.0,True,False,adj_post=5.9s

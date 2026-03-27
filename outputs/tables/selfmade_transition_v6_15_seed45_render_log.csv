@@ -1,0 +1,16 @@
+kind,track,heard_sec,step,A_title,B_title,style,fade_sec,eff_pre_roll,precue_applied
+intro,Aortaa - Sippin (Original Mix).mp3,25.05,,,,,,,
+transition,,16.0,1.0,Aortaa - Sippin (Original Mix).mp3,callmeownslayer - В глубинке метели (prod. by COLDNIGHT).mp3,filter_fade,4.0,6.0,True
+body,callmeownslayer - В глубинке метели (prod. by COLDNIGHT).mp3,6.77,,,,,,,
+transition,,16.0,2.0,callmeownslayer - В глубинке метели (prod. by COLDNIGHT).mp3,COMEDOZ - Ямайка (Remix).mp3,phrase_fade,4.0,6.0,True
+body,COMEDOZ - Ямайка (Remix).mp3,8.33,,,,,,,
+transition,,16.0,3.0,COMEDOZ - Ямайка (Remix).mp3,Grey Killer - Cosmic River.mp3,phrase_fade,4.0,6.0,True
+body,Grey Killer - Cosmic River.mp3,4.89,,,,,,,
+transition,,15.0,4.0,Grey Killer - Cosmic River.mp3,BATO - Many Lies.mp3,filter_fade,3.0,6.0,True
+body,BATO - Many Lies.mp3,19.56,,,,,,,
+transition,,17.5,5.0,BATO - Many Lies.mp3,ROMANTICA - CRIMEWAVE.mp3,single_phrase_blend,5.5,6.0,True
+body,ROMANTICA - CRIMEWAVE.mp3,8.46,,,,,,,
+transition,,15.94,6.0,ROMANTICA - CRIMEWAVE.mp3,Dan Korshunov - На Заре (Phonk Remix).mp3,phrase_fade,4.0,6.0,True
+body,Dan Korshunov - На Заре (Phonk Remix).mp3,5.05,,,,,,,
+transition,,10.0,7.0,Dan Korshunov - На Заре (Phonk Remix).mp3,AFELIA - Глупо.mp3,filter_fade,3.0,1.0,False
+outro,AFELIA - Глупо.mp3,15.0,,,,,,,

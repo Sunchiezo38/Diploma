@@ -1,0 +1,8 @@
+step,seed,A_title,B_title,exit_t,entry_t,cursor_a_before,eff_pre_roll,chosen_style,style_original,vocal_risk,vocal_downgraded,harmonic_ratio_a,fade_sec_used,score2,cursor_clamped,precue_applied,precue_duck_db
+1,49,Gruppa Skryptonite - Берегом.m,ALBLAK 52 - Спокойной ночи.mp3,66.29,33.99,60.293,6.0,phrase_fade,single_phrase_blend,True,True,0.8521,4.0,1.294,False,True,-1.5
+2,49,ALBLAK 52 - Спокойной ночи.mp3,Mos Elian - Улетаю (feat. Badd,80.32,46.0,74.634,6.0,filter_fade,bass_swap,True,True,0.8718,1.25,0.999,False,True,-1.5
+3,49,Mos Elian - Улетаю (feat. Badd,JJ - My Life.mp3,80.29,41.63,74.926,6.0,filter_fade,bass_swap,True,True,0.9156,4.0,0.8855,False,True,-1.5
+4,49,JJ - My Life.mp3,alt-J - Intro.mp3,78.41,34.02,72.73,6.0,phrase_fade,single_phrase_blend,True,True,0.957,4.0,1.3143,False,True,-1.5
+5,49,alt-J - Intro.mp3,KXLLSWXTCH - WASTE.mp3,60.7,46.11,55.013,6.0,filter_fade,filter_fade,False,False,0.8265,3.0,1.1108,False,True,-1.5
+6,49,KXLLSWXTCH - WASTE.mp3,BATO - Many Lies.mp3,51.57,36.9,55.589,0.0,phrase_fade,phrase_fade,True,False,0.88,1.25,0.7095,True,False,0.0
+7,49,BATO - Many Lies.mp3,Grey Killer - Cosmic River.mp3,77.14,38.68,70.505,6.0,filter_fade,filter_fade,False,False,0.7454,3.0,1.2605,False,True,-1.5

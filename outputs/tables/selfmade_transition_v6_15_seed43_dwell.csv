@@ -1,0 +1,7 @@
+step,B_path,raw_dwell_sec,body_sec,dwell_pass,too_short_bridge,reason
+1,E:\Диплом\data\self_made\chill\Ma Ria - MORE.mp3,17.995,6.0,True,False,adj_post=5.8s
+2,E:\Диплом\data\self_made\chill\PHARAOH - Без ключа.mp3,12.539,6.0,True,False,adj_post=2.1s
+3,E:\Диплом\data\self_made\chill\Mantus - Insel.mp3,26.657,16.65,True,False,ok_defaults
+4,E:\Диплом\data\self_made\chill\rubchanskii - When You.mp3,17.16,6.93,True,False,ok_defaults
+5,E:\Диплом\data\self_made\chill\Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,38.383,34.93,True,False,ok_defaults
+6,E:\Диплом\data\self_made\chill\Atilla - В самолете.mp3,54.846,54.08,True,False,ok_defaults

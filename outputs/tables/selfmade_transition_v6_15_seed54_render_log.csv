@@ -1,0 +1,16 @@
+kind,track,heard_sec,step,A_title,B_title,style,fade_sec,eff_pre_roll,precue_applied
+intro,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,25.05,,,,,,,
+transition,,17.0,1.0,Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,Atilla - В самолете.mp3,phrase_fade,5.0,6.0,True
+body,Atilla - В самолете.mp3,34.85,,,,,,,
+transition,,17.0,2.0,Atilla - В самолете.mp3,commonvoice - Weeping Dryads.mp3,phrase_fade,5.0,6.0,True
+body,commonvoice - Weeping Dryads.mp3,7.32,,,,,,,
+transition,,19.0,3.0,commonvoice - Weeping Dryads.mp3,Samus - Together Forever.mp3,phrase_fade,7.0,6.0,True
+body,Samus - Together Forever.mp3,16.44,,,,,,,
+transition,,17.0,4.0,Samus - Together Forever.mp3,Berner - Miss Me (feat. Wiz Khalifa & Styles P).mp3,filter_fade,5.0,6.0,True
+body,Berner - Miss Me (feat. Wiz Khalifa & Styles P).mp3,26.62,,,,,,,
+transition,,18.0,5.0,Berner - Miss Me (feat. Wiz Khalifa & Styles P).mp3,Mos Elian - Улетаю (feat. Badda Boo).mp3,phrase_fade,6.0,6.0,True
+body,Mos Elian - Улетаю (feat. Badda Boo).mp3,24.15,,,,,,,
+transition,,17.0,6.0,Mos Elian - Улетаю (feat. Badda Boo).mp3,JJ - My Life.mp3,filter_fade,5.0,6.0,True
+body,JJ - My Life.mp3,17.78,,,,,,,
+transition,,19.0,7.0,JJ - My Life.mp3,alt-J - Intro.mp3,phrase_fade,7.0,6.0,True
+outro,alt-J - Intro.mp3,15.0,,,,,,,

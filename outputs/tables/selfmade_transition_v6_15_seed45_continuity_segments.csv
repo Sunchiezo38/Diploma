@@ -1,0 +1,23 @@
+step,kind,track_path,track_title,original_start_sec,original_end_sec,heard_sec,playback_rate,monotonic_ok,rewind_sec
+1,intro,E:\Диплом\data\self_made\chill\Aortaa - Sippin (Original Mix).mp3,Aortaa - Sippin (Original Mix).mp3,31.113,56.113,25.05,1.0,True,0.0
+2,trans_a,E:\Диплом\data\self_made\chill\Aortaa - Sippin (Original Mix).mp3,Aortaa - Sippin (Original Mix).mp3,56.113,66.113,10.0,1.0,True,0.0
+3,trans_b,E:\Диплом\data\self_made\chill\callmeownslayer - В глубинке метели (prod. by COLDNIGHT).mp3,callmeownslayer - В глубинке метели (pro,46.37,55.418,10.0,0.9048,True,0.0
+4,body,E:\Диплом\data\self_made\chill\callmeownslayer - В глубинке метели (prod. by COLDNIGHT).mp3,callmeownslayer - В глубинке метели (pro,55.418,61.491,6.768,0.9048,True,0.0
+5,trans_a,E:\Диплом\data\self_made\chill\callmeownslayer - В глубинке метели (prod. by COLDNIGHT).mp3,callmeownslayer - В глубинке метели (pro,61.491,70.539,10.0,0.9048,True,0.0
+6,trans_b,E:\Диплом\data\self_made\chill\COMEDOZ - Ямайка (Remix).mp3,COMEDOZ - Ямайка (Remix).mp3,31.835,40.882,10.0,0.9048,True,0.0
+7,body,E:\Диплом\data\self_made\chill\COMEDOZ - Ямайка (Remix).mp3,COMEDOZ - Ямайка (Remix).mp3,40.882,48.372,8.334,0.9048,True,0.0
+8,trans_a,E:\Диплом\data\self_made\chill\COMEDOZ - Ямайка (Remix).mp3,COMEDOZ - Ямайка (Remix).mp3,48.372,57.42,10.0,0.9048,True,0.0
+9,trans_b,E:\Диплом\data\self_made\chill\Grey Killer - Cosmic River.mp3,Grey Killer - Cosmic River.mp3,28.398,37.446,10.0,0.9048,True,0.0
+10,body,E:\Диплом\data\self_made\chill\Grey Killer - Cosmic River.mp3,Grey Killer - Cosmic River.mp3,37.446,41.824,4.894,0.9048,True,0.0
+11,trans_a,E:\Диплом\data\self_made\chill\Grey Killer - Cosmic River.mp3,Grey Killer - Cosmic River.mp3,41.824,49.967,9.0,0.9048,True,0.0
+12,trans_b,E:\Диплом\data\self_made\chill\BATO - Many Lies.mp3,BATO - Many Lies.mp3,38.824,47.824,9.0,1.0,True,0.0
+13,body,E:\Диплом\data\self_made\chill\BATO - Many Lies.mp3,BATO - Many Lies.mp3,47.824,67.329,19.555,1.0,True,0.0
+14,trans_a,E:\Диплом\data\self_made\chill\BATO - Many Lies.mp3,BATO - Many Lies.mp3,67.329,78.829,11.5,1.0,True,0.0
+15,trans_b,E:\Диплом\data\self_made\chill\ROMANTICA - CRIMEWAVE.mp3,ROMANTICA - CRIMEWAVE.mp3,29.536,41.583,11.5,1.0476,True,0.0
+16,body,E:\Диплом\data\self_made\chill\ROMANTICA - CRIMEWAVE.mp3,ROMANTICA - CRIMEWAVE.mp3,41.583,50.394,8.458,1.0476,True,0.0
+17,trans_a,E:\Диплом\data\self_made\chill\ROMANTICA - CRIMEWAVE.mp3,ROMANTICA - CRIMEWAVE.mp3,50.394,60.87,10.0,1.0476,True,0.0
+18,trans_b,E:\Диплом\data\self_made\chill\Dan Korshunov - На Заре (Phonk Remix).mp3,Dan Korshunov - На Заре (Phonk Remix).mp,38.15,48.56,9.936,1.0476,True,0.0
+19,body,E:\Диплом\data\self_made\chill\Dan Korshunov - На Заре (Phonk Remix).mp3,Dan Korshunov - На Заре (Phonk Remix).mp,48.56,53.798,5.048,1.0476,True,0.0
+20,trans_a,E:\Диплом\data\self_made\chill\Dan Korshunov - На Заре (Phonk Remix).mp3,Dan Korshunov - На Заре (Phonk Remix).mp,53.798,57.988,4.0,1.0476,True,0.0
+21,trans_b,E:\Диплом\data\self_made\chill\AFELIA - Глупо.mp3,AFELIA - Глупо.mp3,24.752,33.324,9.0,0.9524,True,0.0
+22,outro,E:\Диплом\data\self_made\chill\AFELIA - Глупо.mp3,AFELIA - Глупо.mp3,33.324,47.61,15.0,0.9524,True,0.0
