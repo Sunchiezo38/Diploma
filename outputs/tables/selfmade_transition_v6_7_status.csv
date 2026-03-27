@@ -1,0 +1,7 @@
+key,value
+bundle,OK (60/60)
+seed_search,OK: best=seed43 too_short=0 dwell_pass=6
+csv_shared,OK
+wav,"OK (44.4 MB, ~264s, continuity=PASS, precue=5/7, seed=43)"
+continuity,PASS
+precue_applied,5/7 steps
