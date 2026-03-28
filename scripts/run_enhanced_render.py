@@ -703,7 +703,7 @@ def render_enhanced(bundle, struct_map, render_cfg_main) -> dict:
     intro = _read_interval(r0["A_path"], intro_start, intro_end, rate_a0, sr)
     intro = _apply_lufs_gain(intro, r0["A_path"])
     if intro.shape[1] > 0:
-        add_piece(intro, "gap")
+        add_piece(intro, "ola")       # intro→first trans via OLA
         record_seg("intro", r0["A_path"], Path(str(r0["A_path"])).name,
                    intro_start, intro_end, intro.shape[1] / sr, rate_a0)
     set_cursor(str(r0["A_path"]), intro_end)
@@ -788,7 +788,7 @@ def render_enhanced(bundle, struct_map, render_cfg_main) -> dict:
                 log(f"  [effect ERR] step {i+1}: {exc}")
 
         trans = crossfade_v615(style, a_seg, b_seg, fade_sec, sr, profile)
-        add_piece(trans.astype(np.float32), "gap")
+        add_piece(trans.astype(np.float32), "ola")  # trans→next via OLA
 
         if i < n_steps - 1:
             nrow = route_df.iloc[i + 1].to_dict()
@@ -812,7 +812,7 @@ def render_enhanced(bundle, struct_map, render_cfg_main) -> dict:
     outro = _read_exact(rl["B_path"], outro_start, 15.0, rate_last, sr)
     outro = _apply_lufs_gain(outro, rl["B_path"])
     if outro.shape[1] > 0:
-        add_piece(outro, "gap")
+        add_piece(outro, "ola")       # last piece, join_after unused
         record_seg("outro", rl["B_path"], Path(str(rl["B_path"])).name,
                    outro_start, outro_start + 15.0 * rate_last,
                    outro.shape[1] / sr, rate_last)
@@ -901,7 +901,7 @@ def main():
     log(f"\n  --- reverb_{rev_tag}  room_size={room_size}  wet={wet} ---")
     rev_mix = apply_reverb(mix, sr, room_size=room_size, wet=wet)
 
-    out_wav = OUT_RENDERS / f"{PREFIX}_seed{ANCHOR_SEED}.wav"
+    out_wav = OUT_RENDERS / f"{PREFIX}_v2_seed{ANCHOR_SEED}.wav"
     sf.write(out_wav, rev_mix.T, sr)
     wav_mb  = out_wav.stat().st_size / 1024 / 1024
     dur_sec = rev_mix.shape[1] / sr
