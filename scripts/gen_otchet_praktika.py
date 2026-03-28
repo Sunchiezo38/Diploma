@@ -14,7 +14,7 @@ import os
 
 OUT = os.path.join(
     os.path.dirname(__file__), "..", "outputs",
-    "Otchet_Praktika_Konovalov_2026_v3.docx",
+    "Otchet_Praktika_Konovalov_2026_v4.docx",
 )
 
 doc = Document()
@@ -806,6 +806,24 @@ p_multi([
      "Production candidate: slowed_090 \u00d7 reverb_medium "
      "(room=0.7, wet=0.3), 197s.", False, False),
 ])
+
+p("Сравнение трёх вариантов замедления представлено на рисунке 3.")
+
+FIGURES_DIR = os.path.join(os.path.dirname(__file__), "..", "outputs", "figures")
+doc.add_picture(os.path.join(FIGURES_DIR, "slowed_comparison_seed54.png"),
+                width=Inches(5.5))
+last_par = doc.paragraphs[-1]
+last_par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+fig3_caption = doc.add_paragraph()
+fig3_caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
+fig3_caption.paragraph_format.first_line_indent = Cm(0)
+fig3_caption.paragraph_format.space_before = Pt(6)
+fig3_run = fig3_caption.add_run("Рисунок 3 \u2014 Сравнение slowed вариантов")
+fig3_run.font.size = Pt(12)
+fig3_run.font.italic = True
+fig3_run.font.name = "Times New Roman"
+
+blank()
 
 p_multi([
     ("Структурно-осознанные переходы (structure-aware v2). ", True, False),
