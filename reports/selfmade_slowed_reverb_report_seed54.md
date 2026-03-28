@@ -3,7 +3,7 @@
 **Date:** 2026-03-28
 **Base:** slowed_090  SLOWED_FACTOR=0.9  (-1.8 semitones)
 **Reverb:** Schroeder (4 comb + 2 allpass)
-**Base duration:** 315s
+**Base duration:** 197s
 **Base continuity:** PASS
 
 ---
@@ -12,9 +12,9 @@
 
 | variant | room_size | wet | dur_sec | MB | WAV |
 |---------|-----------|-----|---------|----|-----|
-| slowed_090_reverb_light | 0.5 | 0.2 | **315s** | 52.9 | `selfmade_slowed_090_reverb_light_v2_seed54.wav` |
-| slowed_090_reverb_medium | 0.7 | 0.3 | **315s** | 52.9 | `selfmade_slowed_090_reverb_medium_v2_seed54.wav` |
-| slowed_090_reverb_heavy | 0.85 | 0.45 | **315s** | 52.9 | `selfmade_slowed_090_reverb_heavy_v2_seed54.wav` |
+| slowed_090_reverb_light | 0.5 | 0.2 | **197s** | 33.1 | `selfmade_slowed_090_reverb_light_v3_seed54.wav` |
+| slowed_090_reverb_medium | 0.7 | 0.3 | **197s** | 33.1 | `selfmade_slowed_090_reverb_medium_v3_seed54.wav` |
+| slowed_090_reverb_heavy | 0.85 | 0.45 | **197s** | 33.1 | `selfmade_slowed_090_reverb_heavy_v3_seed54.wav` |
 
 ## Subjective assessment
 

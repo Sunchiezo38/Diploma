@@ -538,7 +538,7 @@ def render_slowed_base(bundle, struct_map, render_cfg_main) -> dict:
                 n_drop_applied += 1
 
         b_seg = _read_exact(row["B_path"], b_read_from, b_heard, rate_b, sr)
-        set_cursor(str(row["B_path"]), entry_t + b_heard * rate_b)
+        set_cursor(str(row["B_path"]), b_read_from + b_heard * rate_b)
         record_seg("trans_b", row["B_path"], b_title,
                    entry_t, entry_t + b_heard * rate_b, b_heard, rate_b)
 
@@ -663,7 +663,7 @@ def main():
         log(f"\n  --- reverb_{rev_tag}  room_size={room_size}  wet={wet} ---")
         rev_mix = apply_reverb(mix, sr, room_size=room_size, wet=wet)
         out_wav = OUT_RENDERS / (
-            f"selfmade_slowed_{BASE_TAG}_reverb_{rev_tag}_v2_seed{ANCHOR_SEED}.wav"
+            f"selfmade_slowed_{BASE_TAG}_reverb_{rev_tag}_v3_seed{ANCHOR_SEED}.wav"
         )
         sf.write(out_wav, rev_mix.T, sr)
         wav_mb  = out_wav.stat().st_size / 1024 / 1024
