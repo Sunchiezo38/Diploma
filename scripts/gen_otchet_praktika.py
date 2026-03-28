@@ -14,7 +14,7 @@ import os
 
 OUT = os.path.join(
     os.path.dirname(__file__), "..", "outputs",
-    "Otchet_Praktika_Konovalov_2026_v11.docx",
+    "Otchet_Praktika_Konovalov_2026_v12.docx",
 )
 
 doc = Document()
@@ -672,7 +672,7 @@ add_table(
     ],
 )
 
-p("Из таблицы 1 видно, что разработанная система и rekordbox решают "
+p("Как следует из таблицы 1, разработанная система и rekordbox решают "
   "разные задачи. Pioneer rekordbox является инструментом для "
   "профессионального DJ с ручным управлением, тогда как разработанная "
   "система ориентирована на полностью автоматическую генерацию "
@@ -879,7 +879,7 @@ p_multi([
      "длительность 197 с.", False, False),
 ])
 
-p("Сравнение трёх вариантов замедления представлено на рисунке 3.")
+p("Сравнение трёх вариантов замедления представлено на рисунке 1.")
 
 FIGURES_DIR = os.path.join(os.path.dirname(__file__), "..", "outputs", "figures")
 doc.add_picture(os.path.join(FIGURES_DIR, "slowed_comparison_seed54.png"),
@@ -890,7 +890,7 @@ fig3_caption = doc.add_paragraph()
 fig3_caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
 fig3_caption.paragraph_format.first_line_indent = Cm(0)
 fig3_caption.paragraph_format.space_before = Pt(6)
-fig3_run = fig3_caption.add_run("Рисунок 3 \u2014 Сравнение вариантов режима замедления")
+fig3_run = fig3_caption.add_run("Рисунок 1 \u2014 Сравнение вариантов режима замедления")
 fig3_run.font.size = Pt(12)
 fig3_run.font.italic = True
 fig3_run.font.name = "Times New Roman"
@@ -922,7 +922,7 @@ p("Спроектирован и реализован программный к�
   "генератор DJ-эффектов (5 типов), конвейер аудио-улучшений "
   "(LUFS-нормализация, привязка к долям такта), замедленный рендер "
   "с реверберацией (алгоритм Шрёдера [10]) и структурно-осознанные "
-  "переходы (см. рисунок 3).")
+  "переходы (см. рисунок 1).")
 
 
 # ======================================================================
@@ -954,7 +954,7 @@ p("Вычисление по формуле (1) отдаёт предпочте�
   "и focus. Это свидетельствует об ограниченности универсального "
   "подхода для сценарных задач.")
 
-p("На рисунке 1 представлена энергетическая дуга маршрута, "
+p("На рисунке 2 представлена энергетическая дуга маршрута, "
   "построенного для начального значения генератора seed = 54. "
   "Визуализация демонстрирует динамику энергии в ходе микса "
   "и плавность переходов между треками.")
@@ -969,14 +969,14 @@ fig1_caption = doc.add_paragraph()
 fig1_caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
 fig1_caption.paragraph_format.first_line_indent = Cm(0)
 fig1_caption.paragraph_format.space_before = Pt(6)
-fig1_run = fig1_caption.add_run("Рисунок 1 \u2014 Энергетическая дуга маршрута (seed = 54)")
+fig1_run = fig1_caption.add_run("Рисунок 2 \u2014 Энергетическая дуга маршрута (seed = 54)")
 fig1_run.font.size = Pt(12)
 fig1_run.font.italic = True
 fig1_run.font.name = "Times New Roman"
 
 blank()
 
-p("На рисунке 2 представлена карта переходов маршрута, отображающая "
+p("На рисунке 3 представлена карта переходов маршрута, отображающая "
   "последовательность треков и параметры каждого перехода.")
 
 doc.add_picture(os.path.join(FIGURES_DIR, "route_transition_map_seed54.png"),
@@ -987,7 +987,7 @@ fig2_caption = doc.add_paragraph()
 fig2_caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
 fig2_caption.paragraph_format.first_line_indent = Cm(0)
 fig2_caption.paragraph_format.space_before = Pt(6)
-fig2_run = fig2_caption.add_run("Рисунок 2 \u2014 Карта переходов маршрута (seed = 54)")
+fig2_run = fig2_caption.add_run("Рисунок 3 \u2014 Карта переходов маршрута (seed = 54)")
 fig2_run.font.size = Pt(12)
 fig2_run.font.italic = True
 fig2_run.font.name = "Times New Roman"
