@@ -14,7 +14,7 @@ import os
 
 OUT = os.path.join(
     os.path.dirname(__file__), "..", "outputs",
-    "Otchet_Praktika_Konovalov_2026.docx",
+    "Otchet_Praktika_Konovalov_2026_v2.docx",
 )
 
 doc = Document()
@@ -275,17 +275,19 @@ blank()
 p("Московский институт электроники и математики", align="center", size=14)
 p("им. А.Н. Тихонова", align="center", size=14)
 blank()
+p("Департамент компьютерной инженерии", align="center", size=14)
 blank()
 blank()
 blank()
-p("ОТЧЁТ ПО ПРАКТИКЕ", bold=True, align="center", size=16)
+p("ОТЧЁТ", bold=True, align="center", size=16)
+p("по производственной практике", bold=True, align="center", size=14)
+p("(научно-исследовательская работа)", bold=True, align="center", size=14)
 blank()
 
 p("Разработка и верификация программного комплекса", bold=True, align="center", size=14)
 p("для автоматизированной генерации", bold=True, align="center", size=14)
 p("сценарных музыкальных миксов", bold=True, align="center", size=14)
 
-blank()
 blank()
 blank()
 blank()
@@ -302,13 +304,120 @@ blank()
 blank()
 blank()
 blank()
-blank()
 
 p("Москва, 2026", align="center", size=14)
 
-# --- New section for TOC (page 2, still no page numbers) ---
+# --- New section for ЗАДАНИЕ (page 2, no page numbers) ---
 doc.add_section()
-sec2 = doc.sections[1]
+sec_task = doc.sections[1]
+sec_task.top_margin = Mm(20)
+sec_task.bottom_margin = Mm(20)
+sec_task.left_margin = Mm(30)
+sec_task.right_margin = Mm(15)
+sec_task.footer.is_linked_to_previous = False
+for par in sec_task.footer.paragraphs:
+    par.text = ""
+
+# ======================================================================
+# ЗАДАНИЕ НА ПРАКТИКУ
+# ======================================================================
+doc.add_heading("ЗАДАНИЕ НА ПРАКТИКУ", level=1)
+blank()
+
+p_multi([
+    ("Тема: ", True, False),
+    ("Разработка и верификация программного комплекса для автоматизированной "
+     "генерации сценарных музыкальных миксов.", False, False),
+])
+
+p_multi([
+    ("Вид практики: ", True, False),
+    ("производственная практика (научно-исследовательская работа).", False, False),
+])
+
+p_multi([
+    ("Срок прохождения: ", True, False),
+    ("12.01.2026 \u2013 28.03.2026.", False, False),
+])
+
+p_multi([
+    ("Место прохождения: ", True, False),
+    ("НИУ ВШЭ, Московский институт электроники и математики "
+     "им. А.Н. Тихонова, Департамент компьютерной инженерии.", False, False),
+])
+
+p_multi([
+    ("Руководитель: ", True, False),
+    ("Грошев М.С., стажёр-исследователь, НИУ ВШЭ МИЭМ.", False, False),
+])
+
+blank()
+p("Цель практики:", bold=True)
+
+p("Разработка и экспериментальное исследование методов ранжирования "
+  "для автоматической генерации музыкальных миксов, адаптированных "
+  "под заданный контекст использования.")
+
+blank()
+p("Задачи практики:", bold=True)
+
+numbered_item(1,
+    "Провести анализ предметной области автоматического диджеинга "
+    "и существующих подходов к музыкальным рекомендациям. Выполнить "
+    "сравнительный анализ с промышленным ПО (Pioneer rekordbox).")
+numbered_item(2,
+    "Сформировать self-made корпус музыкальных треков (466 файлов, "
+    "7 жанров). Извлечь акустические признаки (BPM, energy, key, "
+    "timbre_sim, chroma_sim) и структурные маркеры (drop_sec, "
+    "outro_start_sec, energy_profile) с помощью библиотеки librosa.")
+numbered_item(3,
+    "Спроектировать и реализовать программный комплекс для "
+    "рендеринга непрерывных аудиомиксов на основе итеративной "
+    "методологии «пирамиды качества» (v1\u2013v6.15).")
+numbered_item(4,
+    "Разработать эвристические модели ранжирования: универсальную "
+    "(score2) и сценарно-адаптивную (Weighted Scorer) для четырёх "
+    "профилей (background, workout, club, focus).")
+numbered_item(5,
+    "Реализовать DJ-style layer (balanced, expressive, bold), "
+    "механизм pre-cue softening, vocal-aware логику и "
+    "структурно-осознанные переходы (structure-aware v2).")
+numbered_item(6,
+    "Разработать методологию ML-сравнения на основе метрики NDCG@5 "
+    "и синтетического Ground Truth. Обучить LTR-модель "
+    "(RandomForestRegressor) и провести сравнительный эксперимент.")
+numbered_item(7,
+    "Подготовить отчётные материалы: отчёт по практике, "
+    "презентацию к предзащите, демонстрационные аудио-артефакты.")
+
+blank()
+p("Ожидаемые результаты:", bold=True)
+
+dash_item("Верифицированный программный прототип (36 скриптов, Python 3.8).")
+dash_item("Финальный production WAV-микс (seed=54, \u2248291 с, 49.0 МБ).")
+dash_item("Экспериментальное подтверждение преимущества LTR-модели "
+          "(NDCG@5 до 0.92, прирост до +150% к baseline).")
+dash_item("Отчёт по практике с таблицами и приложением.")
+
+blank()
+blank()
+
+p_multi([
+    ("Руководитель практики: ", False, False),
+    ("_______________ / Грошев М.С. /", False, False),
+], indent=False)
+blank()
+p_multi([
+    ("Студент: ", False, False),
+    ("_______________ / Коновалов А.А. /", False, False),
+], indent=False)
+blank()
+p("Дата выдачи задания: 12 января 2026 г.", indent=False)
+
+
+# --- New section for TOC (page 3, still no page numbers) ---
+doc.add_section()
+sec2 = doc.sections[2]
 sec2.top_margin = Mm(20)
 sec2.bottom_margin = Mm(20)
 sec2.left_margin = Mm(30)
@@ -324,30 +433,30 @@ doc.add_heading("ОГЛАВЛЕНИЕ", level=1)
 blank()
 
 toc_items = [
-    ("Введение", "3"),
-    ("1 Анализ предметной области и постановка задачи", "5"),
-    ("  1.1 Обзор существующих подходов к автоматическому диджеингу", "5"),
-    ("  1.2 Сравнительный анализ с существующими решениями", "6"),
-    ("  1.3 Постановка задачи исследования", "7"),
-    ("2 Проектирование и реализация программного комплекса", "8"),
-    ("  2.1 Архитектура системы и методология «пирамиды качества»", "8"),
-    ("  2.2 Формирование корпуса данных и извлечение признаков", "9"),
-    ("  2.3 Реализация конвейера рендеринга", "10"),
-    ("  2.4 Обеспечение технического качества аудио", "11"),
-    ("  2.5 Расширения системы", "12"),
-    ("3 Разработка и верификация эвристических моделей", "14"),
-    ("  3.1 Реализация базовой модели ранжирования", "14"),
-    ("  3.2 Разработка DJ-style layer", "15"),
-    ("  3.3 Разработка концепции сценарных плейлистов", "16"),
-    ("  3.4 Реализация взвешенной эвристической модели", "16"),
-    ("4 Экспериментальное исследование моделей ранжирования", "17"),
-    ("  4.1 Методология ML-сравнения", "17"),
-    ("  4.2 Проведение эксперимента", "18"),
-    ("  4.3 Анализ результатов", "18"),
-    ("  4.4 Обсуждение ограничений", "19"),
-    ("Заключение", "21"),
-    ("Список использованных источников", "23"),
-    ("Приложение А Сводная таблица экспериментов", "24"),
+    ("Введение", "4"),
+    ("1 Анализ предметной области и постановка задачи", "6"),
+    ("  1.1 Обзор существующих подходов к автоматическому диджеингу", "6"),
+    ("  1.2 Сравнительный анализ с существующими решениями", "7"),
+    ("  1.3 Постановка задачи исследования", "8"),
+    ("2 Проектирование и реализация программного комплекса", "9"),
+    ("  2.1 Архитектура системы и методология «пирамиды качества»", "9"),
+    ("  2.2 Формирование корпуса данных и извлечение признаков", "10"),
+    ("  2.3 Реализация конвейера рендеринга", "11"),
+    ("  2.4 Обеспечение технического качества аудио", "12"),
+    ("  2.5 Расширения системы", "13"),
+    ("3 Разработка и верификация эвристических моделей", "15"),
+    ("  3.1 Реализация базовой модели ранжирования", "15"),
+    ("  3.2 Разработка DJ-style layer", "16"),
+    ("  3.3 Разработка концепции сценарных плейлистов", "17"),
+    ("  3.4 Реализация взвешенной эвристической модели", "17"),
+    ("4 Экспериментальное исследование моделей ранжирования", "18"),
+    ("  4.1 Методология ML-сравнения", "18"),
+    ("  4.2 Проведение эксперимента", "19"),
+    ("  4.3 Анализ результатов", "19"),
+    ("  4.4 Обсуждение ограничений", "20"),
+    ("Заключение", "22"),
+    ("Список использованных источников", "24"),
+    ("Приложение А Сводная таблица экспериментов", "26"),
 ]
 
 for item, pg in toc_items:
@@ -360,9 +469,9 @@ for item, pg in toc_items:
     run.font.name = "Times New Roman"
     run.font.size = Pt(14)
 
-# --- New section for body (page 3+, with page numbers) ---
+# --- New section for body (page 4+, with page numbers) ---
 doc.add_section()
-sec3 = doc.sections[2]
+sec3 = doc.sections[3]
 sec3.top_margin = Mm(20)
 sec3.bottom_margin = Mm(20)
 sec3.left_margin = Mm(30)
@@ -372,7 +481,7 @@ sec3.footer.is_linked_to_previous = False
 add_page_number_footer(sec3)
 # Set starting page number to 3
 sectPr = sec3._sectPr
-pgNumType = parse_xml(f'<w:pgNumType {nsdecls("w")} w:start="3"/>')
+pgNumType = parse_xml(f'<w:pgNumType {nsdecls("w")} w:start="4"/>')
 sectPr.append(pgNumType)
 
 # ======================================================================
@@ -944,49 +1053,110 @@ doc.add_heading("СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ"
 blank()
 
 references = [
-    "Cliff, D. Hang the DJ: Automatic Sequencing and Seamless Mixing of "
-    "Dance-Music Tracks / D. Cliff. \u2014 Technical Report, HP Labs, 2000. \u2014 22 p.",
-
-    "Burred, J.J. Hierarchical Automatic Audio Signal Classification / "
-    "J.J. Burred, A. Lerch // Journal of the Audio Engineering Society. \u2014 "
-    "2004. \u2014 Vol. 52, no. 7/8. \u2014 P. 724\u2013739.",
-
+    # 1 — LTR overview
     "Burges, C.J.C. From RankNet to LambdaRank to LambdaMART: An Overview / "
     "C.J.C. Burges. \u2014 Microsoft Research Technical Report MSR-TR-2010-82. \u2014 "
     "2010. \u2014 11 p.",
 
+    # 2 — NDCG
     "J\u00e4rvelin, K. Cumulated Gain-Based Evaluation of IR Techniques / "
     "K. J\u00e4rvelin, J. Kek\u00e4l\u00e4inen // ACM Transactions on Information "
     "Systems. \u2014 2002. \u2014 Vol. 20, no. 4. \u2014 P. 422\u2013446.",
 
-    "McFee, B. librosa: Audio and Music Signal Analysis in Python / B. McFee "
-    "[et al.] // Proceedings of the 14th Python in Science Conference. \u2014 "
-    "2015. \u2014 P. 18\u201324.",
+    # 3 — LTR: Learning to Rank for IR
+    "Liu, T.-Y. Learning to Rank for Information Retrieval / T.-Y. Liu // "
+    "Foundations and Trends in Information Retrieval. \u2014 2009. \u2014 "
+    "Vol. 3, no. 3. \u2014 P. 225\u2013331.",
 
-    "McFee, B. Analyzing Song Structure with Spectral Clustering / B. McFee, "
-    "D.P.W. Ellis // Proceedings of ISMIR. \u2014 2014. \u2014 P. 1\u20136.",
+    # 4 — LTR: pairwise approach
+    "Cao, Z. Learning to Rank: From Pairwise Approach to Listwise Approach / "
+    "Z. Cao [et al.] // Proceedings of the 24th International Conference on "
+    "Machine Learning (ICML). \u2014 2007. \u2014 P. 129\u2013136.",
 
-    "Schedl, M. Music Recommendation Systems: Techniques, Use Cases, and "
-    "Challenges / M. Schedl [et al.] // Recommender Systems Handbook / "
-    "ed. F. Ricci. \u2014 Springer, 2022. \u2014 P. 927\u2013971.",
+    # 5 — Random Forests
+    "Breiman, L. Random Forests / L. Breiman // Machine Learning. \u2014 "
+    "2001. \u2014 Vol. 45, no. 1. \u2014 P. 5\u201332.",
 
+    # 6 — scikit-learn
     "Pedregosa, F. Scikit-learn: Machine Learning in Python / F. Pedregosa "
     "[et al.] // Journal of Machine Learning Research. \u2014 2011. \u2014 "
     "Vol. 12. \u2014 P. 2825\u20132830.",
 
+    # 7 — librosa
+    "McFee, B. librosa: Audio and Music Signal Analysis in Python / B. McFee "
+    "[et al.] // Proceedings of the 14th Python in Science Conference. \u2014 "
+    "2015. \u2014 P. 18\u201324.",
+
+    # 8 — librosa 0.10 release
+    "McFee, B. librosa 0.10: Audio and Music Signal Analysis in Python, "
+    "Release 0.10.0 [Электронный ресурс] / B. McFee [et al.]. \u2014 2023. \u2014 "
+    "Режим доступа: https://librosa.org/doc/latest/. \u2014 (дата обращения: 28.03.2026).",
+
+    # 9 — Song structure
+    "McFee, B. Analyzing Song Structure with Spectral Clustering / B. McFee, "
+    "D.P.W. Ellis // Proceedings of ISMIR. \u2014 2014. \u2014 P. 1\u20136.",
+
+    # 10 — Auto DJ
+    "Cliff, D. Hang the DJ: Automatic Sequencing and Seamless Mixing of "
+    "Dance-Music Tracks / D. Cliff. \u2014 Technical Report, HP Labs, 2000. \u2014 22 p.",
+
+    # 11 — Audio classification
+    "Burred, J.J. Hierarchical Automatic Audio Signal Classification / "
+    "J.J. Burred, A. Lerch // Journal of the Audio Engineering Society. \u2014 "
+    "2004. \u2014 Vol. 52, no. 7/8. \u2014 P. 724\u2013739.",
+
+    # 12 — Music recommendation systems
+    "Schedl, M. Music Recommendation Systems: Techniques, Use Cases, and "
+    "Challenges / M. Schedl [et al.] // Recommender Systems Handbook / "
+    "ed. F. Ricci. \u2014 Springer, 2022. \u2014 P. 927\u2013971.",
+
+    # 13 — Schroeder reverb
     "Schroeder, M.R. Natural Sounding Artificial Reverberation / M.R. Schroeder "
     "// Journal of the Audio Engineering Society. \u2014 1962. \u2014 Vol. 10, "
     "no. 3. \u2014 P. 219\u2013223.",
 
-    "Breiman, L. Random Forests / L. Breiman // Machine Learning. \u2014 "
-    "2001. \u2014 Vol. 45, no. 1. \u2014 P. 5\u201332.",
+    # 14 — Physical audio
+    "Smith, J.O. Physical Audio Signal Processing / J.O. Smith. \u2014 "
+    "W3K Publishing, 2010. \u2014 814 p.",
 
+    # 15 — Audio fingerprinting
     "Sonnleitner, R. Robust Quad-Based Audio Fingerprinting / R. Sonnleitner, "
     "G. Widmer // IEEE/ACM Transactions on Audio, Speech, and Language "
     "Processing. \u2014 2016. \u2014 Vol. 24, no. 3. \u2014 P. 409\u2013421.",
 
-    "Smith, J.O. Physical Audio Signal Processing / J.O. Smith. \u2014 "
-    "W3K Publishing, 2010. \u2014 814 p.",
+    # 16 — python-docx
+    "Canny, S. python-docx: Create, read, and update Microsoft Word .docx files, "
+    "version 1.1.2 [Электронный ресурс] / S. Canny. \u2014 2024. \u2014 "
+    "Режим доступа: https://python-docx.readthedocs.io/. \u2014 (дата обращения: 28.03.2026).",
+
+    # 17 — Pioneer rekordbox
+    "Pioneer DJ Corporation. rekordbox: DJ Software \u2014 Instruction Manual, "
+    "version 6.x [Электронный ресурс]. \u2014 AlphaTheta Corporation, 2024. \u2014 "
+    "Режим доступа: https://rekordbox.com/en/support/. \u2014 (дата обращения: 28.03.2026).",
+
+    # 18 — Pioneer rekordbox CloudDirectPlay
+    "Pioneer DJ Corporation. rekordbox CloudDirectPlay and Automated Transitions "
+    "[Электронный ресурс]. \u2014 AlphaTheta Corporation, 2024. \u2014 "
+    "Режим доступа: https://rekordbox.com/en/feature/. \u2014 (дата обращения: 28.03.2026).",
+
+    # 19 — numpy
+    "Harris, C.R. Array Programming with NumPy / C.R. Harris [et al.] // "
+    "Nature. \u2014 2020. \u2014 Vol. 585, no. 7825. \u2014 P. 357\u2013362.",
+
+    # 20 — scipy
+    "Virtanen, P. SciPy 1.0: Fundamental Algorithms for Scientific Computing "
+    "in Python / P. Virtanen [et al.] // Nature Methods. \u2014 2020. \u2014 "
+    "Vol. 17, no. 3. \u2014 P. 261\u2013272.",
+
+    # 21 — LTR: LambdaMART practical
+    "Wu, Q. Adapting Boosting for Information Retrieval Measures / Q. Wu, "
+    "C.J.C. Burges, K.M. Svore, J. Gao // Information Retrieval. \u2014 "
+    "2010. \u2014 Vol. 13, no. 3. \u2014 P. 254\u2013270.",
+
+    # 22 — soundfile
+    "Bastien Liutkus. SoundFile: An Audio Library Based on libsndfile, "
+    "version 0.13 [Электронный ресурс]. \u2014 2024. \u2014 "
+    "Режим доступа: https://python-soundfile.readthedocs.io/. \u2014 (дата обращения: 28.03.2026).",
 ]
 
 for i, ref in enumerate(references, 1):
