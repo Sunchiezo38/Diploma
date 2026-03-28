@@ -14,7 +14,7 @@ import os
 
 OUT = os.path.join(
     os.path.dirname(__file__), "..", "outputs",
-    "Otchet_Praktika_Konovalov_2026_v2.docx",
+    "Otchet_Praktika_Konovalov_2026_v3.docx",
 )
 
 doc = Document()
@@ -840,6 +840,45 @@ p("Модель отдаёт предпочтение трекам, близки
   "(NDCG@5 \u2192 0) при генерации микса, не соответствующего стилю "
   "стартового трека, что доказывает неэффективность универсального "
   "подхода для сценарных задач.")
+
+p("На рисунке 1 представлена энергетическая дуга маршрута, "
+  "построенного для seed=54. Визуализация демонстрирует динамику "
+  "энергии в ходе микса и плавность переходов между треками.")
+
+FIGURES_DIR = os.path.join(os.path.dirname(__file__), "..", "outputs", "figures")
+
+doc.add_picture(os.path.join(FIGURES_DIR, "route_energy_arc_seed54.png"),
+                width=Inches(5.5))
+last_par = doc.paragraphs[-1]
+last_par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+fig1_caption = doc.add_paragraph()
+fig1_caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
+fig1_caption.paragraph_format.first_line_indent = Cm(0)
+fig1_caption.paragraph_format.space_before = Pt(6)
+fig1_run = fig1_caption.add_run("Рисунок 1 \u2014 Энергетическая дуга маршрута seed=54")
+fig1_run.font.size = Pt(12)
+fig1_run.font.italic = True
+fig1_run.font.name = "Times New Roman"
+
+blank()
+
+p("На рисунке 2 представлена карта переходов маршрута, отображающая "
+  "последовательность треков и параметры каждого перехода.")
+
+doc.add_picture(os.path.join(FIGURES_DIR, "route_transition_map_seed54.png"),
+                width=Inches(5.5))
+last_par = doc.paragraphs[-1]
+last_par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+fig2_caption = doc.add_paragraph()
+fig2_caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
+fig2_caption.paragraph_format.first_line_indent = Cm(0)
+fig2_caption.paragraph_format.space_before = Pt(6)
+fig2_run = fig2_caption.add_run("Рисунок 2 \u2014 Карта переходов маршрута seed=54")
+fig2_run.font.size = Pt(12)
+fig2_run.font.italic = True
+fig2_run.font.name = "Times New Roman"
+
+blank()
 
 
 doc.add_heading("3.2 Разработка DJ-style layer", level=2)
