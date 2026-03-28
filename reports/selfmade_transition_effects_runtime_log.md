@@ -1,0 +1,32 @@
+# selfmade_transition_effects runtime log
+
+```
+[03:23:08] ============================================================
+[03:23:08] render_with_effects  seed=54  variant=precue_subtle
+[03:23:08] ============================================================
+[03:23:08]   struct map: 464 tracks
+[03:23:08]   ffmpeg: True
+[03:23:08]   loading bundle ...
+[03:23:09]   bundle: 60 tracks ok
+[03:23:09] 
+  === render_with_effects  seed=54 ===
+[03:23:09]   anchor: [chill] Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3
+[03:23:49]   route: 7 steps  mode=smooth  avg_score2=1.0925
+[03:23:49]   dwell: 6/6  too_short: 0
+[03:23:52]   [precue] step 1: duck -1.5dB  eff_pre=6.0s
+[03:23:54]   [precue] step 2: duck -1.5dB  eff_pre=6.0s
+[03:23:54]   [vocal_dg] step 3: single_phrase_blend->phrase_fade
+[03:23:55]   [precue] step 3: duck -1.5dB  eff_pre=6.0s
+[03:23:55]   [vocal_dg] step 4: bass_swap->filter_fade
+[03:23:56]   [precue] step 4: duck -1.5dB  eff_pre=6.0s
+[03:23:56]   [effect] step 4: whoosh @ between  (ej=0.154 s2=1.086 bpmd=9)
+[03:23:58]   [precue] step 5: duck -1.5dB  eff_pre=6.0s
+[03:23:58]   [vocal_dg] step 6: bass_swap->filter_fade
+[03:23:58]   [precue] step 6: duck -1.5dB  eff_pre=6.0s
+[03:23:58]   [effect] step 6: whoosh @ between  (ej=0.146 s2=0.885 bpmd=8)
+[03:23:59]   [vocal_dg] step 7: single_phrase_blend->phrase_fade
+[03:24:00]   [precue] step 7: duck -1.5dB  eff_pre=6.0s
+[03:24:00]   [effect] step 7: riser @ end_of_a  (ej=0.025 s2=1.314 bpmd=0)
+[03:24:02]   WAV: 49.0 MB, ~291s  body:6  effects:3/7  drop_v2:5/7  precue:7/7  cont:PASS
+[03:24:02]   Report: E:\Диплом_Claude\reports\selfmade_transition_effects_report.md
+```
