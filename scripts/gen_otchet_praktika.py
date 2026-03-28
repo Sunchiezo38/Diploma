@@ -14,7 +14,7 @@ import os
 
 OUT = os.path.join(
     os.path.dirname(__file__), "..", "outputs",
-    "Otchet_Praktika_Konovalov_2026_v10.docx",
+    "Otchet_Praktika_Konovalov_2026_v11.docx",
 )
 
 doc = Document()
@@ -546,8 +546,8 @@ p("Профессиональный диджеинг остаётся искус
   "обработки сигналов, рекомендательных систем и машинного обучения.")
 
 p("Актуальность работы обусловлена растущим спросом на интеллектуальные системы "
-  "управления музыкальным контентом [12]. Существующие подходы к автоматическому "
-  "диджеингу [10], как правило, ограничиваются простыми правилами (выравнивание "
+  "управления музыкальным контентом [1]. Существующие подходы к автоматическому "
+  "диджеингу [2], как правило, ограничиваются простыми правилами (выравнивание "
   "темпа, базовый кроссфейд) и не учитывают контекст использования. Данная "
   "работа предлагает комплексный подход, объединяющий эвристические модели, "
   "конвейер рендеринга аудио и модели машинного обучения для генерации "
@@ -614,7 +614,7 @@ doc.add_heading("1.1 Обзор существующих подходов к а�
 
 p("Автоматический диджеинг является активно развивающейся областью на стыке "
   "музыкальных информационных технологий, цифровой обработки сигналов и "
-  "систем искусственного интеллекта [10, 12]. Современные системы можно "
+  "систем искусственного интеллекта [1, 2]. Современные системы можно "
   "условно разделить на три категории.")
 
 p_multi([
@@ -635,7 +635,7 @@ p_multi([
 
 p_multi([
     ("Системы на основе машинного обучения ", True, False),
-    ("(Learning-to-Rank) [1, 3] являются наиболее современным направлением. "
+    ("(Learning-to-Rank) [3, 4] являются наиболее современным направлением. "
      "Они обучаются на данных и способны улавливать нелинейные зависимости "
      "между признаками треков, что позволяет генерировать более качественные "
      "и релевантные последовательности.", False, False),
@@ -646,7 +646,7 @@ doc.add_heading("1.2 Сравнительный анализ с существу
 
 p("Для позиционирования разработанной системы был "
   "проведён сравнительный анализ с распространённым программным "
-  "обеспечением для DJ-сведения \u2014 Pioneer rekordbox [17, 18]. "
+  "обеспечением для DJ-сведения \u2014 Pioneer rekordbox [5, 6]. "
   "Результаты сравнения представлены в таблице 1.")
 
 # TABLE 1 — Comparison with rekordbox (5 rows)
@@ -850,7 +850,7 @@ p_multi([
     ("Генератор DJ-эффектов. ", True, False),
     ("Создан модуль, синтезирующий 5 типов эффектов (нарастание, "
      "удар, шум, барабанная дробь, виниловый скрэтч) математически "
-     "средствами библиотек NumPy [19] и SciPy [20], "
+     "средствами библиотек NumPy [8] и SciPy [9], "
      "без использования внешних аудиосэмплов. В тестовых прогонах "
      "3 из 7 переходов получают автоматическое звуковое "
      "оформление.", False, False),
@@ -870,7 +870,7 @@ p_multi([
 p_multi([
     ("Замедленный рендер с реверберацией. ", True, False),
     ("Три варианта замедления (коэффициенты 0.90, 0.85, 0.75) и "
-     "реверберация по алгоритму Шрёдера [13] "
+     "реверберация по алгоритму Шрёдера [10] "
      "(4 гребенчатых + 2 всепропускающих фильтра) в трёх "
      "вариантах интенсивности. Все варианты прошли проверку "
      "непрерывности. Рекомендуемый вариант: замедление 0.90 "
@@ -921,7 +921,7 @@ p("Спроектирован и реализован программный к�
   "структурных признаков (см. таблицу 2). Реализованы расширения: "
   "генератор DJ-эффектов (5 типов), конвейер аудио-улучшений "
   "(LUFS-нормализация, привязка к долям такта), замедленный рендер "
-  "с реверберацией (алгоритм Шрёдера [13]) и структурно-осознанные "
+  "с реверберацией (алгоритм Шрёдера [10]) и структурно-осознанные "
   "переходы (см. рисунок 3).")
 
 
@@ -947,10 +947,12 @@ p("где bpm_diff \u2014 разница в темпе между текущей
 
 p("Вычисление по формуле (1) отдаёт предпочтение трекам, наиболее "
   "близким к текущему по темпу и энергии. Однако, как показано "
-  "в главе 4, качество ранжирования по формуле (1) существенно "
-  "снижается (NDCG@5 \u2192 0) при генерации микса, не "
-  "соответствующего стилю стартового трека, что свидетельствует "
-  "об ограниченности универсального подхода для сценарных задач.")
+  "в главе 4, при генерации микса, не соответствующего стилю "
+  "стартового трека, качество ранжирования снижается до "
+  "сравнительно невысоких значений \u2014 от 0.360 до 0.588 "
+  "по метрике NDCG@5 \u2014 особенно в сценариях background "
+  "и focus. Это свидетельствует об ограниченности универсального "
+  "подхода для сценарных задач.")
 
 p("На рисунке 1 представлена энергетическая дуга маршрута, "
   "построенного для начального значения генератора seed = 54. "
@@ -1047,7 +1049,7 @@ p("Реализованы две эвристические модели ран�
   "предварительного приглушения (\u22121.5 дБ / 0.5 с) и логика "
   "учёта вокала (порог HR = 0.85). Разработана концепция четырёх "
   "сценарных профилей (см. раздел 3.3). Взвешенная модель показала "
-  "средний прирост NDCG@5 [2] на +0.23 относительно базовой, "
+  "средний прирост NDCG@5 [11] на +0.23 относительно базовой, "
   "подтвердив необходимость адаптации под контекст.")
 
 
@@ -1073,7 +1075,7 @@ p("В эксперименте участвовали три модели:")
 
 numbered_item(1, "Baseline (score_proxy) \u2014 универсальная эвристика.")
 numbered_item(2, "взвешенный оценщик \u2014 сценарно-адаптивная эвристика.")
-numbered_item(3, "LTR-модель (RandomForest [5, 6]), "
+numbered_item(3, "LTR-модель (RandomForest [12, 13]), "
               "обученная на синтетических данных релевантности.")
 
 
@@ -1149,9 +1151,9 @@ p("Следующим шагом является переход к сбору �
 p("Выводы по главе 4.", bold=True)
 
 p("Разработана и применена строгая методология ML-сравнения на основе "
-  "LTR-подхода [1, 3] и метрики NDCG@5 [2]. Эксперимент на авторском "
+  "LTR-подхода [3, 4] и метрики NDCG@5 [11]. Эксперимент на авторском "
   "корпусе из 258 треков с 10 стартовыми композициями и 4 сценариями "
-  "количественно подтвердил преимущество LTR-модели (RandomForest [5]) "
+  "количественно подтвердил преимущество LTR-модели (RandomForest [12]) "
   "над эвристическими подходами: средний NDCG@5 = 0.92, прирост "
   "от +59% до +150% в зависимости от сценария (см. таблицу 3). "
   "Выявлены ограничения: "
@@ -1173,7 +1175,7 @@ p("В рамках данной работы был спроектирован, 
 numbered_item(1,
     "Проведён анализ предметной области. Выделены три класса систем "
     "(на основе правил, эвристические, на основе ML). Проведено "
-    "сравнение с Pioneer rekordbox [17] (см. таблицу 1). "
+    "сравнение с Pioneer rekordbox [5] (см. таблицу 1). "
     "Сформулирована постановка задачи.")
 numbered_item(2,
     "Спроектирован и реализован программный комплекс на базе методологии "
@@ -1187,8 +1189,8 @@ numbered_item(3,
     "и логика учёта вокала.")
 numbered_item(4,
     "Проведено ML-сравнение трёх моделей (см. таблицу 3). "
-    "LTR-модель (RandomForest [5]) продемонстрировала средний "
-    "NDCG@5 [2] = 0.92, прирост от +59% до +150% в зависимости "
+    "LTR-модель (RandomForest [12]) продемонстрировала средний "
+    "NDCG@5 [11] = 0.92, прирост от +59% до +150% в зависимости "
     "от сценария (см. таблицу 3).")
 numbered_item(5,
     "Определены ограничения (размер корпуса, синтетическая разметка "
@@ -1217,7 +1219,7 @@ add_table(
 p("Дополнительно реализованы расширения: генератор DJ-эффектов (5 типов), "
   "конвейер аудио-улучшений с LUFS-нормализацией и привязкой "
   "к долям такта, замедленный рендер с реверберацией "
-  "(алгоритм Шрёдера [13]) и структурно-осознанные переходы.")
+  "(алгоритм Шрёдера [10]) и структурно-осознанные переходы.")
 
 p("Всего в ходе работы создано 36 скриптов, 54 WAV-рендера, "
   "57 отчётов, более 200 CSV-таблиц диагностики. Проект включает "
@@ -1230,7 +1232,7 @@ p("Научная новизна заключается в следующем:")
 numbered_item(1,
     "Предложена и экспериментально верифицирована методология "
     "количественного сравнения моделей ранжирования для задачи "
-    "сценарного диджеинга, основанная на метрике NDCG@5 [2] и "
+    "сценарного диджеинга, основанная на метрике NDCG@5 [11] и "
     "синтетической разметке релевантности с градуированной шкалой "
     "(0\u20133).")
 numbered_item(2,
@@ -1239,8 +1241,8 @@ numbered_item(2,
     "диджеинга, обеспечивающая контролируемое наращивание "
     "функциональности с верификацией на каждом этапе.")
 numbered_item(3,
-    "Экспериментально показано превосходство LTR-модели [1, 3] "
-    "(RandomForest [5]) над эвристическими подходами в задаче "
+    "Экспериментально показано превосходство LTR-модели [3, 4] "
+    "(RandomForest [12]) над эвристическими подходами в задаче "
     "сценарного ранжирования треков (средний NDCG@5 = 0.92, "
     "прирост от +59% до +150% в зависимости от сценария).")
 
@@ -1292,110 +1294,110 @@ doc.add_heading("СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ"
 blank()
 
 references = [
-    # 1 — LTR overview
-    "Burges, C.J.C. From RankNet to LambdaRank to LambdaMART: An Overview / "
-    "C.J.C. Burges. \u2014 Microsoft Research Technical Report MSR-TR-2010-82. \u2014 "
-    "2010. \u2014 11 p.",
-
-    # 2 — NDCG
-    "J\u00e4rvelin, K. Cumulated Gain-Based Evaluation of IR Techniques / "
-    "K. J\u00e4rvelin, J. Kek\u00e4l\u00e4inen // ACM Transactions on Information "
-    "Systems. \u2014 2002. \u2014 Vol. 20, no. 4. \u2014 P. 422\u2013446.",
-
-    # 3 — LTR: Learning to Rank for IR
-    "Liu, T.-Y. Learning to Rank for Information Retrieval / T.-Y. Liu // "
-    "Foundations and Trends in Information Retrieval. \u2014 2009. \u2014 "
-    "Vol. 3, no. 3. \u2014 P. 225\u2013331.",
-
-    # 4 — LTR: pairwise approach
-    "Cao, Z. Learning to Rank: From Pairwise Approach to Listwise Approach / "
-    "Z. Cao [et al.] // Proceedings of the 24th International Conference on "
-    "Machine Learning (ICML). \u2014 2007. \u2014 P. 129\u2013136.",
-
-    # 5 — Random Forests
-    "Breiman, L. Random Forests / L. Breiman // Machine Learning. \u2014 "
-    "2001. \u2014 Vol. 45, no. 1. \u2014 P. 5\u201332.",
-
-    # 6 — scikit-learn
-    "Pedregosa, F. Scikit-learn: Machine Learning in Python / F. Pedregosa "
-    "[et al.] // Journal of Machine Learning Research. \u2014 2011. \u2014 "
-    "Vol. 12. \u2014 P. 2825\u20132830.",
-
-    # 7 — librosa
-    "McFee, B. librosa: Audio and Music Signal Analysis in Python / B. McFee "
-    "[et al.] // Proceedings of the 14th Python in Science Conference. \u2014 "
-    "2015. \u2014 P. 18\u201324.",
-
-    # 8 — librosa 0.10 release
-    "McFee, B. librosa 0.10: Audio and Music Signal Analysis in Python, "
-    "Release 0.10.0 [Электронный ресурс] / B. McFee [et al.]. \u2014 2023. \u2014 "
-    "Режим доступа: https://librosa.org/doc/latest/. \u2014 (дата обращения: 28.03.2026).",
-
-    # 9 — Song structure
-    "McFee, B. Analyzing Song Structure with Spectral Clustering / B. McFee, "
-    "D.P.W. Ellis // Proceedings of ISMIR. \u2014 2014. \u2014 P. 1\u20136.",
-
-    # 10 — Auto DJ
-    "Cliff, D. Hang the DJ: Automatic Sequencing and Seamless Mixing of "
-    "Dance-Music Tracks / D. Cliff. \u2014 Technical Report, HP Labs, 2000. \u2014 22 p.",
-
-    # 11 — Audio classification
-    "Burred, J.J. Hierarchical Automatic Audio Signal Classification / "
-    "J.J. Burred, A. Lerch // Journal of the Audio Engineering Society. \u2014 "
-    "2004. \u2014 Vol. 52, no. 7/8. \u2014 P. 724\u2013739.",
-
-    # 12 — Music recommendation systems
+    # 1 (was 12) — Music recommendation systems — first cited in intro
     "Schedl, M. Music Recommendation Systems: Techniques, Use Cases, and "
     "Challenges / M. Schedl [et al.] // Recommender Systems Handbook / "
     "ed. F. Ricci. \u2014 Springer, 2022. \u2014 P. 927\u2013971.",
 
-    # 13 — Schroeder reverb
-    "Schroeder, M.R. Natural Sounding Artificial Reverberation / M.R. Schroeder "
-    "// Journal of the Audio Engineering Society. \u2014 1962. \u2014 Vol. 10, "
-    "no. 3. \u2014 P. 219\u2013223.",
+    # 2 (was 10) — Auto DJ — cited in intro
+    "Cliff, D. Hang the DJ: Automatic Sequencing and Seamless Mixing of "
+    "Dance-Music Tracks / D. Cliff. \u2014 Technical Report, HP Labs, 2000. \u2014 22 p.",
 
-    # 14 — Physical audio
-    "Smith, J.O. Physical Audio Signal Processing / J.O. Smith. \u2014 "
-    "W3K Publishing, 2010. \u2014 814 p.",
+    # 3 (was 1) — LTR overview — cited in 1.1
+    "Burges, C.J.C. From RankNet to LambdaRank to LambdaMART: An Overview / "
+    "C.J.C. Burges. \u2014 Microsoft Research Technical Report MSR-TR-2010-82. \u2014 "
+    "2010. \u2014 11 p.",
 
-    # 15 — Audio fingerprinting
-    "Sonnleitner, R. Robust Quad-Based Audio Fingerprinting / R. Sonnleitner, "
-    "G. Widmer // IEEE/ACM Transactions on Audio, Speech, and Language "
-    "Processing. \u2014 2016. \u2014 Vol. 24, no. 3. \u2014 P. 409\u2013421.",
+    # 4 (was 3) — LTR: Learning to Rank for IR — cited in 1.1
+    "Liu, T.-Y. Learning to Rank for Information Retrieval / T.-Y. Liu // "
+    "Foundations and Trends in Information Retrieval. \u2014 2009. \u2014 "
+    "Vol. 3, no. 3. \u2014 P. 225\u2013331.",
 
-    # 16 — python-docx
-    "Canny, S. python-docx: Create, read, and update Microsoft Word .docx files, "
-    "version 1.1.2 [Электронный ресурс] / S. Canny. \u2014 2024. \u2014 "
-    "Режим доступа: https://python-docx.readthedocs.io/. \u2014 (дата обращения: 28.03.2026).",
-
-    # 17 — Pioneer rekordbox
+    # 5 (was 17) — Pioneer rekordbox — cited in 1.2
     "Pioneer DJ Corporation. rekordbox: DJ Software \u2014 Instruction Manual, "
-    "version 6.x [Электронный ресурс]. \u2014 AlphaTheta Corporation, 2024. \u2014 "
-    "Режим доступа: https://rekordbox.com/en/support/. \u2014 (дата обращения: 28.03.2026).",
+    "version 6.x [\u042d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u043d\u044b\u0439 \u0440\u0435\u0441\u0443\u0440\u0441]. \u2014 AlphaTheta Corporation, 2024. \u2014 "
+    "\u0420\u0435\u0436\u0438\u043c \u0434\u043e\u0441\u0442\u0443\u043f\u0430: https://rekordbox.com/en/support/. \u2014 (\u0434\u0430\u0442\u0430 \u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u044f: 28.03.2026).",
 
-    # 18 — Pioneer rekordbox CloudDirectPlay
+    # 6 (was 18) — Pioneer rekordbox CloudDirectPlay — cited in 1.2
     "Pioneer DJ Corporation. rekordbox CloudDirectPlay and Automated Transitions "
-    "[Электронный ресурс]. \u2014 AlphaTheta Corporation, 2024. \u2014 "
-    "Режим доступа: https://rekordbox.com/en/feature/. \u2014 (дата обращения: 28.03.2026).",
+    "[\u042d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u043d\u044b\u0439 \u0440\u0435\u0441\u0443\u0440\u0441]. \u2014 AlphaTheta Corporation, 2024. \u2014 "
+    "\u0420\u0435\u0436\u0438\u043c \u0434\u043e\u0441\u0442\u0443\u043f\u0430: https://rekordbox.com/en/feature/. \u2014 (\u0434\u0430\u0442\u0430 \u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u044f: 28.03.2026).",
 
-    # 19 — numpy
+    # 7 (was 7) — librosa — same number
+    "McFee, B. librosa: Audio and Music Signal Analysis in Python / B. McFee "
+    "[et al.] // Proceedings of the 14th Python in Science Conference. \u2014 "
+    "2015. \u2014 P. 18\u201324.",
+
+    # 8 (was 19) — numpy — cited in 2.5
     "Harris, C.R. Array Programming with NumPy / C.R. Harris [et al.] // "
     "Nature. \u2014 2020. \u2014 Vol. 585, no. 7825. \u2014 P. 357\u2013362.",
 
-    # 20 — scipy
+    # 9 (was 20) — scipy — cited in 2.5
     "Virtanen, P. SciPy 1.0: Fundamental Algorithms for Scientific Computing "
     "in Python / P. Virtanen [et al.] // Nature Methods. \u2014 2020. \u2014 "
     "Vol. 17, no. 3. \u2014 P. 261\u2013272.",
 
-    # 21 — LTR: LambdaMART practical
+    # 10 (was 13) — Schroeder reverb — cited in 2.5
+    "Schroeder, M.R. Natural Sounding Artificial Reverberation / M.R. Schroeder "
+    "// Journal of the Audio Engineering Society. \u2014 1962. \u2014 Vol. 10, "
+    "no. 3. \u2014 P. 219\u2013223.",
+
+    # 11 (was 2) — NDCG — cited in 3.3
+    "J\u00e4rvelin, K. Cumulated Gain-Based Evaluation of IR Techniques / "
+    "K. J\u00e4rvelin, J. Kek\u00e4l\u00e4inen // ACM Transactions on Information "
+    "Systems. \u2014 2002. \u2014 Vol. 20, no. 4. \u2014 P. 422\u2013446.",
+
+    # 12 (was 5) — Random Forests — cited in ch4
+    "Breiman, L. Random Forests / L. Breiman // Machine Learning. \u2014 "
+    "2001. \u2014 Vol. 45, no. 1. \u2014 P. 5\u201332.",
+
+    # 13 (was 6) — scikit-learn — cited in ch4
+    "Pedregosa, F. Scikit-learn: Machine Learning in Python / F. Pedregosa "
+    "[et al.] // Journal of Machine Learning Research. \u2014 2011. \u2014 "
+    "Vol. 12. \u2014 P. 2825\u20132830.",
+
+    # 14 (was 4) — LTR: pairwise approach
+    "Cao, Z. Learning to Rank: From Pairwise Approach to Listwise Approach / "
+    "Z. Cao [et al.] // Proceedings of the 24th International Conference on "
+    "Machine Learning (ICML). \u2014 2007. \u2014 P. 129\u2013136.",
+
+    # 15 (was 8) — librosa 0.10 release
+    "McFee, B. librosa 0.10: Audio and Music Signal Analysis in Python, "
+    "Release 0.10.0 [\u042d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u043d\u044b\u0439 \u0440\u0435\u0441\u0443\u0440\u0441] / B. McFee [et al.]. \u2014 2023. \u2014 "
+    "\u0420\u0435\u0436\u0438\u043c \u0434\u043e\u0441\u0442\u0443\u043f\u0430: https://librosa.org/doc/latest/. \u2014 (\u0434\u0430\u0442\u0430 \u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u044f: 28.03.2026).",
+
+    # 16 (was 9) — Song structure
+    "McFee, B. Analyzing Song Structure with Spectral Clustering / B. McFee, "
+    "D.P.W. Ellis // Proceedings of ISMIR. \u2014 2014. \u2014 P. 1\u20136.",
+
+    # 17 (was 11) — Audio classification
+    "Burred, J.J. Hierarchical Automatic Audio Signal Classification / "
+    "J.J. Burred, A. Lerch // Journal of the Audio Engineering Society. \u2014 "
+    "2004. \u2014 Vol. 52, no. 7/8. \u2014 P. 724\u2013739.",
+
+    # 18 (was 14) — Physical audio
+    "Smith, J.O. Physical Audio Signal Processing / J.O. Smith. \u2014 "
+    "W3K Publishing, 2010. \u2014 814 p.",
+
+    # 19 (was 15) — Audio fingerprinting
+    "Sonnleitner, R. Robust Quad-Based Audio Fingerprinting / R. Sonnleitner, "
+    "G. Widmer // IEEE/ACM Transactions on Audio, Speech, and Language "
+    "Processing. \u2014 2016. \u2014 Vol. 24, no. 3. \u2014 P. 409\u2013421.",
+
+    # 20 (was 16) — python-docx
+    "Canny, S. python-docx: Create, read, and update Microsoft Word .docx files, "
+    "version 1.1.2 [\u042d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u043d\u044b\u0439 \u0440\u0435\u0441\u0443\u0440\u0441] / S. Canny. \u2014 2024. \u2014 "
+    "\u0420\u0435\u0436\u0438\u043c \u0434\u043e\u0441\u0442\u0443\u043f\u0430: https://python-docx.readthedocs.io/. \u2014 (\u0434\u0430\u0442\u0430 \u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u044f: 28.03.2026).",
+
+    # 21 (was 21) — LTR: LambdaMART practical
     "Wu, Q. Adapting Boosting for Information Retrieval Measures / Q. Wu, "
     "C.J.C. Burges, K.M. Svore, J. Gao // Information Retrieval. \u2014 "
     "2010. \u2014 Vol. 13, no. 3. \u2014 P. 254\u2013270.",
 
-    # 22 — soundfile
+    # 22 (was 22) — soundfile
     "Bastien Liutkus. SoundFile: An Audio Library Based on libsndfile, "
-    "version 0.13 [Электронный ресурс]. \u2014 2024. \u2014 "
-    "Режим доступа: https://python-soundfile.readthedocs.io/. \u2014 (дата обращения: 28.03.2026).",
+    "version 0.13 [\u042d\u043b\u0435\u043a\u0442\u0440\u043e\u043d\u043d\u044b\u0439 \u0440\u0435\u0441\u0443\u0440\u0441]. \u2014 2024. \u2014 "
+    "\u0420\u0435\u0436\u0438\u043c \u0434\u043e\u0441\u0442\u0443\u043f\u0430: https://python-soundfile.readthedocs.io/. \u2014 (\u0434\u0430\u0442\u0430 \u043e\u0431\u0440\u0430\u0449\u0435\u043d\u0438\u044f: 28.03.2026).",
 ]
 
 for i, ref in enumerate(references, 1):
