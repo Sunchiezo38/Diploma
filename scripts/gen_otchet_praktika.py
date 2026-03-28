@@ -1,0 +1,1074 @@
+"""
+Generate Otchet_Praktika_Konovalov_2026.docx
+GOST / HSE formatting requirements.
+"""
+
+from docx import Document
+from docx.shared import Pt, Cm, Mm, RGBColor, Inches
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.section import WD_ORIENT
+from docx.oxml.ns import qn, nsdecls
+from docx.oxml import parse_xml
+import os
+
+OUT = os.path.join(
+    os.path.dirname(__file__), "..", "outputs",
+    "Otchet_Praktika_Konovalov_2026.docx",
+)
+
+doc = Document()
+
+# ======================================================================
+# PAGE SETUP — GOST margins
+# ======================================================================
+for section in doc.sections:
+    section.top_margin = Mm(20)
+    section.bottom_margin = Mm(20)
+    section.left_margin = Mm(30)
+    section.right_margin = Mm(15)
+
+# ======================================================================
+# STYLES — GOST / HSE
+# ======================================================================
+style_normal = doc.styles["Normal"]
+style_normal.font.name = "Times New Roman"
+style_normal.font.size = Pt(14)
+style_normal.paragraph_format.line_spacing = 1.5
+style_normal.paragraph_format.space_before = Pt(0)
+style_normal.paragraph_format.space_after = Pt(0)
+style_normal.paragraph_format.first_line_indent = Cm(1.25)
+# east-asia font fallback
+rPr = style_normal.element.get_or_add_rPr()
+rFonts = rPr.find(qn("w:rFonts"))
+if rFonts is None:
+    rFonts = parse_xml(f'<w:rFonts {nsdecls("w")} w:eastAsia="Times New Roman"/>')
+    rPr.append(rFonts)
+else:
+    rFonts.set(qn("w:eastAsia"), "Times New Roman")
+
+# Heading 1 — chapter titles: bold, centered, no period, no indent
+h1 = doc.styles["Heading 1"]
+h1.font.name = "Times New Roman"
+h1.font.size = Pt(14)
+h1.font.bold = True
+h1.font.color.rgb = RGBColor(0, 0, 0)
+h1.font.italic = False
+h1.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+h1.paragraph_format.space_before = Pt(0)
+h1.paragraph_format.space_after = Pt(0)
+h1.paragraph_format.first_line_indent = Cm(0)
+h1.paragraph_format.line_spacing = 1.5
+h1.paragraph_format.keep_with_next = True
+
+# Heading 2 — section titles: bold, from indent, no period
+h2 = doc.styles["Heading 2"]
+h2.font.name = "Times New Roman"
+h2.font.size = Pt(14)
+h2.font.bold = True
+h2.font.color.rgb = RGBColor(0, 0, 0)
+h2.font.italic = False
+h2.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+h2.paragraph_format.space_before = Pt(0)
+h2.paragraph_format.space_after = Pt(0)
+h2.paragraph_format.first_line_indent = Cm(1.25)
+h2.paragraph_format.line_spacing = 1.5
+h2.paragraph_format.keep_with_next = True
+
+# Heading 3
+h3 = doc.styles["Heading 3"]
+h3.font.name = "Times New Roman"
+h3.font.size = Pt(14)
+h3.font.bold = True
+h3.font.color.rgb = RGBColor(0, 0, 0)
+h3.font.italic = False
+h3.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+h3.paragraph_format.space_before = Pt(0)
+h3.paragraph_format.space_after = Pt(0)
+h3.paragraph_format.first_line_indent = Cm(1.25)
+h3.paragraph_format.line_spacing = 1.5
+
+
+# ======================================================================
+# PAGE NUMBERING — bottom center, starting from page 3
+# ======================================================================
+def add_page_number_footer(section):
+    """Add page number to footer, centered."""
+    footer = section.footer
+    footer.is_linked_to_previous = False
+    par = footer.paragraphs[0] if footer.paragraphs else footer.add_paragraph()
+    par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    par.paragraph_format.first_line_indent = Cm(0)
+
+    # PAGE field
+    run = par.add_run()
+    fld_char_begin = parse_xml(f'<w:fldChar {nsdecls("w")} w:fldCharType="begin"/>')
+    run._element.append(fld_char_begin)
+
+    run2 = par.add_run()
+    instr = parse_xml(f'<w:instrText {nsdecls("w")} xml:space="preserve"> PAGE </w:instrText>')
+    run2._element.append(instr)
+
+    run3 = par.add_run()
+    fld_char_end = parse_xml(f'<w:fldChar {nsdecls("w")} w:fldCharType="end"/>')
+    run3._element.append(fld_char_end)
+
+    for r in [run, run2, run3]:
+        r.font.name = "Times New Roman"
+        r.font.size = Pt(12)
+
+
+# Apply to first section — we'll handle "start from page 3" via
+# separate sections for title page + TOC (no footer) vs body (footer).
+
+# ======================================================================
+# HELPERS
+# ======================================================================
+def blank():
+    """Empty line."""
+    par = doc.add_paragraph()
+    par.paragraph_format.first_line_indent = Cm(0)
+    return par
+
+
+def p(text, bold=False, italic=False, align=None, indent=True, size=None):
+    """Add body paragraph."""
+    par = doc.add_paragraph()
+    if not indent:
+        par.paragraph_format.first_line_indent = Cm(0)
+    run = par.add_run(text)
+    run.bold = bold
+    run.italic = italic
+    run.font.name = "Times New Roman"
+    run.font.size = Pt(size or 14)
+    if align == "center":
+        par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        par.paragraph_format.first_line_indent = Cm(0)
+    elif align == "right":
+        par.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        par.paragraph_format.first_line_indent = Cm(0)
+    return par
+
+
+def p_multi(parts, align=None, indent=True):
+    """Add paragraph with mixed bold/italic runs.
+    parts: list of (text, bold, italic) tuples.
+    """
+    par = doc.add_paragraph()
+    if not indent:
+        par.paragraph_format.first_line_indent = Cm(0)
+    if align == "center":
+        par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        par.paragraph_format.first_line_indent = Cm(0)
+    for text, bold, italic in parts:
+        run = par.add_run(text)
+        run.bold = bold
+        run.italic = italic
+        run.font.name = "Times New Roman"
+        run.font.size = Pt(14)
+    return par
+
+
+def numbered_item(num, text):
+    """Numbered item with indent."""
+    par = doc.add_paragraph()
+    run = par.add_run(f"{num}. {text}")
+    run.font.name = "Times New Roman"
+    run.font.size = Pt(14)
+    return par
+
+
+def dash_item(text):
+    """Dash list item."""
+    par = doc.add_paragraph()
+    run = par.add_run(f"\u2013 {text}")
+    run.font.name = "Times New Roman"
+    run.font.size = Pt(14)
+    return par
+
+
+def table_caption(text):
+    """Table caption: 'Таблица N — ...' centered, no indent."""
+    par = doc.add_paragraph()
+    par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    par.paragraph_format.first_line_indent = Cm(0)
+    par.paragraph_format.space_before = Pt(6)
+    run = par.add_run(text)
+    run.font.name = "Times New Roman"
+    run.font.size = Pt(14)
+    return par
+
+
+table_counter = [0]
+
+
+def add_table(caption, headers, rows):
+    """Add captioned table."""
+    table_counter[0] += 1
+    n = table_counter[0]
+    table_caption(f"Таблица {n} \u2014 {caption}")
+
+    tbl = doc.add_table(rows=1 + len(rows), cols=len(headers))
+    tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+
+    # borders
+    tbl_xml = tbl._tbl
+    tblPr = tbl_xml.tblPr if tbl_xml.tblPr is not None else parse_xml(
+        f'<w:tblPr {nsdecls("w")}/>',
+    )
+    borders = parse_xml(
+        f'<w:tblBorders {nsdecls("w")}>'
+        '  <w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+        '  <w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+        '  <w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+        '  <w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+        '  <w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+        '  <w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+        '</w:tblBorders>'
+    )
+    tblPr.append(borders)
+
+    def set_cell(cell, text, bold=False, align_c=False):
+        cell.text = ""
+        par = cell.paragraphs[0]
+        par.paragraph_format.first_line_indent = Cm(0)
+        par.paragraph_format.space_before = Pt(1)
+        par.paragraph_format.space_after = Pt(1)
+        par.paragraph_format.line_spacing = 1.0
+        if align_c:
+            par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run = par.add_run(str(text))
+        run.font.name = "Times New Roman"
+        run.font.size = Pt(12)
+        run.bold = bold
+
+    # header row
+    for i, h in enumerate(headers):
+        set_cell(tbl.rows[0].cells[i], h, bold=True, align_c=True)
+
+    # data rows
+    for r, row_data in enumerate(rows):
+        for c, val in enumerate(row_data):
+            set_cell(tbl.rows[r + 1].cells[c], val, align_c=(c > 0))
+
+    blank()
+    return tbl
+
+
+# ======================================================================
+# TITLE PAGE (section 1 — no page numbers)
+# ======================================================================
+
+# Suppress footer on first section
+first_section = doc.sections[0]
+first_section.different_first_page_header_footer = False
+footer1 = first_section.footer
+footer1.is_linked_to_previous = False
+# clear any default content
+for par in footer1.paragraphs:
+    par.text = ""
+
+blank()
+p("НАЦИОНАЛЬНЫЙ ИССЛЕДОВАТЕЛЬСКИЙ УНИВЕРСИТЕТ", bold=True, align="center", size=14)
+p("«ВЫСШАЯ ШКОЛА ЭКОНОМИКИ»", bold=True, align="center", size=14)
+blank()
+p("Московский институт электроники и математики", align="center", size=14)
+p("им. А.Н. Тихонова", align="center", size=14)
+blank()
+blank()
+blank()
+blank()
+p("ОТЧЁТ ПО ПРАКТИКЕ", bold=True, align="center", size=16)
+blank()
+
+p("Разработка и верификация программного комплекса", bold=True, align="center", size=14)
+p("для автоматизированной генерации", bold=True, align="center", size=14)
+p("сценарных музыкальных миксов", bold=True, align="center", size=14)
+
+blank()
+blank()
+blank()
+blank()
+
+p("Выполнил: студент группы МСМТ-241", align="right", size=14)
+p("Коновалов Александр Алексеевич", bold=True, align="right", size=14)
+blank()
+p("Научный руководитель:", align="right", size=14)
+p("Грошев М.С.,", align="right", size=14)
+p("стажёр-исследователь, НИУ ВШЭ МИЭМ", align="right", size=14)
+
+blank()
+blank()
+blank()
+blank()
+blank()
+blank()
+
+p("Москва, 2026", align="center", size=14)
+
+# --- New section for TOC (page 2, still no page numbers) ---
+doc.add_section()
+sec2 = doc.sections[1]
+sec2.top_margin = Mm(20)
+sec2.bottom_margin = Mm(20)
+sec2.left_margin = Mm(30)
+sec2.right_margin = Mm(15)
+sec2.footer.is_linked_to_previous = False
+for par in sec2.footer.paragraphs:
+    par.text = ""
+
+# ======================================================================
+# ОГЛАВЛЕНИЕ
+# ======================================================================
+doc.add_heading("ОГЛАВЛЕНИЕ", level=1)
+blank()
+
+toc_items = [
+    ("Введение", "3"),
+    ("1 Анализ предметной области и постановка задачи", "5"),
+    ("  1.1 Обзор существующих подходов к автоматическому диджеингу", "5"),
+    ("  1.2 Сравнительный анализ с существующими решениями", "6"),
+    ("  1.3 Постановка задачи исследования", "7"),
+    ("2 Проектирование и реализация программного комплекса", "8"),
+    ("  2.1 Архитектура системы и методология «пирамиды качества»", "8"),
+    ("  2.2 Формирование корпуса данных и извлечение признаков", "9"),
+    ("  2.3 Реализация конвейера рендеринга", "10"),
+    ("  2.4 Обеспечение технического качества аудио", "11"),
+    ("  2.5 Расширения системы", "12"),
+    ("3 Разработка и верификация эвристических моделей", "14"),
+    ("  3.1 Реализация базовой модели ранжирования", "14"),
+    ("  3.2 Разработка DJ-style layer", "15"),
+    ("  3.3 Разработка концепции сценарных плейлистов", "16"),
+    ("  3.4 Реализация взвешенной эвристической модели", "16"),
+    ("4 Экспериментальное исследование моделей ранжирования", "17"),
+    ("  4.1 Методология ML-сравнения", "17"),
+    ("  4.2 Проведение эксперимента", "18"),
+    ("  4.3 Анализ результатов", "18"),
+    ("  4.4 Обсуждение ограничений", "19"),
+    ("Заключение", "21"),
+    ("Список использованных источников", "23"),
+    ("Приложение А Сводная таблица экспериментов", "24"),
+]
+
+for item, pg in toc_items:
+    par = doc.add_paragraph()
+    par.paragraph_format.first_line_indent = Cm(0)
+    par.paragraph_format.tab_stops.add_tab_stop(
+        Cm(15.5), alignment=WD_ALIGN_PARAGRAPH.RIGHT, leader=1
+    )
+    run = par.add_run(f"{item}\t{pg}")
+    run.font.name = "Times New Roman"
+    run.font.size = Pt(14)
+
+# --- New section for body (page 3+, with page numbers) ---
+doc.add_section()
+sec3 = doc.sections[2]
+sec3.top_margin = Mm(20)
+sec3.bottom_margin = Mm(20)
+sec3.left_margin = Mm(30)
+sec3.right_margin = Mm(15)
+# Page numbering starts from 3
+sec3.footer.is_linked_to_previous = False
+add_page_number_footer(sec3)
+# Set starting page number to 3
+sectPr = sec3._sectPr
+pgNumType = parse_xml(f'<w:pgNumType {nsdecls("w")} w:start="3"/>')
+sectPr.append(pgNumType)
+
+# ======================================================================
+# ВВЕДЕНИЕ
+# ======================================================================
+doc.add_heading("ВВЕДЕНИЕ", level=1)
+blank()
+
+p("Современные стриминговые сервисы предлагают пользователям широкий спектр "
+  "инструментов для воспроизведения музыки, включая персонализированные "
+  "рекомендации и автоматически формируемые плейлисты. Однако эти системы "
+  "ориентированы на подбор отдельных треков, а не на создание целостного, "
+  "непрерывного музыкального произведения. Между тем, в повседневной жизни "
+  "пользователи всё чаще нуждаются в длительном, контекстно-релевантном "
+  "музыкальном сопровождении \u2014 будь то интенсивная тренировка, фоновая "
+  "музыка для работы или домашняя вечеринка.")
+
+p("Профессиональный диджеинг остаётся искусством, требующим значительного "
+  "опыта и навыков. Задача автоматизации этого процесса \u2014 создания "
+  "программной системы, способной генерировать непрерывные музыкальные миксы "
+  "с плавными переходами, адаптированные под конкретный контекст использования, "
+  "\u2014 является актуальной научно-практической проблемой на стыке цифровой "
+  "обработки сигналов, рекомендательных систем и машинного обучения.")
+
+p("Актуальность работы обусловлена растущим спросом на интеллектуальные системы "
+  "управления музыкальным контентом. Существующие подходы к автоматическому "
+  "диджеингу, как правило, ограничиваются простыми правилами (выравнивание "
+  "темпа, базовый кроссфейд) и не учитывают контекст использования. Данная "
+  "работа предлагает комплексный подход, объединяющий эвристические модели, "
+  "конвейер рендеринга аудио и модели машинного обучения для генерации "
+  "сценарно-адаптивных миксов.")
+
+p_multi([
+    ("Целью работы ", False, False),
+    ("является разработка и экспериментальное исследование методов "
+     "ранжирования и ML-сравнения для генерации контекстно-зависимых "
+     "музыкальных миксов.", False, False),
+])
+
+p("Для достижения цели были поставлены следующие задачи:")
+
+numbered_item(1,
+    "Провести анализ предметной области автоматического диджеинга и "
+    "существующих подходов к музыкальным рекомендациям, сформулировать "
+    "постановку задачи.")
+numbered_item(2,
+    "Спроектировать и реализовать программный комплекс, включающий модули "
+    "подготовки данных, построения маршрута и рендеринга аудио, на основе "
+    "итеративной методологии «пирамиды качества».")
+numbered_item(3,
+    "Разработать и верифицировать эвристические модели ранжирования, "
+    "включая универсальную и сценарно-адаптивную.")
+numbered_item(4,
+    "Разработать методологию и провести экспериментальное ML-сравнение "
+    "моделей ранжирования для количественного подтверждения эффективности "
+    "контекстно-зависимого подхода.")
+numbered_item(5,
+    "Проанализировать полученные результаты, сформулировать выводы, "
+    "определить ограничения исследования и направления для дальнейшей работы.")
+
+p("Объектом исследования является процесс автоматической генерации "
+  "непрерывных музыкальных миксов. Предметом исследования \u2014 методы "
+  "ранжирования треков в контексте сценарных плейлистов и их влияние "
+  "на качество генерируемого микса.")
+
+p("Научная новизна работы заключается в разработке и экспериментальной "
+  "верификации методологии сравнения моделей ранжирования для задачи "
+  "сценарного диджеинга, включающей формирование синтетического Ground Truth "
+  "и применение метрики NDCG@5.")
+
+p("Практическая значимость определяется созданием верифицированного "
+  "программного прототипа, способного генерировать контекстно-релевантные "
+  "аудиомиксы, а также набора экспериментальных данных, подтверждающих "
+  "преимущество ML-подхода (прирост NDCG@5 до +150%).")
+
+p("Работа состоит из введения, четырёх глав, заключения, списка "
+  "использованных источников и приложения. В первой главе проведён анализ "
+  "предметной области. Во второй главе описана архитектура и реализация "
+  "программного комплекса. В третьей главе рассмотрены эвристические модели. "
+  "В четвёртой главе представлены результаты экспериментального ML-сравнения.")
+
+
+# ======================================================================
+# ГЛАВА 1
+# ======================================================================
+doc.add_heading("1 Анализ предметной области и постановка задачи", level=1)
+blank()
+
+doc.add_heading("1.1 Обзор существующих подходов к автоматическому диджеингу", level=2)
+
+p("Автоматический диджеинг является активно развивающейся областью на стыке "
+  "музыкальных информационных технологий, цифровой обработки сигналов и "
+  "систем искусственного интеллекта. Современные системы можно условно "
+  "разделить на три категории.")
+
+p_multi([
+    ("Системы, основанные на правилах (rule-based), ", True, False),
+    ("используют жёстко заданный набор инструкций для выбора и сводки "
+     "треков. Например, «если темп треков отличается не более чем на 5%, "
+     "а тональности гармонически совместимы, выполнить 8-секундный "
+     "кроссфейд». Такие системы предсказуемы, но лишены гибкости.", False, False),
+])
+
+p_multi([
+    ("Эвристические системы ", True, False),
+    ("используют более сложные функции оценки (score functions) для выбора "
+     "следующего трека. Эти функции учитывают множество признаков (темп, "
+     "энергия, жанр, тембр) с определёнными весами. Такой подход более "
+     "гибок, но требует ручной настройки весов.", False, False),
+])
+
+p_multi([
+    ("Системы на основе машинного обучения ", True, False),
+    ("(Learning-to-Rank) являются наиболее современным направлением. "
+     "Они обучаются на данных и способны улавливать нелинейные зависимости "
+     "между признаками треков, что позволяет генерировать более качественные "
+     "и релевантные последовательности.", False, False),
+])
+
+
+doc.add_heading("1.2 Сравнительный анализ с существующими решениями", level=2)
+
+p("Для обоснования целесообразности разработки собственной системы был "
+  "проведён сравнительный анализ с наиболее распространённым программным "
+  "обеспечением для автоматического сведения \u2014 Pioneer rekordbox. "
+  "Результаты сравнения представлены в таблице 1.")
+
+# TABLE 1 — Comparison with rekordbox (5 rows)
+add_table(
+    "Сравнение разработанной системы с Pioneer rekordbox",
+    ["Критерий", "Pioneer rekordbox", "Разработанная система"],
+    [
+        ["Метод выбора треков",
+         "BPM-matching + тональность (Camelot Wheel)",
+         "LTR-модель (RandomForest) + сценарные профили"],
+        ["Адаптация под контекст",
+         "Отсутствует; одинаковый алгоритм для любого сценария",
+         "4 сценарных профиля (background, workout, club, focus)"],
+        ["Качество переходов",
+         "Фиксированный кроссфейд (4-16 тактов)",
+         "DJ-style layer: balanced / expressive / bold + pre-cue duck + vocal-aware"],
+        ["Верификация качества",
+         "Нет программной верификации; субъективная оценка DJ",
+         "Автоматические тесты: continuity PASS, dwell 6/6, seam PASS"],
+        ["Метрика ранжирования",
+         "Нет единой метрики; ручная сортировка библиотеки",
+         "NDCG@5 до 0.92 (LTR-модель), прирост до +150% к baseline"],
+    ],
+)
+
+p("Из таблицы 1 видно, что разработанная система превосходит rekordbox "
+  "в ключевых аспектах: сценарной адаптации, разнообразии стилей перехода, "
+  "автоматической верификации качества аудио и наличии количественной метрики "
+  "ранжирования. Pioneer rekordbox остаётся инструментом профессионального DJ, "
+  "но не решает задачу полностью автоматической генерации сценарных миксов.")
+
+
+doc.add_heading("1.3 Постановка задачи исследования", level=2)
+
+p("Исходя из анализа предметной области, была сформулирована цель работы: "
+  "разработка и экспериментальное исследование методов ранжирования "
+  "и ML-сравнения для генерации контекстно-зависимых музыкальных миксов.")
+
+p("В качестве ключевых сценариев были определены четыре профиля, "
+  "покрывающие основные потребности пользователей:")
+
+dash_item("background \u2014 спокойная, фоновая музыка для отдыха (80\u2013110 BPM);")
+dash_item("workout \u2014 высокоэнергичная, ритмичная музыка для тренировок (120\u2013140+ BPM);")
+dash_item("club \u2014 танцевальная музыка с акцентом на гармоническое сведение (125\u2013135 BPM);")
+dash_item("focus \u2014 инструментальная, минималистичная музыка для работы (60\u2013100 BPM).")
+
+p("Для оценки качества ранжирования в качестве основной метрики выбрана "
+  "NDCG@5 (Normalized Discounted Cumulative Gain), учитывающая как порядок "
+  "элементов в топ-5 рекомендованных треков, так и степень их "
+  "релевантности по градуированной шкале от 0 до 3.")
+
+
+# ======================================================================
+# ГЛАВА 2
+# ======================================================================
+doc.add_heading("2 Проектирование и реализация программного комплекса", level=1)
+blank()
+
+doc.add_heading("2.1 Архитектура системы и методология «пирамиды качества»", level=2)
+
+p("Разработка велась итерационно, в соответствии с методологией «пирамиды "
+  "качества». Каждый новый слой качества строится на стабильном и "
+  "верифицированном фундаменте предыдущего:")
+
+dash_item("v1\u2013v2: Route Selection и Inter-Track Transition \u2014 базовый "
+          "выбор последовательности треков и их плавное сведение;")
+dash_item("v3: Intra-Track Continuity \u2014 устранение разрывов и скачков "
+          "внутри одного трека (cursors[path] монотонно растут);")
+dash_item("v4: Dwell / Residency \u2014 контроль минимального времени звучания "
+          "каждого трека (per-transition pre_roll/post_roll);")
+dash_item("v5: Seam Refinement \u2014 устранение «щелчков» на стыках "
+          "сегментов методом Overlap-Add (10ms cosine taper);")
+dash_item("v6.1\u2013v6.4: DJ-Style и Pre-cue softening \u2014 слой "
+          "музыкальной выразительности;")
+dash_item("v6.9\u2013v6.13: Vocal-aware и оптимизация маршрута (seed sweep);")
+dash_item("v6.15: финальный production candidate (seed=54, 7/7 precue).")
+
+p("Архитектурно система состоит из четырёх ключевых компонентов:")
+
+numbered_item(1, "Модуль загрузки и подготовки данных (bootstrap) \u2014 чтение "
+              "корпуса треков, их признаков и формирование пула кандидатов.")
+numbered_item(2, "Модуль построения маршрута (route) \u2014 ядро системы, включающее "
+              "модели ранжирования для выбора оптимальной последовательности.")
+numbered_item(3, "Модуль рендеринга (renderer) \u2014 генерация финального аудиофайла "
+              "на основе маршрута, включая переходы и эффекты.")
+numbered_item(4, "Слой управления стилями и сценариями \u2014 параметризация правил, "
+              "соответствующих выбранному пользователем сценарию.")
+
+
+doc.add_heading("2.2 Формирование корпуса данных и извлечение признаков", level=2)
+
+p("Для проведения экспериментов был сформирован self-made музыкальный "
+  "корпус. Основной верификационный корпус включает 77 треков различных "
+  "жанров. Расширенный индекс для задач ML включает 258 треков. "
+  "Для глубокого структурного анализа обработан полный корпус из 466 треков. "
+  "Жанровый состав корпуса представлен в таблице 2.")
+
+# TABLE 2 — Genre composition (7 rows)
+add_table(
+    "Жанровый состав музыкального корпуса",
+    ["Жанр", "Количество треков", "Доля, %"],
+    [
+        ["rap", "157", "33.7"],
+        ["electronic", "83", "17.8"],
+        ["chill", "77", "16.5"],
+        ["energy", "71", "15.2"],
+        ["dance", "58", "12.5"],
+        ["sad", "15", "3.2"],
+        ["funny", "5", "1.1"],
+    ],
+)
+
+p("Для каждого трека рассчитан набор признаков: BPM (темп), energy "
+  "(интенсивность, 0.0\u20131.0), genre (жанровая метка), key (тональность), "
+  "timbre_sim и chroma_sim (тембральная и гармоническая схожесть). "
+  "Признаки извлечены с использованием библиотеки librosa.")
+
+p("Для полного корпуса из 466 треков дополнительно вычислены структурные "
+  "маркеры: intro_end_sec, drop_sec, outro_start_sec, peak_energy_sec, "
+  "energy_profile (dynamic=230, stable=160, rising=57, falling=19), "
+  "chorus_count, avg_rms, max_rms, dynamic_range_db (средний 7.7 dB). "
+  "Анализ выполнен за 278 секунд с нулевым количеством ошибок.")
+
+
+doc.add_heading("2.3 Реализация конвейера рендеринга", level=2)
+
+p("Реализован continuous route renderer \u2014 программный модуль для "
+  "создания финального аудиофайла на основе построенного маршрута. "
+  "Конвейер рендеринга выполняет следующие операции:")
+
+numbered_item(1, "Чтение описания маршрута (route.csv).")
+numbered_item(2, "Последовательная загрузка аудиофайлов.")
+numbered_item(3, "Вырезка сегментов с точностью до семпла.")
+numbered_item(4, "Применение эффектов, соответствующих стилю перехода.")
+numbered_item(5, "Сшивка сегментов методом Overlap-Add.")
+numbered_item(6, "Сохранение в формате WAV (44100 Hz, стерео).")
+
+p("Финальный production candidate (seed=54, v6.15): микс длительностью "
+  "\u2248291 секунд, размером 49.0 MB, 8 треков, 7 переходов. Якорный "
+  "трек: Tommee Profitt \u2014 In The End (Mellen Gi Remix-Slowed Down), "
+  "152.0 BPM.")
+
+
+doc.add_heading("2.4 Обеспечение технического качества аудио", level=2)
+
+p("В ходе итеративной разработки были последовательно решены три класса "
+  "проблем, выявленных в ходе экспертного прослушивания.")
+
+p_multi([
+    ("Continuity (непрерывность). ", True, False),
+    ("На ранних этапах наблюдались «перескоки» или повторы аудио "
+     "внутри одного трека. Проблема устранена в v3: курсоры cursors[path] "
+     "монотонно растут, исключая перемотку аудио. Статус: PASS.", False, False),
+])
+
+p_multi([
+    ("Dwell (время звучания). ", True, False),
+    ("Некоторые треки использовались слишком короткое время. "
+     "В v4 внедрена логика контроля минимального времени звучания "
+     "с per-transition оптимизацией pre_roll/post_roll. "
+     "В v6.6 добавлена защита от too_short_bridge. "
+     "Статус: 6/6 bridge-треков с body \u2265 4.0s.", False, False),
+])
+
+p_multi([
+    ("Seam (артефакты «швов»). ", True, False),
+    ("На стыках сегментов слышны «щелчки». В v5 внедрена техника "
+     "Overlap-Add: 10ms cosine-таперированный стык на границах "
+     "body-сегментов. Для slowed/reverb рендеров OLA расширен "
+     "до 200ms. Статус: PASS.", False, False),
+])
+
+
+doc.add_heading("2.5 Расширения системы", level=2)
+
+p_multi([
+    ("Генератор DJ-эффектов. ", True, False),
+    ("Создан движок, синтезирующий 5 типов эффектов (riser, impact, "
+     "whoosh, drum_roll, vinyl_scratch) математически в numpy/scipy, "
+     "без внешних сэмплов. В тестовых прогонах 3 из 7 переходов "
+     "получают автоматическое звуковое оформление.", False, False),
+])
+
+p_multi([
+    ("Конвейер аудио-улучшений (Enhancement Pipeline v2). ", True, False),
+    ("Сценарный EQ, расширение стереобазы, «теплота» звука. "
+     "Встроенная компенсация громкости: EQ RMS delta = 0.000. "
+     "LUFS-нормализация (\u221214.0 LUFS, 8/8 треков), beat-locked exits "
+     "(7/7 шагов, window=0.5s), vocal pause detection (6/7 шагов).", False, False),
+])
+
+p_multi([
+    ("Slowed + Reverb рендер. ", True, False),
+    ("Три варианта замедления (0.90, 0.85, 0.75) и реверберация "
+     "по алгоритму Шрёдера (4 comb + 2 allpass фильтра) в трёх "
+     "вариантах интенсивности. Все варианты прошли проверку continuity. "
+     "Production candidate: slowed_090 \u00d7 reverb_medium "
+     "(room=0.7, wet=0.3), 197s.", False, False),
+])
+
+p_multi([
+    ("Структурно-осознанные переходы (structure-aware v2). ", True, False),
+    ("Система читает аудио от drop_sec трека в xfade, при этом "
+     "курсор остаётся неизменным. Создаётся эффект «drop tease»: "
+     "drop в fade-in, затем повтор в body. Результат: drop applied 5/7, "
+     "precue 7/7, dwell 6/6, continuity PASS, duration 291s.", False, False),
+])
+
+
+# ======================================================================
+# ГЛАВА 3
+# ======================================================================
+doc.add_heading("3 Разработка и верификация эвристических моделей", level=1)
+blank()
+
+doc.add_heading("3.1 Реализация базовой модели ранжирования", level=2)
+
+p("Реализована базовая (baseline) модель эвристического ранжирования "
+  "score2. Модель оперирует функцией оценки:")
+
+p("score_proxy = 1 / (1 + |bpm_diff| / 10 + |energy_diff|)",
+  italic=True, align="center")
+
+p("где bpm_diff \u2014 разница в темпе между якорем и кандидатом, "
+  "energy_diff \u2014 разница в уровне энергии. Коэффициент 10 "
+  "при bpm_diff определён эмпирически для балансировки влияния "
+  "признаков.")
+
+p("Модель отдаёт предпочтение трекам, близким по темпу и энергии. "
+  "Однако, как показано в главе 4, её качество резко падает "
+  "(NDCG@5 \u2192 0) при генерации микса, не соответствующего стилю "
+  "стартового трека, что доказывает неэффективность универсального "
+  "подхода для сценарных задач.")
+
+
+doc.add_heading("3.2 Разработка DJ-style layer", level=2)
+
+p("В версии v6.1 внедрён DJ-style layer \u2014 слой, параметризующий "
+  "стили перехода между треками. Реализованы три стиля:")
+
+dash_item("balanced \u2014 плавный кроссфейд, используемый по умолчанию;")
+dash_item("expressive \u2014 динамичный переход с частотными фильтрами "
+          "(asymmetric_expressive: a_pow=0.5, b_pow=1.8, log_strong "
+          "filter hold=60%, v2_duck80 bass swap_pt=0.72);")
+dash_item("bold \u2014 резкий, акцентированный переход (cut).")
+
+p("В версиях v6.2\u2013v6.4 решена проблема Pre-cue softening \u2014 "
+  "gain-duck на последних duck_ramp_sec A-side до момента перехода. "
+  "Финальные параметры: duck_db = \u22121.5 dB, duck_ramp_sec = 0.5s, "
+  "условие: eff_pre \u2265 2.0s.")
+
+p("В версиях v6.9\u2013v6.11 добавлена логика vocal-aware: при "
+  "harmonic ratio > 0.85 применяются downgrade rules \u2014 понижение "
+  "приоритета агрессивных стилей для предотвращения наложения "
+  "вокальных партий. Порог 0.85 определён sweep-экспериментом "
+  "(значения 0.75, 0.80, 0.85 в v6.10).")
+
+
+doc.add_heading("3.3 Разработка концепции сценарных плейлистов", level=2)
+
+p("Ключевой идеей стала концепция сценарных плейлистов. "
+  "Каждый профиль определяет жёсткие правила (фильтрация по BPM, "
+  "energy, genre) и мягкие предпочтения (модификация функции оценки). "
+  "Формализованы четыре профиля: background (80\u2013110 BPM, Low-Medium), "
+  "workout (120\u2013140+ BPM, High), club (125\u2013135 BPM, Medium-High), "
+  "focus (60\u2013100 BPM, Low).")
+
+
+doc.add_heading("3.4 Реализация взвешенной эвристической модели", level=2)
+
+p("Разработана взвешенная сценарно-адаптивная модель с функцией:")
+
+p("score = w_bpm \u00b7 f(bpm_diff) + w_energy \u00b7 f(energy_diff) + w_genre \u00b7 f(genre_match)",
+  italic=True, align="center")
+
+p("где w_bpm, w_energy, w_genre \u2014 веса, специфичные для каждого "
+  "сценария. Для workout максимален w_bpm, для background и focus "
+  "максимален w_genre. Внедрение модели привело к среднему приросту "
+  "NDCG@5 на +0.23, подтвердив гипотезу об адаптации под контекст.")
+
+
+# ======================================================================
+# ГЛАВА 4
+# ======================================================================
+doc.add_heading("4 Экспериментальное исследование моделей ранжирования", level=1)
+blank()
+
+doc.add_heading("4.1 Методология ML-сравнения", level=2)
+
+p("Разработана строгая методология на основе подхода Learning-to-Rank (LTR):")
+
+dash_item("задача формализована как LTR: «запрос» = (текущий трек, сценарий), "
+          "«документы» = пул кандидатов;")
+dash_item("сконструирован синтетический Ground Truth: оценка релевантности "
+          "0\u20133 для каждого трека по каждому сценарию;")
+dash_item("основная метрика: NDCG@5;")
+dash_item("вектор признаков: bpm_diff, energy_diff, genre_match, bpm_in_range, "
+          "energy_in_range.")
+
+p("В эксперименте участвовали три модели:")
+
+numbered_item(1, "Baseline (score_proxy) \u2014 универсальная эвристика.")
+numbered_item(2, "Weighted Scorer \u2014 сценарно-адаптивная эвристика.")
+numbered_item(3, "LTR-модель (RandomForestRegressor), обученная на Ground Truth.")
+
+
+doc.add_heading("4.2 Проведение эксперимента", level=2)
+
+p("Эксперимент проведён на self-made корпусе из 258 треков. Выбрано "
+  "10 репрезентативных якорей. Данные разделены 80/20 по якорям "
+  "(GroupShuffleSplit), что исключает утечку данных. Для каждого из "
+  "2 тестовых якорей и 4 сценариев (8 запросов) сгенерированы "
+  "топ-5 списки от каждой модели.")
+
+
+doc.add_heading("4.3 Анализ результатов", level=2)
+
+p("Результаты эксперимента представлены в таблице 3.")
+
+add_table(
+    "Результаты сравнения моделей ранжирования по метрике NDCG@5",
+    ["Сценарий", "Baseline", "Weighted", "LTR-модель"],
+    [
+        ["background", "0.381", "0.635 (+67%)", "0.895 (+135%)"],
+        ["workout", "0.552", "0.781 (+41%)", "0.941 (+70%)"],
+        ["club", "0.588", "0.799 (+36%)", "0.933 (+59%)"],
+        ["focus", "0.360", "0.602 (+67%)", "0.902 (+150%)"],
+    ],
+)
+
+p("Анализ результатов позволяет сделать следующие выводы.")
+
+p_multi([
+    ("Несостоятельность базовой модели. ", True, False),
+    ("Универсальная эвристика показывает низкое качество, особенно в "
+     "сценариях background (0.381) и focus (0.360), где важен не "
+     "только темп, но и жанр.", False, False),
+])
+
+p_multi([
+    ("Эффективность взвешенной эвристики. ", True, False),
+    ("Введение сценарно-зависимых весов даёт средний прирост NDCG@5 "
+     "в +0.23. Это доказывает важность адаптации под контекст.", False, False),
+])
+
+p_multi([
+    ("Превосходство LTR-модели. ", True, False),
+    ("Модель машинного обучения показала наилучший результат во всех "
+     "сценариях с приростом до +150%. ML-модель способна улавливать "
+     "нелинейные зависимости между признаками.", False, False),
+])
+
+p("Основная гипотеза исследования полностью подтверждена: ML-подход "
+  "является наиболее эффективным для генерации сценарных плейлистов.")
+
+
+doc.add_heading("4.4 Обсуждение ограничений", level=2)
+
+p_multi([
+    ("Малый размер корпуса. ", True, False),
+    ("Эксперименты проведены на 258 треках. Для более робастной "
+     "модели требуется значительно больший набор данных.", False, False),
+])
+
+p_multi([
+    ("Синтетический Ground Truth. ", True, False),
+    ("«Истинная релевантность» генерирована эвристическими правилами. "
+     "Модель хорошо предсказывает правила, но не обязательно "
+     "реальные пользовательские предпочтения.", False, False),
+])
+
+p("Следующим шагом является переход к сбору реальной разметки от "
+  "слушателей через A/B тестирование и явные оценки.")
+
+
+# ======================================================================
+# ЗАКЛЮЧЕНИЕ
+# ======================================================================
+doc.add_heading("ЗАКЛЮЧЕНИЕ", level=1)
+blank()
+
+p("В рамках данной работы был спроектирован, реализован и верифицирован "
+  "программный комплекс для автоматизированной генерации сценарных "
+  "музыкальных миксов. Решены все поставленные задачи:")
+
+numbered_item(1,
+    "Проведён анализ предметной области. Выделены три класса систем "
+    "(rule-based, эвристические, ML-based). Проведено сравнение "
+    "с Pioneer rekordbox. Сформулирована постановка задачи.")
+numbered_item(2,
+    "Спроектирован и реализован программный комплекс на базе методологии "
+    "«пирамиды качества» (v1\u2013v6.15). Обработан корпус из 466 треков "
+    "с извлечением акустических, семантических и структурных признаков.")
+numbered_item(3,
+    "Разработаны эвристические модели ранжирования: score2 и Weighted "
+    "Scorer. Внедрён DJ-style layer с тремя стилями, pre-cue softening "
+    "и vocal-aware логика.")
+numbered_item(4,
+    "Проведено ML-сравнение трёх моделей. LTR-модель (RandomForest) "
+    "продемонстрировала прирост NDCG@5 до +150% (сценарий focus) "
+    "и средний NDCG@5 = 0.92.")
+numbered_item(5,
+    "Определены ограничения (размер корпуса, синтетический Ground Truth) "
+    "и направления дальнейшей работы (реальная пользовательская разметка).")
+
+p("Техническая верификация финального production candidate представлена "
+  "в таблице 4.")
+
+# TABLE 4 — Final metrics seed=54 (8 rows)
+add_table(
+    "Итоговые метрики финального production candidate (seed=54)",
+    ["Метрика", "Значение", "Пояснение"],
+    [
+        ["Continuity", "PASS", "Нет перемотки аудио; cursors монотонно растут"],
+        ["Dwell coverage", "6/6", "Все bridge-треки с body \u2265 4.0s"],
+        ["Precue coverage", "7/7", "Pre-cue duck на всех 7 переходах"],
+        ["too_short_bridge", "0", "Нет аномалий dwell"],
+        ["avg_score2", "1.0925", "Высокое музыкальное сопряжение маршрута"],
+        ["Vocal downgrade", "4/7", "Защита от наложения вокальных партий"],
+        ["WAV duration", "\u2248291 с", "Полноценный DJ-сет из 8 треков"],
+        ["WAV size", "49.0 МБ", "44100 Hz, стерео, 16 бит"],
+    ],
+)
+
+p("Дополнительно реализованы расширения: генератор DJ-эффектов (5 типов), "
+  "конвейер аудио-улучшений с LUFS-нормализацией и beat-locked exits, "
+  "slowed+reverb рендер (алгоритм Шрёдера), структурно-осознанные "
+  "переходы (structure-aware v2 с drop tease).")
+
+p("Всего в ходе работы создано 36 скриптов, 54 WAV-рендера, "
+  "57 отчётов, более 200 CSV-таблиц диагностики. Проект включает "
+  "36 коммитов в системе контроля версий Git.")
+
+p("Цель работы достигнута: создан и экспериментально верифицирован "
+  "программный комплекс, способный генерировать контекстно-релевантные "
+  "музыкальные миксы, а ML-подход доказал превосходство над "
+  "эвристическими методами.")
+
+
+# ======================================================================
+# СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ
+# ======================================================================
+doc.add_heading("СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ", level=1)
+blank()
+
+references = [
+    "Cliff, D. Hang the DJ: Automatic Sequencing and Seamless Mixing of "
+    "Dance-Music Tracks / D. Cliff. \u2014 Technical Report, HP Labs, 2000. \u2014 22 p.",
+
+    "Burred, J.J. Hierarchical Automatic Audio Signal Classification / "
+    "J.J. Burred, A. Lerch // Journal of the Audio Engineering Society. \u2014 "
+    "2004. \u2014 Vol. 52, no. 7/8. \u2014 P. 724\u2013739.",
+
+    "Burges, C.J.C. From RankNet to LambdaRank to LambdaMART: An Overview / "
+    "C.J.C. Burges. \u2014 Microsoft Research Technical Report MSR-TR-2010-82. \u2014 "
+    "2010. \u2014 11 p.",
+
+    "J\u00e4rvelin, K. Cumulated Gain-Based Evaluation of IR Techniques / "
+    "K. J\u00e4rvelin, J. Kek\u00e4l\u00e4inen // ACM Transactions on Information "
+    "Systems. \u2014 2002. \u2014 Vol. 20, no. 4. \u2014 P. 422\u2013446.",
+
+    "McFee, B. librosa: Audio and Music Signal Analysis in Python / B. McFee "
+    "[et al.] // Proceedings of the 14th Python in Science Conference. \u2014 "
+    "2015. \u2014 P. 18\u201324.",
+
+    "McFee, B. Analyzing Song Structure with Spectral Clustering / B. McFee, "
+    "D.P.W. Ellis // Proceedings of ISMIR. \u2014 2014. \u2014 P. 1\u20136.",
+
+    "Schedl, M. Music Recommendation Systems: Techniques, Use Cases, and "
+    "Challenges / M. Schedl [et al.] // Recommender Systems Handbook / "
+    "ed. F. Ricci. \u2014 Springer, 2022. \u2014 P. 927\u2013971.",
+
+    "Pedregosa, F. Scikit-learn: Machine Learning in Python / F. Pedregosa "
+    "[et al.] // Journal of Machine Learning Research. \u2014 2011. \u2014 "
+    "Vol. 12. \u2014 P. 2825\u20132830.",
+
+    "Schroeder, M.R. Natural Sounding Artificial Reverberation / M.R. Schroeder "
+    "// Journal of the Audio Engineering Society. \u2014 1962. \u2014 Vol. 10, "
+    "no. 3. \u2014 P. 219\u2013223.",
+
+    "Breiman, L. Random Forests / L. Breiman // Machine Learning. \u2014 "
+    "2001. \u2014 Vol. 45, no. 1. \u2014 P. 5\u201332.",
+
+    "Sonnleitner, R. Robust Quad-Based Audio Fingerprinting / R. Sonnleitner, "
+    "G. Widmer // IEEE/ACM Transactions on Audio, Speech, and Language "
+    "Processing. \u2014 2016. \u2014 Vol. 24, no. 3. \u2014 P. 409\u2013421.",
+
+    "Smith, J.O. Physical Audio Signal Processing / J.O. Smith. \u2014 "
+    "W3K Publishing, 2010. \u2014 814 p.",
+]
+
+for i, ref in enumerate(references, 1):
+    par = doc.add_paragraph()
+    par.paragraph_format.first_line_indent = Cm(0)
+    par.paragraph_format.left_indent = Cm(1.25)
+    par.paragraph_format.first_line_indent = Cm(-1.25)
+    run = par.add_run(f"{i}. {ref}")
+    run.font.name = "Times New Roman"
+    run.font.size = Pt(14)
+
+
+# ======================================================================
+# ПРИЛОЖЕНИЕ А
+# ======================================================================
+doc.add_heading("ПРИЛОЖЕНИЕ А", level=1)
+p("Сводная таблица экспериментов и артефактов", bold=True, align="center")
+blank()
+
+add_table(
+    "Эволюция версий системы (v6.0\u2013v6.15)",
+    ["Версия", "Ключевое изменение", "Результат"],
+    [
+        ["v6.0", "Baseline DJ-pipeline (continuity v3 + dwell v4 + OLA v5)", "PASS"],
+        ["v6.1", "DJ-style layer (balanced / expressive / bold)", "повышена выразительность"],
+        ["v6.2", "Pre-cue duck (\u22121.5 dB / 0.5s)", "precue 4/7"],
+        ["v6.6", "too_short_bridge fix (MIN_POST=2.0s)", "too_short = 0"],
+        ["v6.7", "Route reopt seed=42\u219243", "dwell 6/6"],
+        ["v6.9", "Vocal-aware detection (hr > 0.60)", "vocal_risk 7/7"],
+        ["v6.10", "HR threshold sweep (0.75 / 0.80 / 0.85)", "optimal = 0.85"],
+        ["v6.11", "Vocal threshold 0.60\u21920.85", "vocal_risk 5/7"],
+        ["v6.13", "Seed sweep 43\u201360", "best seed = 54 (7/7 precue)"],
+        ["v6.15", "Full benchmark seeds 43/45/49/54", "seed=54 PRODUCTION"],
+    ],
+)
+
+add_table(
+    "Benchmark финальных seeds",
+    ["Seed", "Anchor", "Tempo", "Dwell", "Precue", "avg_score2", "Duration"],
+    [
+        ["43", "McEvoy \u2014 Wicked Game", "112.3", "6/6", "5/7", "1.0906", "264 с"],
+        ["45", "Aortaa \u2014 Sippin", "123.0", "6/6", "6/7", "1.1224", "200 с"],
+        ["49", "Gruppa Skryptonite", "136.0", "5/6", "6/7", "1.0819", "255 с"],
+        ["54", "Tommee Profitt \u2014 In The End", "152.0", "6/6", "7/7", "1.0925", "291 с"],
+    ],
+)
+
+add_table(
+    "Ключевые скрипты проекта",
+    ["Скрипт", "Назначение"],
+    [
+        ["route_dj_core.py", "Ядро DJ-рендера (continuity, dwell, OLA, style)"],
+        ["dj_continuous_route.py", "Построение непрерывного маршрута"],
+        ["dj_effects_engine.py", "Генератор DJ-эффектов (5 типов)"],
+        ["dj_metrics.py", "Расчёт метрик качества микса"],
+        ["run_selfmade_transition_v6_15_full_benchmark.py", "Финальный benchmark"],
+        ["run_segment_structure_analysis.py", "Структурный анализ 466 треков"],
+        ["run_enhanced_render.py", "Enhanced render с LUFS и beat-lock"],
+        ["run_slowed_reverb_render.py", "Slowed + Reverb (Шрёдер)"],
+        ["visualize_route.py", "Визуализация энергетической арки"],
+    ],
+)
+
+
+# ======================================================================
+# SAVE
+# ======================================================================
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+doc.save(OUT)
+
+# ── Stats ─────────────────────────────────────────────────────────────
+total_chars = sum(len(p.text) for p in doc.paragraphs)
+for t in doc.tables:
+    for row in t.rows:
+        for cell in row.cells:
+            total_chars += len(cell.text)
+est_pages = total_chars / 1800  # TNR 14pt, 1.5 spacing
+n_tables = len(doc.tables)
+headings = [p for p in doc.paragraphs if p.style.name.startswith("Heading")]
+
+print(f"Saved: {OUT}")
+print(f"Characters: {total_chars}")
+print(f"Estimated pages: {est_pages:.0f}")
+print(f"Tables: {n_tables}")
+print(f"Headings: {len(headings)}")
