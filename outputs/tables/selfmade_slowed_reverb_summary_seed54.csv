@@ -1,4 +1,4 @@
 variant,room_size,wet,dur_sec,wav_mb,cont_base,out_wav
-slowed_090_reverb_light,0.5,0.2,316.9,53.3,PASS,selfmade_slowed_090_reverb_light_seed54.wav
-slowed_090_reverb_medium,0.7,0.3,316.9,53.3,PASS,selfmade_slowed_090_reverb_medium_seed54.wav
-slowed_090_reverb_heavy,0.85,0.45,316.9,53.3,PASS,selfmade_slowed_090_reverb_heavy_seed54.wav
+slowed_090_reverb_light,0.5,0.2,314.7,52.9,PASS,selfmade_slowed_090_reverb_light_v2_seed54.wav
+slowed_090_reverb_medium,0.7,0.3,314.7,52.9,PASS,selfmade_slowed_090_reverb_medium_v2_seed54.wav
+slowed_090_reverb_heavy,0.85,0.45,314.7,52.9,PASS,selfmade_slowed_090_reverb_heavy_v2_seed54.wav

@@ -82,7 +82,7 @@ MIN_PRE_ROLL      = 1.0
 MIN_POST_ROLL     = 2.0
 DESIRED_BODY_SEC  = 6.0
 MIN_BODY_SEC      = 4.0
-OLA_STITCH_SEC    = 0.010
+OLA_STITCH_SEC    = 0.200
 
 BASS_CUTOFF_HZ      = 200
 FILTER_CUTOFF_START = 1500
@@ -271,7 +271,7 @@ def _read_interval(path, start_orig, end_orig, rate, sr):
 
 
 def _ola_join(seg_a, seg_b, n_ola):
-    n = min(n_ola, seg_a.shape[1], seg_b.shape[1])
+    n = min(n_ola, seg_a.shape[1] // 2, seg_b.shape[1] // 2)
     if n <= 0: return np.concatenate([seg_a, seg_b], axis=1)
     t = np.linspace(0.0, np.pi / 2, n, dtype=np.float32)
     ov = seg_a[:, -n:] * np.cos(t) + seg_b[:, :n] * np.sin(t)
@@ -663,7 +663,7 @@ def main():
         log(f"\n  --- reverb_{rev_tag}  room_size={room_size}  wet={wet} ---")
         rev_mix = apply_reverb(mix, sr, room_size=room_size, wet=wet)
         out_wav = OUT_RENDERS / (
-            f"selfmade_slowed_{BASE_TAG}_reverb_{rev_tag}_seed{ANCHOR_SEED}.wav"
+            f"selfmade_slowed_{BASE_TAG}_reverb_{rev_tag}_v2_seed{ANCHOR_SEED}.wav"
         )
         sf.write(out_wav, rev_mix.T, sr)
         wav_mb  = out_wav.stat().st_size / 1024 / 1024
