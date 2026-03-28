@@ -9,7 +9,7 @@
 
 | метрика | with_effects | structure_v2 | v6.15 |
 |---------|-------------|-------------|-------|
-| эффектов применено | **3/7** | — | — |
+| эффектов применено | **5/7** | — | — |
 | drop_v2 | 5/7 | 5/7 | — |
 | precue | 7/7 | 7/7 | 7/7 |
 | dwell | 6/6 | 6/6 | 6/6 |
@@ -21,8 +21,8 @@
 
 | step | A | B | ej | s2 | bpm_diff | style | effect | drop |
 |------|---|---|----|----|----------|-------|--------|------|
-| 1 | Tommee Profitt - In  | Atilla - В самолете. | 0.075 | 1.212 | 8 | phrase_fade | **—** | ✓ |
-| 2 | Atilla - В самолете. | commonvoice - Weepin | 0.115 | 0.949 | 0 | phrase_fade | **—** | ✗ |
+| 1 | Tommee Profitt - In  | Atilla - В самолете. | 0.075 | 1.212 | 8 | phrase_fade | **vinyl_scratch** | ✓ |
+| 2 | Atilla - В самолете. | commonvoice - Weepin | 0.115 | 0.949 | 0 | phrase_fade | **impact** | ✗ |
 | 3 | commonvoice - Weepin | Samus - Together For | 0.049 | 1.206 | 8 | phrase_fade | **—** | ✓ |
 | 4 | Samus - Together For | Berner - Miss Me (fe | 0.154 | 1.086 | 10 | filter_fade | **whoosh** | ✓ |
 | 5 | Berner - Miss Me (fe | Mos Elian - Улетаю ( | 0.013 | 0.995 | 10 | phrase_fade | **—** | ✓ |

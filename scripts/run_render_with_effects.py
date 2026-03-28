@@ -542,7 +542,8 @@ def render_with_effects(bundle, struct_map: Dict[str, dict],
                 log(f"  [precue] step {i+1}: duck {duck_db:.1f}dB  eff_pre={eff_pre:.1f}s")
 
         # ── DJ EFFECT ──────────────────────────────────────────────────────
-        effect_type = choose_effect(energy_jump, score2, bpm_diff, style)
+        effect_type = choose_effect(energy_jump, score2, bpm_diff, style,
+                                    step_index=i)
         effect_applied = False
         if effect_type:
             position = EFFECT_POSITION_MAP.get(effect_type, "between")

@@ -222,16 +222,27 @@ def generate_effect(name: str, sr: int = SR_DEFAULT, **kwargs) -> np.ndarray:
 # Routing
 # ---------------------------------------------------------------------------
 def choose_effect(energy_jump: float, score2: float,
-                  bpm_diff: float, style: str) -> Optional[str]:
-    """Select best effect for a transition. Returns effect name or None."""
-    if energy_jump > 0.25:
+                  bpm_diff: float, style: str,
+                  step_index: int = 0) -> Optional[str]:
+    """Select best effect for a transition. Returns effect name or None.
+
+    Priority order:
+      1. energy_jump > 0.10 AND style != filter_fade  => impact
+      2. score2 >= 1.20 AND bpm_diff < 8              => riser
+      3. style == filter_fade                          => whoosh
+      4. bpm_diff > 10                                 => drum_roll
+      5. step_index % 3 == 0 (every 3rd step)         => vinyl_scratch
+    """
+    if energy_jump > 0.10 and style != "filter_fade":
         return "impact"
     if score2 >= 1.20 and bpm_diff < 8.0:
         return "riser"
     if style == "filter_fade":
         return "whoosh"
-    if bpm_diff > 15.0:
+    if bpm_diff > 10.0:
         return "drum_roll"
+    if step_index % 3 == 0:
+        return "vinyl_scratch"
     return None
 
 
