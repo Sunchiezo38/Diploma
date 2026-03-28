@@ -2,27 +2,27 @@
 run_slowed_reverb_render.py
 ============================
 Slowed+Reverb render for seed=54 — three reverb intensity variants,
-all based on slowed_085 (SLOWED_FACTOR=0.85, -2.5 semitones).
+all based on slowed_090 (SLOWED_FACTOR=0.90, -1.8 semitones).
 
 Strategy:
-  1. Render slowed_085 base mix once (same pipeline as run_slowed_render.py)
-  2. Apply three reverb presets to the same base audio (no re-render)
+  1. Render slowed_090 base mix once (same pipeline as run_slowed_render.py)
+  2. Apply three Schroeder reverb presets to the same base audio (no re-render)
   3. Save three WAV files
 
-Reverb variants:
-  slowed_reverb_light   room_size=0.3, wet=0.15, decay=0.8
-  slowed_reverb_medium  room_size=0.5, wet=0.25, decay=0.6
-  slowed_reverb_heavy   room_size=0.8, wet=0.40, decay=0.4
+Reverb architecture (Schroeder, dj_effects_engine.apply_reverb):
+  4 parallel comb filters (delays [1557,1617,1491,1422]) + feedback=room_size
+  2 series allpass filters (delays [225,556]) + g=0.5
+  wet/dry mix: output = dry*(1-wet) + reverb*wet
 
-Reverb implementation (numpy-only, FFT overlap-add):
-  IR = randn(ir_len) * exp(-decay * linspace(0,1,...))
-  output = dry + wet * fftconvolve(dry, IR)
-  Normalized to original peak to prevent clipping.
+Presets (from REVERB_PRESETS):
+  light:   room_size=0.50, wet=0.20
+  medium:  room_size=0.70, wet=0.30
+  heavy:   room_size=0.85, wet=0.45
 
 Output:
-  selfmade_slowed_085_reverb_light_seed54.wav
-  selfmade_slowed_085_reverb_medium_seed54.wav
-  selfmade_slowed_085_reverb_heavy_seed54.wav
+  selfmade_slowed_090_reverb_light_seed54.wav
+  selfmade_slowed_090_reverb_medium_seed54.wav
+  selfmade_slowed_090_reverb_heavy_seed54.wav
 
 PREFIX = "selfmade_slowed_reverb"
 """
@@ -56,10 +56,11 @@ import dj_metrics          as djm
 import dj_continuous_route as djc
 from dj_effects_engine import (
     choose_effect, apply_effect_to_transition, EFFECT_POSITION_MAP,
+    apply_reverb, REVERB_PRESETS,
 )
 
 try:
-    from scipy.signal import butter, sosfilt, fftconvolve as _scipy_fftconvolve
+    from scipy.signal import butter, sosfilt
     SCIPY_AVAILABLE = True
 except ImportError:
     SCIPY_AVAILABLE = False
@@ -95,17 +96,18 @@ PRECUE_CFG = {
 
 DROP_AHEAD_MIN_SEC = 5.0
 DROP_MIN_DUR_SLACK = 1.0
-SLOWED_FACTOR      = 0.85
+SLOWED_FACTOR      = 0.90
 
 SELF_MADE_INDEX = REGISTRY_DIR / "self_made_inspect_v1" / "index_selfmade.csv"
 STRUCT_MAP_CSV  = PROJECT_ROOT / "outputs" / "tables" / "track_structure_map.csv"
 PREFIX          = "selfmade_slowed_reverb"
-BASE_TAG        = "085"
+BASE_TAG        = "090"
 
+# (tag, room_size, wet)  — from REVERB_PRESETS in dj_effects_engine
 REVERB_VARIANTS = [
-    ("light",  0.3, 0.15, 0.8),
-    ("medium", 0.5, 0.25, 0.6),
-    ("heavy",  0.8, 0.40, 0.4),
+    ("light",  REVERB_PRESETS["light"]["room_size"],  REVERB_PRESETS["light"]["wet"]),
+    ("medium", REVERB_PRESETS["medium"]["room_size"], REVERB_PRESETS["medium"]["wet"]),
+    ("heavy",  REVERB_PRESETS["heavy"]["room_size"],  REVERB_PRESETS["heavy"]["wet"]),
 ]
 
 OUT_TABLES  = PROJECT_ROOT / "outputs" / "tables"
@@ -141,65 +143,6 @@ def log(msg: str) -> None:
     except UnicodeEncodeError:
         print(line.encode("ascii", errors="replace").decode("ascii"))
     LOG.append(line)
-
-
-# ---------------------------------------------------------------------------
-# Reverb
-# ---------------------------------------------------------------------------
-def _fft_convolve_channel(x: np.ndarray, h: np.ndarray) -> np.ndarray:
-    """
-    FFT overlap-add convolution for a 1-D signal.
-    Uses scipy.signal.fftconvolve if available, otherwise numpy FFT blocks.
-    Returns same length as x (output tail is discarded).
-    """
-    if SCIPY_AVAILABLE:
-        out = _scipy_fftconvolve(x.astype(np.float64),
-                                  h.astype(np.float64), mode="full")
-        return out[:len(x)].astype(np.float32)
-
-    # Pure numpy overlap-add (block size = 4 × ir_len)
-    n = len(x); m = len(h)
-    block = max(4 * m, 4096)
-    n_fft = 1
-    while n_fft < block + m - 1:
-        n_fft <<= 1
-    H = np.fft.rfft(h.astype(np.float64), n=n_fft)
-    out = np.zeros(n + m - 1, dtype=np.float64)
-    pos = 0
-    while pos < n:
-        seg = x[pos: pos + block].astype(np.float64)
-        Y   = np.fft.rfft(seg, n=n_fft) * H
-        y   = np.fft.irfft(Y, n=n_fft)[: len(seg) + m - 1]
-        end = min(pos + len(y), len(out))
-        out[pos: end] += y[: end - pos]
-        pos += block
-    return out[:n].astype(np.float32)
-
-
-def apply_reverb(audio: np.ndarray, sr: int,
-                 room_size: float = 0.4,
-                 wet: float       = 0.25,
-                 decay: float     = 0.6) -> np.ndarray:
-    """
-    Add algorithmic reverb to stereo audio (2, N).
-    IR: decaying white noise.  Output normalised to original peak.
-    """
-    ir_len = max(256, int(room_size * sr))
-    t      = np.linspace(0.0, 1.0, ir_len)
-    rng    = np.random.default_rng(seed=42)          # deterministic
-    ir     = rng.standard_normal(ir_len) * np.exp(-decay * t * ir_len / ir_len)
-    ir     = (ir / (np.max(np.abs(ir)) + 1e-9)).astype(np.float32)
-
-    orig_peak = float(np.max(np.abs(audio)) + 1e-9)
-    out       = np.empty_like(audio)
-    for ch in range(audio.shape[0]):
-        wet_sig  = _fft_convolve_channel(audio[ch], ir)
-        out[ch]  = audio[ch] + wet * wet_sig
-
-    # Normalise to original peak so no clipping is introduced
-    new_peak = float(np.max(np.abs(out)) + 1e-9)
-    out = (out * (orig_peak / new_peak)).astype(np.float32)
-    return out
 
 
 # ---------------------------------------------------------------------------
@@ -446,10 +389,10 @@ def _apply_precue_duck(a_seg, duck_db, duck_ramp_sec, eff_pre_sec, sr):
 
 
 # ---------------------------------------------------------------------------
-# Base render (slowed_085, returns raw mix array)
+# Base render (slowed_090, returns raw mix array)
 # ---------------------------------------------------------------------------
-def render_slowed085_base(bundle, struct_map, render_cfg_main) -> dict:
-    log(f"\n  === slowed_085 base render  seed={ANCHOR_SEED} ===")
+def render_slowed_base(bundle, struct_map, render_cfg_main) -> dict:
+    log(f"\n  === slowed_{BASE_TAG} base render  seed={ANCHOR_SEED} ===")
 
     anchor = resolve_anchor(bundle.ok_df, seed=ANCHOR_SEED)
     try:
@@ -685,7 +628,7 @@ def main():
     struct_map = load_structure_map(STRUCT_MAP_CSV)
     log(f"  struct map: {len(struct_map)} tracks")
     log(f"  ffmpeg: {bool(shutil.which('ffmpeg'))}")
-    log(f"  scipy fftconvolve: {SCIPY_AVAILABLE}")
+    log(f"  scipy available: {SCIPY_AVAILABLE}")
 
     log("  loading bundle ...")
     cfg = RegistryBootstrapConfig(
@@ -710,16 +653,15 @@ def main():
     log(f"  bundle: {len(bundle.ok_df)} tracks ok")
 
     # Render base mix once
-    base = render_slowed085_base(bundle, struct_map, render_cfg_main)
+    base = render_slowed_base(bundle, struct_map, render_cfg_main)
     mix  = base["mix"]
     sr   = base["sr"]
 
-    # Apply reverb variants
+    # Apply Schroeder reverb variants
     summary_rows = []
-    for rev_tag, room_size, wet, decay in REVERB_VARIANTS:
-        log(f"\n  --- reverb_{rev_tag}  room={room_size}  wet={wet}  decay={decay} ---")
-        rev_mix = apply_reverb(mix, sr,
-                               room_size=room_size, wet=wet, decay=decay)
+    for rev_tag, room_size, wet in REVERB_VARIANTS:
+        log(f"\n  --- reverb_{rev_tag}  room_size={room_size}  wet={wet} ---")
+        rev_mix = apply_reverb(mix, sr, room_size=room_size, wet=wet)
         out_wav = OUT_RENDERS / (
             f"selfmade_slowed_{BASE_TAG}_reverb_{rev_tag}_seed{ANCHOR_SEED}.wav"
         )
@@ -728,12 +670,11 @@ def main():
         dur_sec = rev_mix.shape[1] / sr
         log(f"  saved: {out_wav.name}  {wav_mb:.1f} MB  {dur_sec:.0f}s")
         summary_rows.append({
-            "variant":     f"slowed_{BASE_TAG}_reverb_{rev_tag}",
-            "room_size":   room_size,
-            "wet":         wet,
-            "decay":       decay,
-            "dur_sec":     round(dur_sec, 1),
-            "wav_mb":      round(wav_mb, 1),
+            "variant":   f"slowed_{BASE_TAG}_reverb_{rev_tag}",
+            "room_size": room_size,
+            "wet":       wet,
+            "dur_sec":   round(dur_sec, 1),
+            "wav_mb":    round(wav_mb, 1),
             "cont_base":   "PASS" if base["cont_ok"] else "FAIL",
             "out_wav":     out_wav.name,
         })
@@ -749,27 +690,30 @@ def main():
     with open(rpt_path, "w", encoding="utf-8") as f:
         f.write("# Slowed+Reverb Report — seed=54\n\n")
         f.write("**Date:** 2026-03-28\n")
-        f.write(f"**Base:** slowed_085  SLOWED_FACTOR={SLOWED_FACTOR}  "
-                f"(-2.5 semitones)\n")
+        f.write(f"**Base:** slowed_{BASE_TAG}  SLOWED_FACTOR={SLOWED_FACTOR}  "
+                f"(-1.8 semitones)\n")
+        f.write(f"**Reverb:** Schroeder (4 comb + 2 allpass)\n")
         f.write(f"**Base duration:** {base['dur_sec']:.0f}s\n")
         f.write(f"**Base continuity:** {'PASS' if base['cont_ok'] else 'FAIL'}\n\n---\n\n")
 
         f.write("## Reverb variants\n\n")
-        f.write("| variant | room_size | wet | decay | dur_sec | MB | WAV |\n")
-        f.write("|---------|-----------|-----|-------|---------|----|---------|\n")
+        f.write("| variant | room_size | wet | dur_sec | MB | WAV |\n")
+        f.write("|---------|-----------|-----|---------|----|-----|\n")
         for r in summary_rows:
             f.write(
-                f"| {r['variant']} | {r['room_size']} | {r['wet']} | {r['decay']} | "
+                f"| {r['variant']} | {r['room_size']} | {r['wet']} | "
                 f"**{r['dur_sec']:.0f}s** | {r['wav_mb']:.1f} | `{r['out_wav']}` |\n"
             )
 
         f.write("\n## Subjective assessment\n\n")
-        f.write("- **reverb_light** (room=0.3, wet=0.15): лёгкий зал, голоса чуть шире, "
-                "ритм остаётся чётким — хорошо для фона.\n")
-        f.write("- **reverb_medium** (room=0.5, wet=0.25): канонический slowed+reverb — "
-                "оптимальный баланс атмосферы и разборчивости.\n")
-        f.write("- **reverb_heavy** (room=0.8, wet=0.40): глубокий зал, "
-                "dreamlike эффект, детали тают — максимальная атмосфера.\n\n")
+        semitones = round(12 * np.log2(SLOWED_FACTOR), 1)
+        f.write(f"- **Base:** slowed_{BASE_TAG} ({semitones:+.1f} st), BPM 149→134\n")
+        f.write("- **reverb_light**  (room=0.50, wet=0.20): Schroeder — "
+                "лёгкий зал, ритм чёткий.\n")
+        f.write("- **reverb_medium** (room=0.70, wet=0.30): Schroeder — "
+                "канонический slowed+reverb, оптимальный баланс.\n")
+        f.write("- **reverb_heavy**  (room=0.85, wet=0.45): Schroeder — "
+                "dreamlike, длинный хвост, детали тают.\n\n")
         f.write("**Рекомендация:** `reverb_medium` как production candidate.\n\n")
         f.write("---\n\n*Сгенерировано автоматически.*\n")
 

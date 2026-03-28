@@ -339,6 +339,102 @@ EFFECT_POSITION_MAP: dict[str, str] = {
 
 
 # ---------------------------------------------------------------------------
+# Schroeder Reverb
+# ---------------------------------------------------------------------------
+# Delay values tuned for 44100 Hz (classic Schroeder 1962 ratios)
+_COMB_DELAYS    = [1557, 1617, 1491, 1422]   # samples
+_ALLPASS_DELAYS = [225,  556]                 # samples
+_ALLPASS_G      = 0.5
+
+REVERB_PRESETS: dict = {
+    "light":  {"room_size": 0.50, "wet": 0.20},
+    "medium": {"room_size": 0.70, "wet": 0.30},
+    "heavy":  {"room_size": 0.85, "wet": 0.45},
+}
+
+
+def _comb_filter(x: np.ndarray, delay: int, feedback: float) -> np.ndarray:
+    """
+    Feedback comb filter: y[n] = x[n] + feedback * y[n - delay]
+    Processes block-by-block (size=delay) for vectorised numpy execution.
+    """
+    N = len(x)
+    y = x.copy().astype(np.float64)
+    for start in range(delay, N, delay):
+        end  = min(start + delay, N)
+        n    = end - start
+        y[start:end] += feedback * y[start - delay : start - delay + n]
+    return y
+
+
+def _allpass_filter(x: np.ndarray, delay: int, g: float = 0.5) -> np.ndarray:
+    """
+    Schroeder allpass: y[n] = -g*x[n] + x[n-delay] + g*y[n-delay]
+    First block (n < delay): x[n-delay] = 0, y[n-delay] = 0  =>  y[0:D] = -g*x[0:D]
+    """
+    N   = len(x)
+    x64 = x.astype(np.float64)
+    y   = np.zeros(N, dtype=np.float64)
+
+    end0      = min(delay, N)
+    y[0:end0] = -g * x64[0:end0]
+
+    for start in range(delay, N, delay):
+        end = min(start + delay, N)
+        n   = end - start
+        y[start:end] = (
+            -g * x64[start:end]
+            + x64[start - delay : start - delay + n]
+            + g  * y[start - delay : start - delay + n]
+        )
+    return y
+
+
+def apply_reverb(audio: np.ndarray, sr: int,
+                 room_size: float = 0.70,
+                 wet: float       = 0.30) -> np.ndarray:
+    """
+    Schroeder algorithmic reverb applied to stereo audio (2, N) float32.
+
+    Architecture:
+      4 parallel comb filters (feedback = room_size)
+      → sum → 2 series allpass filters
+      → wet/dry mix: output = dry*(1-wet) + reverb*wet
+
+    Output is normalised to original peak (no clipping).
+
+    Args:
+        audio:     stereo array (2, N) float32
+        sr:        sample rate (should be 44100)
+        room_size: comb feedback coefficient, 0.0–1.0 (higher = longer tail)
+        wet:       reverb mix level, 0.0–1.0
+    Returns:
+        (2, N) float32
+    """
+    orig_peak = float(np.max(np.abs(audio)) + 1e-9)
+    result    = np.empty_like(audio)
+
+    for ch in range(audio.shape[0]):
+        x = audio[ch].astype(np.float64)
+
+        # 4 parallel comb filters
+        comb_sum = np.zeros(len(x), dtype=np.float64)
+        for d in _COMB_DELAYS:
+            comb_sum += _comb_filter(x, d, float(room_size))
+        comb_sum *= 0.25                           # average the 4 combs
+
+        # 2 series allpass filters
+        ap = _allpass_filter(comb_sum, _ALLPASS_DELAYS[0], _ALLPASS_G)
+        ap = _allpass_filter(ap,       _ALLPASS_DELAYS[1], _ALLPASS_G)
+
+        result[ch] = (1.0 - wet) * x + wet * ap
+
+    # Normalise to original peak so the mix level is preserved
+    new_peak = float(np.max(np.abs(result)) + 1e-9)
+    return (result * (orig_peak / new_peak)).astype(np.float32)
+
+
+# ---------------------------------------------------------------------------
 # Standalone test
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
