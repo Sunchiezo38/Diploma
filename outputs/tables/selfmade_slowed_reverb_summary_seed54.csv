@@ -1,0 +1,4 @@
+variant,room_size,wet,decay,dur_sec,wav_mb,cont_base,out_wav
+slowed_085_reverb_light,0.3,0.15,0.8,332.1,55.9,PASS,selfmade_slowed_085_reverb_light_seed54.wav
+slowed_085_reverb_medium,0.5,0.25,0.6,332.1,55.9,PASS,selfmade_slowed_085_reverb_medium_seed54.wav
+slowed_085_reverb_heavy,0.8,0.4,0.4,332.1,55.9,PASS,selfmade_slowed_085_reverb_heavy_seed54.wav
