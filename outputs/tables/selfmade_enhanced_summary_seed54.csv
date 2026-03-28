@@ -1,0 +1,2 @@
+variant,target_lufs,lufs_applied,beat_locked,vocal_pause,arc_shape,room_size,wet,dur_sec,wav_mb,cont_ok,out_wav
+enhanced_slowed_090_reverb_medium,-14.0,8/8,7/7,6/7,club,0.7,0.3,181.3,30.5,PASS,selfmade_enhanced_seed54.wav
