@@ -1,0 +1,4 @@
+variant,factor,semitones,dur_sec,dur_delta,avg_bpm_orig,avg_bpm_slow,effects,drop,precue,cont,wav_mb,out_wav
+slowed_090,0.9,-1.82,316.9,25.9,149.0,134.1,5/7,5/7,7/7,PASS,53.3,selfmade_slowed_090_seed54.wav
+slowed_085,0.85,-2.81,332.1,41.1,149.0,126.6,5/7,5/7,7/7,PASS,55.9,selfmade_slowed_085_seed54.wav
+slowed_075,0.75,-4.98,368.5,77.5,149.0,111.7,5/7,5/7,7/7,PASS,62.0,selfmade_slowed_075_seed54.wav

@@ -1,0 +1,23 @@
+step,kind,track_path,track_title,original_start_sec,original_end_sec,heard_sec,playback_rate,monotonic_ok,rewind_sec
+1,intro,E:\Диплом\data\self_made\chill\Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,Tommee Profitt - In The End (Mellen Gi R,47.356,69.856,25.056,0.9,True,0.0
+2,trans_a,E:\Диплом\data\self_made\chill\Tommee Profitt - In The End (Mellen Gi Remix-Slowed Down).mp3,Tommee Profitt - In The End (Mellen Gi R,69.856,79.756,11.0,0.9,True,0.0
+3,trans_b,E:\Диплом\data\self_made\chill\Atilla - В самолете.mp3,Atilla - В самолете.mp3,21.084,31.566,11.0,0.9529,True,0.0
+4,body,E:\Диплом\data\self_made\chill\Atilla - В самолете.mp3,Atilla - В самолете.mp3,31.566,70.212,40.607,0.9529,True,0.0
+5,trans_a,E:\Диплом\data\self_made\chill\Atilla - В самолете.mp3,Atilla - В самолете.mp3,70.212,80.694,11.0,0.9529,True,0.0
+6,trans_b,E:\Диплом\data\self_made\chill\commonvoice - Weeping Dryads.mp3,commonvoice - Weeping Dryads.mp3,36.316,46.798,11.0,0.9529,True,0.0
+7,body,E:\Диплом\data\self_made\chill\commonvoice - Weeping Dryads.mp3,commonvoice - Weeping Dryads.mp3,46.798,56.303,10.026,0.9529,True,0.0
+8,trans_a,E:\Диплом\data\self_made\chill\commonvoice - Weeping Dryads.mp3,commonvoice - Weeping Dryads.mp3,56.303,68.691,13.0,0.9529,True,0.0
+9,trans_b,E:\Диплом\data\self_made\chill\Samus - Together Forever.mp3,Samus - Together Forever.mp3,44.954,56.654,13.0,0.9,True,0.0
+10,body,E:\Диплом\data\self_made\chill\Samus - Together Forever.mp3,Samus - Together Forever.mp3,56.654,74.941,20.374,0.9,True,0.0
+11,trans_a,E:\Диплом\data\self_made\chill\Samus - Together Forever.mp3,Samus - Together Forever.mp3,74.941,84.841,11.0,0.9,True,0.0
+12,trans_b,E:\Диплом\data\self_made\chill\Berner - Miss Me (feat. Wiz Khalifa & Styles P).mp3,Berner - Miss Me (feat. Wiz Khalifa & St,30.534,39.852,11.0,0.8471,True,0.0
+13,body,E:\Диплом\data\self_made\chill\Berner - Miss Me (feat. Wiz Khalifa & Styles P).mp3,Berner - Miss Me (feat. Wiz Khalifa & St,39.852,66.458,31.469,0.8471,True,0.0
+14,trans_a,E:\Диплом\data\self_made\chill\Berner - Miss Me (feat. Wiz Khalifa & Styles P).mp3,Berner - Miss Me (feat. Wiz Khalifa & St,66.458,76.623,12.0,0.8471,True,0.0
+15,trans_b,E:\Диплом\data\self_made\chill\Mos Elian - Улетаю (feat. Badda Boo).mp3,Mos Elian - Улетаю (feat. Badda Boo).mp3,38.197,48.997,12.0,0.9,True,0.0
+16,body,E:\Диплом\data\self_made\chill\Mos Elian - Улетаю (feat. Badda Boo).mp3,Mos Elian - Улетаю (feat. Badda Boo).mp3,48.997,74.895,28.831,0.9,True,0.0
+17,trans_a,E:\Диплом\data\self_made\chill\Mos Elian - Улетаю (feat. Badda Boo).mp3,Mos Elian - Улетаю (feat. Badda Boo).mp3,74.895,84.795,11.0,0.9,True,0.0
+18,trans_b,E:\Диплом\data\self_made\chill\JJ - My Life.mp3,JJ - My Life.mp3,41.633,52.116,11.0,0.9529,True,0.0
+19,body,E:\Диплом\data\self_made\chill\JJ - My Life.mp3,JJ - My Life.mp3,52.116,72.696,21.649,0.9529,True,0.0
+20,trans_a,E:\Диплом\data\self_made\chill\JJ - My Life.mp3,JJ - My Life.mp3,72.696,85.084,13.0,0.9529,True,0.0
+21,trans_b,E:\Диплом\data\self_made\chill\alt-J - Intro.mp3,alt-J - Intro.mp3,34.017,46.405,13.0,0.9529,True,0.0
+22,outro,E:\Диплом\data\self_made\chill\alt-J - Intro.mp3,alt-J - Intro.mp3,46.405,60.7,15.0,0.9529,True,0.0

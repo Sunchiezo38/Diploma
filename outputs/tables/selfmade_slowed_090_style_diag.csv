@@ -1,0 +1,8 @@
+step,factor_tag,A_title,B_title,bpm_a,bpm_b,bpm_a_slow,bpm_b_slow,energy_jump,score2,effect_type,effect_applied,drop_applied,precue_applied
+1,090,Tommee Profitt - In The End (M,Atilla - В самолете.mp3,152.0,143.6,136.8,129.2,0.0751,1.2118,vinyl_scratch,True,True,True
+2,090,Atilla - В самолете.mp3,commonvoice - Weeping Dryads.m,143.6,143.6,129.2,129.2,0.115,0.9492,impact,True,False,True
+3,090,commonvoice - Weeping Dryads.m,Samus - Together Forever.mp3,143.6,152.0,129.2,136.8,0.0488,1.2055,,False,True,True
+4,090,Samus - Together Forever.mp3,Berner - Miss Me (feat. Wiz Kh,152.0,161.5,136.8,145.3,0.154,1.0864,whoosh,True,True,True
+5,090,Berner - Miss Me (feat. Wiz Kh,Mos Elian - Улетаю (feat. Badd,161.5,152.0,145.3,136.8,0.0128,0.9945,,False,True,True
+6,090,Mos Elian - Улетаю (feat. Badd,JJ - My Life.mp3,152.0,143.6,136.8,129.2,0.1465,0.8855,whoosh,True,False,True
+7,090,JJ - My Life.mp3,alt-J - Intro.mp3,143.6,143.6,129.2,129.2,0.025,1.3143,riser,True,True,True
