@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0a0f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
-<title>DJ DIAMOND v9</title>
+<title>THE DIAMOND</title>
 <style>
 /* ═══════════════════════ RESET & VARS ═══════════════════════ */
 *{margin:0;padding:0;box-sizing:border-box}
@@ -535,6 +535,39 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 /* Plugin API indicator */
 .plugin-badge{position:fixed;top:60px;left:10px;background:rgba(29,185,84,.08);border:1px solid rgba(29,185,84,.2);border-radius:4px;padding:2px 8px;font-size:.5rem;color:var(--green);z-index:20;display:none}
 .plugin-badge.show{display:block}
+
+/* ═══════════════════════ THE DIAMOND — SOULS ═══════════════════════ */
+/* Psychoacoustics */
+.psy-canvas{width:100%;height:80px;display:block;background:var(--s2);border-radius:var(--r)}
+.psy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin-bottom:8px}
+.psy-card{background:var(--s2);border-radius:var(--r);padding:8px 10px}
+.psy-card h5{font-size:.5rem;color:var(--t4);text-transform:uppercase;margin-bottom:3px;letter-spacing:.5px}
+.psy-card .pv{font-size:.9rem;font-weight:600;color:var(--t1)}
+.psy-card .ps{font-size:.5rem;color:var(--t3);margin-top:1px}
+/* Emotion AI */
+.emo-wheel{width:100%;height:130px;display:block}
+.emo-timeline{width:100%;height:50px;display:block;background:var(--s2);border-radius:var(--r);margin-top:6px}
+.emo-current{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.emo-tag{padding:4px 12px;border-radius:12px;font-size:.65rem;font-weight:600;transition:.4s}
+/* Physics */
+.physics-canvas{width:100%;height:90px;display:block;background:var(--s2);border-radius:var(--r)}
+.wave-eq{font-size:.55rem;color:var(--t3);font-family:monospace;padding:6px;background:var(--s2);border-radius:var(--r);margin-top:6px;text-align:center}
+/* Cultural context */
+.culture-card{background:var(--s2);border-radius:var(--r);padding:10px 12px;margin-bottom:6px;border-left:3px solid var(--green)}
+.culture-card h5{font-size:.6rem;color:var(--green);margin-bottom:4px}
+.culture-card p{font-size:.6rem;color:var(--t2);line-height:1.5}
+.culture-timeline{width:100%;height:50px;display:block;background:var(--s2);border-radius:var(--r)}
+/* Visual poetry */
+.poem-canvas{width:100%;height:160px;display:block;border-radius:var(--r);background:#000}
+/* Time capsule */
+.capsule{background:linear-gradient(135deg,var(--s2),rgba(29,185,84,.03));border-radius:var(--r2);padding:16px;border:1px solid rgba(29,185,84,.08);text-align:center}
+.capsule .cap-time{font-size:2rem;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:2px}
+.capsule .cap-label{font-size:.6rem;color:var(--t3);margin-top:2px}
+.capsule .cap-beats{font-size:1rem;color:var(--t2);margin-top:8px}
+.capsule .cap-breaths{font-size:.75rem;color:var(--t3)}
+.cap-poem{margin-top:12px;font-size:.7rem;color:var(--t2);line-height:1.8;font-style:italic;opacity:.7}
+.cap-poem b{color:var(--green);font-style:normal}
+.cap-final{margin-top:16px;font-size:.55rem;color:var(--t4);letter-spacing:2px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -543,8 +576,8 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 <div id="drop-screen">
   <div class="drop-card" id="dz">
     <span class="icon">&#127911;</span>
-    <h2>DJ DIAMOND v9</h2>
-    <p>Neural AI &bull; Mastering &bull; Music Theory &bull; Plugin API &bull; 24 Tests<br>Drop your WAV/MP3 mix or click below</p>
+    <h2>THE DIAMOND</h2>
+    <p>Psychoacoustics &bull; Emotion AI &bull; Physics &bull; Culture &bull; Visual Poetry<br>Drop your WAV/MP3 mix or click below</p>
     <label for="fi">Open Audio File</label>
     <input type="file" id="fi" accept=".wav,.mp3,.ogg,.flac">
     <div class="hint">selfmade_transition_v6_15_seed54_precue_subtle.wav</div>
@@ -554,7 +587,7 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 <!-- ═══════════════════════ MAIN APP ═══════════════════════ -->
 <div id="app">
   <header>
-    <div class="logo">&#127911; DJ DIAMOND <span>v9</span></div>
+    <div class="logo">&#127911; THE DIAMOND <span>DJ Route</span></div>
     <div class="meta">
       <span>seed=<b>54</b></span>
       <span>v6.15</span>
@@ -706,6 +739,12 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
         <div class="btab" data-bp="master">Mastering</div>
         <div class="btab" data-bp="theory">Theory</div>
         <div class="btab" data-bp="demo">Demo</div>
+        <div class="btab" data-bp="psycho">Psychoacoustics</div>
+        <div class="btab" data-bp="emotion">Emotion AI</div>
+        <div class="btab" data-bp="physics">Physics</div>
+        <div class="btab" data-bp="culture">Culture</div>
+        <div class="btab" data-bp="poem">Poetry</div>
+        <div class="btab" data-bp="capsule">Time Capsule</div>
       </div>
 
       <!-- AI GRAPH -->
@@ -977,6 +1016,78 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
   </div>
 </div>
 
+      <!-- PSYCHOACOUSTICS -->
+      <div class="bpanel" id="bp-psycho">
+        <div class="ana-section">
+          <h3>Psychoacoustic Analysis</h3>
+          <div class="psy-grid" id="psyGrid"></div>
+          <h3>Equal-Loudness Contour (Fletcher-Munson)</h3>
+          <canvas class="psy-canvas" id="psyCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- EMOTION AI -->
+      <div class="bpanel" id="bp-emotion">
+        <div class="ana-section">
+          <h3>Emotion Detection</h3>
+          <div class="emo-current" id="emoCurrent"></div>
+          <h3>Valence-Arousal Wheel</h3>
+          <canvas class="emo-wheel" id="emoWheel"></canvas>
+          <h3>Emotion Timeline</h3>
+          <canvas class="emo-timeline" id="emoTimeline"></canvas>
+        </div>
+      </div>
+
+      <!-- PHYSICS OF SOUND -->
+      <div class="bpanel" id="bp-physics">
+        <div class="ana-section">
+          <h3>Sound Wave Physics</h3>
+          <canvas class="physics-canvas" id="physicsCanvas"></canvas>
+          <div class="wave-eq" id="waveEq">f(t) = A sin(2&pi;ft + &phi;)</div>
+          <div class="psy-grid" id="physicsGrid" style="margin-top:6px"></div>
+        </div>
+      </div>
+
+      <!-- CULTURAL CONTEXT -->
+      <div class="bpanel" id="bp-culture">
+        <div class="ana-section">
+          <h3>Cultural Context</h3>
+          <div id="cultureCards"></div>
+          <h3>Genre Timeline</h3>
+          <canvas class="culture-timeline" id="cultureTimeline"></canvas>
+        </div>
+      </div>
+
+      <!-- VISUAL POETRY -->
+      <div class="bpanel" id="bp-poem">
+        <div class="ana-section">
+          <h3>Visual Poetry</h3>
+          <canvas class="poem-canvas" id="poemCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- TIME CAPSULE -->
+      <div class="bpanel" id="bp-capsule">
+        <div class="capsule">
+          <div class="cap-time" id="capTime">00:00:00</div>
+          <div class="cap-label">time spent with music</div>
+          <div class="cap-beats" id="capBeats">0 heartbeats</div>
+          <div class="cap-breaths" id="capBreaths">0 breaths</div>
+          <div class="cap-poem">
+            Behind this time your heart<br>
+            beat <b id="capBeatCount">0</b> times.<br><br>
+            Every beat is a bit.<br>
+            Every breath is a measure.<br>
+            You yourself are music.<br><br>
+            <b>DJ ROUTE</b> &bull; 2026
+          </div>
+          <div class="cap-final">then — silence. then — the most beautiful moment.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- OVERLAYS -->
 <div class="silence-msg" id="silenceMsg">silence is also music...</div>
 <div class="synesthesia" id="synesthesia"></div>
@@ -1137,7 +1248,7 @@ async function loadFile(f){
   $('drop-screen').classList.add('hidden');$('app').classList.add('on');
   resizeAll();animate();
   // Run ML analysis then render all panels (async)
-  setTimeout(()=>{runAnalysis();buildLibraryGrid();setTimeout(()=>{renderStats();renderAnalytics();drawSharePreview();initStemFilters();startSession();},50);},100);
+  setTimeout(()=>{runAnalysis();buildLibraryGrid();setTimeout(()=>{renderStats();renderAnalytics();drawSharePreview();initStemFilters();startSession();startCapsule();renderCulture();},50);},100);
 }
 
 // ══════════════════════════════════════════════════════════════════════
@@ -1472,11 +1583,11 @@ function animate(){
   drawOverview('woA',A,'green');drawOverview('woB',B,'pink');
   // VU
   updateVU(A,'vuA');updateVU(B,'vuB');
-  checkPerformanceBudget();checkSilence();
+  checkPerformanceBudget();checkSilence();updateCapsule();
   // All visualizations (throttled by quality level)
   const tick=performance.now();
-  if(tick%Math.round(3/qualityLevel)<1.5){drawAIGraph();drawAutoTimeline();updateNowPlaying();drawPianoRoll();updateFLVU();drawAutomation();drawBooth();updateStemVU();drawDAWTimeline();gamTick();trackSession();renderNeural();updateLUFS();drawCircleOfFifths();detectChords();updateSynesthesia();updateDebug();}
-  if(tick%60<2){checkGenreToast();}
+  if(tick%Math.round(3/qualityLevel)<1.5){drawAIGraph();drawAutoTimeline();updateNowPlaying();drawPianoRoll();updateFLVU();drawAutomation();drawBooth();updateStemVU();drawDAWTimeline();gamTick();trackSession();renderNeural();updateLUFS();drawCircleOfFifths();detectChords();updateSynesthesia();updateDebug();renderPsychoacoustics();renderEmotion();renderPhysics();renderPoem();}
+  if(tick%60<2){checkGenreToast();renderCulture();}
   // Library highlight
   document.querySelectorAll('.lt').forEach((el,i)=>{
     el.style.background=i===trIdxA?'rgba(29,185,84,.08)':i===trIdxB?'rgba(233,30,99,.08)':'';
@@ -2101,7 +2212,7 @@ function drawSharePreview(){
   const x=c.getContext('2d'),W=c.width,H=c.height;
   const grad=x.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#1db954');grad.addColorStop(1,'#0a0a0f');
   x.fillStyle=grad;x.fillRect(0,0,W,H);
-  x.fillStyle='rgba(255,255,255,.9)';x.font='bold 12px sans-serif';x.fillText('DJ DIAMOND v9',10,20);
+  x.fillStyle='rgba(255,255,255,.9)';x.font='bold 12px sans-serif';x.fillText('THE DIAMOND',10,20);
   x.fillStyle='rgba(255,255,255,.5)';x.font='9px sans-serif';
   x.fillText('seed=54 | '+T.length+' tracks | '+fmt(TOTAL_DUR),10,35);
   if(wfData){const mx=Math.max(...wfData)||1;
@@ -3249,6 +3360,275 @@ function checkPerformanceBudget(){
   if(fpsVal<45&&qualityLevel===1){qualityLevel=.5;} // reduce render frequency
   if(fpsVal>55&&qualityLevel<1){qualityLevel=1;}
 }
+
+// ══════════════════════════════════════════════════════════════════════
+// SOUL 1: PSYCHOACOUSTICS
+// ══════════════════════════════════════════════════════════════════════
+/** @description Perceptual loudness, masking, critical bands, roughness */
+function renderPsychoacoustics(){
+  if(!audioBuf||!A||!A.an||!A.playing)return;
+  const d=new Uint8Array(A.an.frequencyBinCount);A.an.getByteFrequencyData(d);
+  const sr=audioBuf.sampleRate,bins=d.length;
+  // Spectral centroid (brightness perception)
+  let wS=0,mS=0;for(let k=1;k<bins;k++){const f=k*sr/(bins*2),m=d[k];wS+=f*m;mS+=m;}
+  const centroid=mS>0?wS/mS:0;
+  // Spectral spread (timbre width)
+  let spreadS=0;for(let k=1;k<bins;k++){const f=k*sr/(bins*2);spreadS+=d[k]*Math.pow(f-centroid,2);}
+  const spread=mS>0?Math.sqrt(spreadS/mS):0;
+  // Spectral flux (novelty/surprise)
+  const flux=A._prevSpec?d.reduce((s,v,i)=>s+Math.pow(Math.max(0,v-(A._prevSpec[i]||0)),2),0)/bins:0;
+  A._prevSpec=new Uint8Array(d);
+  // Roughness (dissonance) — energy in critical band overlap region 200-400Hz
+  let roughness=0;const lo=Math.floor(200/(sr/2)*bins),hi=Math.floor(400/(sr/2)*bins);
+  for(let k=lo;k<hi&&k<bins;k++)roughness+=d[k];roughness=roughness/((hi-lo)*255);
+  // Loudness (ITU-R BS.1770 approximation)
+  let rmsSum=0;for(let i=0;i<bins;i++)rmsSum+=d[i]*d[i];
+  const loudnessDB=-60+Math.sqrt(rmsSum/bins)/255*60;
+
+  $('psyGrid').innerHTML=[
+    {h:'Perceived Brightness',v:Math.round(centroid)+' Hz',s:'spectral centroid'},
+    {h:'Timbre Width',v:Math.round(spread)+' Hz',s:'spectral spread'},
+    {h:'Novelty/Surprise',v:flux.toFixed(1),s:'spectral flux'},
+    {h:'Roughness',v:(roughness*100).toFixed(0)+'%',s:'critical band overlap'},
+    {h:'Loudness',v:loudnessDB.toFixed(1)+' dB',s:'ITU-R BS.1770 approx'},
+    {h:'Masking Threshold',v:Math.round(centroid*.7)+' Hz',s:'simultaneous masking'},
+  ].map(c=>`<div class="psy-card"><h5>${c.h}</h5><div class="pv">${c.v}</div><div class="ps">${c.s}</div></div>`).join('');
+
+  // Fletcher-Munson equal-loudness contour
+  const c=$('psyCanvas');if(!c||!c.offsetWidth)return;c.width=c.offsetWidth;c.height=c.offsetHeight;
+  const x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+  // Draw contours at 20,40,60,80 phon
+  const phons=[20,40,60,80];
+  phons.forEach((phon,pi)=>{
+    x.beginPath();x.strokeStyle=`hsla(${145-pi*30},60%,50%,.4)`;x.lineWidth=1;
+    for(let f=20;f<20000;f*=1.05){
+      const logF=Math.log10(f);
+      // Simplified Fletcher-Munson: dip at 3-4kHz, rise at low/high
+      const correction=-10*Math.exp(-Math.pow((logF-3.5)/.3,2))+15*Math.exp(-Math.pow((logF-1.5)/.5,2));
+      const dB=phon+correction;
+      const px=(logF-Math.log10(20))/(Math.log10(20000)-Math.log10(20))*W;
+      const py=H-(dB+10)/100*H;
+      f===20?x.moveTo(px,py):x.lineTo(px,py);
+    }
+    x.stroke();
+    x.fillStyle='rgba(255,255,255,.2)';x.font='6px sans-serif';x.fillText(phon+' phon',W-35,H-(phon+10)/100*H);
+  });
+  // Current spectrum overlay
+  x.beginPath();x.strokeStyle='var(--green)';x.lineWidth=1.5;
+  for(let k=1;k<bins;k++){
+    const f=k*sr/(bins*2);if(f<20||f>20000)continue;
+    const logF=Math.log10(f);
+    const px=(logF-Math.log10(20))/(Math.log10(20000)-Math.log10(20))*W;
+    const py=H-d[k]/255*H;
+    k===1?x.moveTo(px,py):x.lineTo(px,py);
+  }
+  x.stroke();
+  x.fillStyle='rgba(255,255,255,.15)';x.font='7px sans-serif';
+  ['20','100','1k','4k','20k'].forEach((l,i)=>{x.fillText(l+'Hz',i*W/4,H-2);});
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// SOUL 2: EMOTION AI (Valence-Arousal model)
+// ══════════════════════════════════════════════════════════════════════
+const EMOTIONS={
+  happy:{v:.8,a:.7,color:'#ffeb3b',label:'Happy'},
+  excited:{v:.6,a:.9,color:'#ff9800',label:'Excited'},
+  angry:{v:-.6,a:.8,color:'#f44336',label:'Angry'},
+  tense:{v:-.4,a:.6,color:'#e91e63',label:'Tense'},
+  sad:{v:-.7,a:-.5,color:'#9c27b0',label:'Sad'},
+  depressed:{v:-.8,a:-.8,color:'#607d8b',label:'Depressed'},
+  calm:{v:.3,a:-.6,color:'#00bcd4',label:'Calm'},
+  relaxed:{v:.5,a:-.3,color:'#1db954',label:'Relaxed'},
+  nostalgic:{v:.1,a:-.2,color:'#ce93d8',label:'Nostalgic'},
+};
+let emotionHistory=[];
+
+function computeEmotion(){
+  if(!audioBuf||!A||!A.an)return{valence:0,arousal:0,emotions:[]};
+  const d=new Uint8Array(A.an.frequencyBinCount);A.an.getByteFrequencyData(d);
+  let sum=0;for(let i=0;i<d.length;i++)sum+=d[i];
+  const energy=sum/d.length/255;
+  const trIdx=trackAtTime(dkNow(A));const tr=T[trIdx];
+  // Valence: major key → positive, minor → negative; brightness → positive
+  const res=analysisResults[trIdx];
+  const isMajor=res&&res.chroma?res.chroma[(res.chroma.indexOf(Math.max(...res.chroma))+4)%12]>res.chroma[(res.chroma.indexOf(Math.max(...res.chroma))+3)%12]:true;
+  const brightness=res?res.centroid/5000:0.5;
+  const valence=(isMajor?.3:-.3)+brightness*.4+(tr.bpm>120?.2:tr.bpm<90?-.2:0);
+  // Arousal: energy + tempo
+  const arousal=energy*1.5+(tr.bpm-100)/100;
+  // Match closest emotions
+  const matches=Object.entries(EMOTIONS).map(([k,e])=>{
+    const dist=Math.sqrt(Math.pow(valence-e.v,2)+Math.pow(arousal-e.a,2));
+    return{...e,id:k,dist};
+  }).sort((a,b)=>a.dist-b.dist).slice(0,3);
+  return{valence:Math.max(-1,Math.min(1,valence)),arousal:Math.max(-1,Math.min(1,arousal)),emotions:matches};
+}
+
+function renderEmotion(){
+  const emo=computeEmotion();
+  // Current emotions
+  $('emoCurrent').innerHTML=emo.emotions.map(e=>
+    `<span class="emo-tag" style="color:${e.color};border:1px solid ${e.color}40;background:${e.color}10">${e.label}</span>`
+  ).join('');
+  // Valence-Arousal wheel
+  const c=$('emoWheel');if(!c||!c.offsetWidth)return;c.width=c.offsetWidth;c.height=c.offsetHeight;
+  const x=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2,r=Math.min(W,H)/2-16;
+  x.clearRect(0,0,W,H);
+  // Quadrant labels
+  x.fillStyle='rgba(255,255,255,.06)';x.font='8px sans-serif';x.textAlign='center';
+  x.fillText('EXCITED',cx,16);x.fillText('CALM',cx,H-6);
+  x.textAlign='left';x.fillText('SAD',4,cy+4);x.textAlign='right';x.fillText('HAPPY',W-4,cy+4);
+  x.textAlign='start';
+  // Axes
+  x.strokeStyle='rgba(255,255,255,.06)';x.lineWidth=1;
+  x.beginPath();x.moveTo(cx,8);x.lineTo(cx,H-8);x.stroke();
+  x.beginPath();x.moveTo(8,cy);x.lineTo(W-8,cy);x.stroke();
+  // All emotion points
+  Object.values(EMOTIONS).forEach(e=>{
+    const ex=cx+e.v*r,ey=cy-e.a*r;
+    x.fillStyle=e.color+'30';x.beginPath();x.arc(ex,ey,8,0,Math.PI*2);x.fill();
+    x.fillStyle=e.color+'80';x.font='6px sans-serif';x.fillText(e.label,ex+10,ey+3);
+  });
+  // Current position
+  const px=cx+emo.valence*r,py=cy-emo.arousal*r;
+  x.fillStyle='#fff';x.shadowColor='#fff';x.shadowBlur=10;
+  x.beginPath();x.arc(px,py,5,0,Math.PI*2);x.fill();x.shadowBlur=0;
+  // History trail
+  emotionHistory.push({v:emo.valence,a:emo.arousal});if(emotionHistory.length>60)emotionHistory.shift();
+  if(emotionHistory.length>1){x.beginPath();x.strokeStyle='rgba(29,185,84,.2)';x.lineWidth=1;
+    emotionHistory.forEach((h,i)=>{const hx=cx+h.v*r,hy=cy-h.a*r;i===0?x.moveTo(hx,hy):x.lineTo(hx,hy);});x.stroke();}
+  // Timeline
+  const tc=$('emoTimeline');if(!tc||!tc.offsetWidth)return;tc.width=tc.offsetWidth;tc.height=tc.offsetHeight;
+  const tx=tc.getContext('2d'),TW=tc.width,TH=tc.height;tx.clearRect(0,0,TW,TH);
+  const step=TW/Math.max(emotionHistory.length-1,1);
+  tx.beginPath();tx.strokeStyle='var(--green)';tx.lineWidth=1;
+  emotionHistory.forEach((h,i)=>{const py2=TH/2-h.valence*TH/2;i===0?tx.moveTo(0,py2):tx.lineTo(i*step,py2);});tx.stroke();
+  tx.beginPath();tx.strokeStyle='var(--orange)';tx.lineWidth=1;tx.setLineDash([3,2]);
+  emotionHistory.forEach((h,i)=>{const py2=TH/2-h.arousal*TH/2;i===0?tx.moveTo(0,py2):tx.lineTo(i*step,py2);});tx.stroke();tx.setLineDash([]);
+  tx.fillStyle='rgba(255,255,255,.2)';tx.font='6px sans-serif';tx.fillText('valence',4,10);tx.fillText('arousal',4,20);
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// SOUL 3: PHYSICS OF SOUND
+// ══════════════════════════════════════════════════════════════════════
+function renderPhysics(){
+  if(!audioBuf||!A||!A.an)return;
+  const c=$('physicsCanvas');if(!c||!c.offsetWidth)return;c.width=c.offsetWidth;c.height=c.offsetHeight;
+  const x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+  // Time domain (actual waveform)
+  const td=new Float32Array(A.an.fftSize);
+  if(A.playing){A.an.getFloatTimeDomainData(td);}
+  x.beginPath();x.strokeStyle='var(--green)';x.lineWidth=1.5;
+  for(let i=0;i<td.length;i++){const px=i/td.length*W,py=H/2-td[i]*H/2;i===0?x.moveTo(px,py):x.lineTo(px,py);}
+  x.stroke();
+  // Standing wave overlay (harmonics)
+  const trIdx=trackAtTime(dkNow(A)),tr=T[trIdx];
+  const f0=tr.bpm/60; // fundamental from BPM
+  for(let h=1;h<=4;h++){
+    x.beginPath();x.strokeStyle=`rgba(0,188,212,${.15/h})`;x.lineWidth=.8;
+    for(let i=0;i<W;i++){const t=i/W*4*Math.PI;
+      const py=H/2-Math.sin(t*h)*H/4/h;i===0?x.moveTo(i,py):x.lineTo(i,py);}
+    x.stroke();
+  }
+  // Labels
+  x.fillStyle='rgba(255,255,255,.15)';x.font='7px sans-serif';x.fillText('Amplitude',4,12);x.fillText('Time',W-24,H-4);
+  // Wave equation
+  const freq=tr.bpm?(tr.bpm/60).toFixed(2):'0';
+  $('waveEq').innerHTML=`f(t) = A &middot; sin(2&pi; &middot; ${freq} &middot; t + &phi;) &nbsp;|&nbsp; &lambda; = ${(343/(parseFloat(freq)||1)).toFixed(1)} m &nbsp;|&nbsp; f&#8320; = ${freq} Hz`;
+  // Physics data
+  const speedOfSound=343; // m/s at 20°C
+  const wavelength=speedOfSound/(parseFloat(freq)||1);
+  $('physicsGrid').innerHTML=[
+    {h:'Speed of Sound',v:'343 m/s',s:'at 20°C, 1 atm'},
+    {h:'Wavelength',v:wavelength.toFixed(1)+' m',s:'at fundamental'},
+    {h:'Frequency',v:freq+' Hz',s:'BPM / 60'},
+    {h:'Period',v:(1/parseFloat(freq||1)*1000).toFixed(1)+' ms',s:'1/f'},
+  ].map(c2=>`<div class="psy-card"><h5>${c2.h}</h5><div class="pv">${c2.v}</div><div class="ps">${c2.s}</div></div>`).join('');
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// SOUL 4: CULTURAL CONTEXT
+// ══════════════════════════════════════════════════════════════════════
+const CULTURE_DB={
+  'chill':{era:'2010s',origin:'Global (Spotify-era)',icon:'&#127749;',story:'Chill emerged as a meta-genre in the streaming era. It draws from ambient, downtempo, lo-fi, and jazz. The rise of "chill playlists" on Spotify in 2015 created an entire aesthetic movement. Chill is not just a genre — it is a state of mind.'},
+  'hip-hop':{era:'1973',origin:'Bronx, New York',icon:'&#127908;',story:'On August 11, 1973, DJ Kool Herc threw a party at 1520 Sedgwick Ave. He isolated the breakbeat — and hip-hop was born. From block parties to a trillion-dollar culture. Every sample tells the story of where it came from.'},
+  'trap':{era:'2003',origin:'Atlanta, Georgia',icon:'&#128165;',story:'T.I.\'s "Trap Muzik" (2003) named the genre. The Roland TR-808 bass drum became the signature sound. Lex Luger\'s production in 2010 took trap global. Today it is the backbone of modern pop.'},
+  'phonk':{era:'2010s',origin:'Memphis → Internet',icon:'&#128128;',story:'Phonk is the ghost of Memphis rap, resurrected through chopped samples and DJ Screw\'s slowed technique. It lives in drift videos, gaming montages, and the collective unconscious of the internet.'},
+};
+
+function renderCulture(){
+  const trIdx=trackAtTime(dkNow(A));const res=analysisResults[trIdx];
+  const genre=res?.genres?.[0]?.name||'chill';
+  const info=CULTURE_DB[genre]||CULTURE_DB['chill'];
+  $('cultureCards').innerHTML=`<div class="culture-card"><h5>${info.icon} ${genre.toUpperCase()} — ${info.origin}, ${info.era}</h5><p>${info.story}</p></div>`;
+  // Genre timeline
+  const c=$('cultureTimeline');if(!c||!c.offsetWidth)return;c.width=c.offsetWidth;c.height=c.offsetHeight;
+  const x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+  const eras=[{y:1973,g:'Hip-Hop',c:'#e91e63'},{y:1984,g:'House',c:'#ff9800'},{y:1985,g:'Techno',c:'#607d8b'},
+    {y:1990,g:'DnB',c:'#4caf50'},{y:2003,g:'Trap',c:'#f44336'},{y:2010,g:'Phonk',c:'#ff5722'},{y:2015,g:'Chill',c:'#1db954'}];
+  const minY=1970,maxY=2030;
+  x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=1;x.beginPath();x.moveTo(0,H/2);x.lineTo(W,H/2);x.stroke();
+  eras.forEach(e=>{const px=(e.y-minY)/(maxY-minY)*W;
+    x.fillStyle=e.c+'40';x.fillRect(px-1,10,2,H-20);
+    x.fillStyle=e.c;x.beginPath();x.arc(px,H/2,5,0,Math.PI*2);x.fill();
+    x.fillStyle='rgba(255,255,255,.5)';x.font='bold 7px sans-serif';x.fillText(e.g,px-10,12);
+    x.fillStyle='rgba(255,255,255,.3)';x.font='6px sans-serif';x.fillText(e.y+'',px-8,H-4);
+  });
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// SOUL 5: VISUAL POETRY — sound as letters, waveform as calligraphy
+// ══════════════════════════════════════════════════════════════════════
+function renderPoem(){
+  const c=$('poemCanvas');if(!c||!c.offsetWidth)return;c.width=c.offsetWidth;c.height=c.offsetHeight;
+  const x=c.getContext('2d'),W=c.width,H=c.height,t=performance.now()/1000;
+  x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,W,H);
+  if(!A||!A.an||!A.playing)return;
+  const td=new Float32Array(A.an.fftSize);A.an.getFloatTimeDomainData(td);
+  const fd=new Uint8Array(A.an.frequencyBinCount);A.an.getByteFrequencyData(fd);
+  // Sound as flowing calligraphy
+  x.beginPath();const cx=W/2,cy=H/2;
+  for(let i=0;i<td.length;i+=2){
+    const angle=(i/td.length)*Math.PI*4+t*.5;
+    const r=30+td[i]*80+fd[i%fd.length]/255*40;
+    const px=cx+Math.cos(angle)*r,py=cy+Math.sin(angle)*r*.6;
+    if(i===0)x.moveTo(px,py);else x.lineTo(px,py);
+  }
+  x.closePath();
+  const hue=(t*20)%360;
+  x.strokeStyle=`hsla(${hue},60%,50%,.3)`;x.lineWidth=.8;x.stroke();
+  // Floating words
+  const words=['sound','wave','beat','flow','time','breath','heart','music'];
+  const word=words[Math.floor(t/3)%words.length];
+  x.fillStyle=`rgba(255,255,255,${.03+Math.sin(t)*.02})`;
+  x.font=`${20+Math.sin(t*.7)*8}px sans-serif`;x.textAlign='center';
+  x.fillText(word,cx+Math.sin(t*.3)*60,cy+Math.cos(t*.5)*30);x.textAlign='start';
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// SOUL 6 + 7: TIME CAPSULE + SYNTHESIS
+// ══════════════════════════════════════════════════════════════════════
+let capsuleStart=0,capsuleTotalSec=parseFloat(localStorage.getItem('dj_totalSec')||'0');
+
+function startCapsule(){capsuleStart=Date.now();}
+function updateCapsule(){
+  if(!capsuleStart)return;
+  const elapsed=(Date.now()-capsuleStart)/1000;
+  const total=capsuleTotalSec+elapsed;
+  const h=Math.floor(total/3600),m=Math.floor((total%3600)/60),s=Math.floor(total%60);
+  $('capTime').textContent=[h,m,s].map(v=>String(v).padStart(2,'0')).join(':');
+  const heartbeats=Math.round(total*1.2); // ~72 BPM resting heart rate
+  const breaths=Math.round(total/4); // ~15 breaths/min
+  $('capBeats').textContent=heartbeats.toLocaleString()+' heartbeats';
+  $('capBreaths').textContent=breaths.toLocaleString()+' breaths';
+  $('capBeatCount').textContent=heartbeats.toLocaleString();
+}
+function saveCapsule(){
+  if(!capsuleStart)return;
+  capsuleTotalSec+=(Date.now()-capsuleStart)/1000;
+  localStorage.setItem('dj_totalSec',capsuleTotalSec.toString());
+}
+window.addEventListener('beforeunload',saveCapsule);
 
 // This player was built as part of
 // a diploma project at HSE MIEM, 2026
