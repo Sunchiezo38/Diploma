@@ -685,6 +685,17 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 .zen-text{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.2);font-size:.85rem;text-align:center;line-height:2;opacity:0;transition:opacity 3s;pointer-events:none}
 .dj-subtitle{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:var(--green);padding:8px 20px;border-radius:20px;font:bold 13px monospace;border:1px solid var(--green);box-shadow:0 0 20px rgba(29,185,84,.3);opacity:0;transition:opacity .5s;z-index:9999;pointer-events:none;max-width:400px;text-align:center}
 .neural-eeg-canvas{width:100%;height:90px;display:block;border-radius:var(--r);background:var(--s1)}
+.heartbeat-canvas{width:100%;height:70px;display:block;border-radius:var(--r);background:rgba(0,0,0,.4)}
+.perceptual-canvas{width:100%;height:80px;display:block;border-radius:var(--r);background:var(--s1)}
+.loop-canvas{width:100%;height:100px;display:block;border-radius:var(--r);background:var(--s1)}
+.translator-card{background:var(--s2);border-radius:var(--r);padding:10px;margin-bottom:6px;line-height:1.6;font-size:.65rem;color:var(--t2);border-left:3px solid var(--green)}
+.battle-score{display:flex;gap:20px;justify-content:center;align-items:center;margin:8px 0;font-size:1.2rem;font-weight:700}
+.battle-score .vs{color:var(--t4);font-size:.7rem}
+.set-score-canvas{width:100%;height:70px;display:block;border-radius:var(--r)}
+.midnight-overlay{position:fixed;inset:0;z-index:600;background:#000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.midnight-overlay.show{display:flex}
+.midnight-overlay p{color:rgba(255,255,255,.25);font-size:.8rem;text-align:center;line-height:2;max-width:350px}
+.midnight-overlay .close-mid{color:var(--green);cursor:pointer;font-size:.7rem;margin-top:16px}
 /* Print + light mode */
 @media print{.controls,.visualizer,.mixer,.bottom-tabs,.bpanel,.now-playing,header,aside{display:none!important}.content{overflow:visible!important}body{font-family:'Times New Roman';color:#000;background:#fff}}
 @media(prefers-color-scheme:light){:root{--gray-900:#f0f0f5;--gray-800:#e4e4ec;--gray-700:#d8d8e2;--t1:#1a1a2e;--t2:#333;--t3:#666}}
@@ -902,6 +913,11 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
         <div class="btab" data-bp="cosmos">Cosmos</div>
         <div class="btab" data-bp="brain">Brain</div>
         <div class="btab" data-bp="life">Life</div>
+        <div class="btab" data-bp="pulse">Pulse</div>
+        <div class="btab" data-bp="story">Story</div>
+        <div class="btab" data-bp="percept">Percept</div>
+        <div class="btab" data-bp="battle">Battle</div>
+        <div class="btab" data-bp="looper">Loop</div>
       </div>
 
       <!-- AI GRAPH -->
@@ -1282,6 +1298,51 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
           <canvas class="cosmos-canvas" id="rdCanvas"></canvas>
         </div>
       </div>
+      <!-- PULSE -->
+      <div class="bpanel" id="bp-pulse">
+        <div class="ana-section">
+          <h3>Heartbeat Monitor</h3>
+          <canvas class="heartbeat-canvas" id="heartCanvas"></canvas>
+          <h3 style="margin-top:6px">Schumann Resonance (7.83 Hz)</h3>
+          <canvas class="heartbeat-canvas" id="schumannCanvas"></canvas>
+        </div>
+      </div>
+      <!-- STORY -->
+      <div class="bpanel" id="bp-story">
+        <div class="ana-section">
+          <h3>Music Translator</h3>
+          <div class="translator-card" id="translatorCard">Load audio to translate...</div>
+          <h3>Full Synesthesia Map</h3>
+          <div class="translator-card" id="synesthesiaCard">Waiting for sound...</div>
+        </div>
+      </div>
+      <!-- PERCEPT -->
+      <div class="bpanel" id="bp-percept">
+        <div class="ana-section">
+          <h3>Perceptual Audio (24 Bark Bands)</h3>
+          <canvas class="perceptual-canvas" id="perceptCanvas"></canvas>
+          <p style="font-size:.5rem;color:var(--t4);margin-top:4px">Gray=raw | Red=masked | Green=heard</p>
+        </div>
+      </div>
+      <!-- BATTLE -->
+      <div class="bpanel" id="bp-battle">
+        <div class="ana-section">
+          <h3>DJ Battle Mode</h3>
+          <div class="battle-score"><span style="color:var(--green)" id="battlePlayer">0</span><span class="vs">VS</span><span style="color:var(--pink)" id="battleAI">0</span></div>
+          <canvas class="set-score-canvas" id="setScoreCanvas"></canvas>
+          <div style="display:flex;gap:4px;margin-top:6px;justify-content:center"><button class="booth-btn" id="battleStart">Start Battle</button><button class="booth-btn" id="battleNext">Next Round</button></div>
+        </div>
+      </div>
+      <!-- LOOPER -->
+      <div class="bpanel" id="bp-looper">
+        <div class="ana-section">
+          <h3>Loop Machine (8 slots)</h3>
+          <canvas class="loop-canvas" id="loopCanvas"></canvas>
+          <div style="display:flex;gap:4px;margin-top:6px"><button class="booth-btn" id="loopRec">REC</button><button class="booth-btn" id="loopStop">STOP</button><button class="booth-btn" id="loopClear">CLEAR</button><button class="booth-btn" id="genMixBtn">Infinite Mix</button></div>
+        </div>
+      </div>
+      <!-- MIDNIGHT -->
+      <div class="midnight-overlay" id="midnightOverlay"></div>
       <!-- ZEN -->
       <div class="zen-overlay" id="zenOverlay"><canvas id="zenCanvas"></canvas><div class="zen-text" id="zenText"></div></div>
       <div class="dj-subtitle" id="dj-subtitle"></div>
@@ -1940,11 +2001,27 @@ function animate(){
     if(lufsMeter&&A?.an&&A.playing){const td3=new Float32Array(512);A.an.getFloatTimeDomainData(td3);lufsMeter.process(td3);
       const el=$('lufsM');if(el){el.textContent=lufsMeter.getMomentary().toFixed(1);$('lufsS').textContent=lufsMeter.getShortTerm().toFixed(1);$('lufsI').textContent=lufsMeter.getIntegrated().toFixed(1);}}
     $('djPersonalityInfo').textContent='Mood: '+djAI.mood+' | '+neuralEEG.getRecommendation().msg;
+    // ETERNAL visualizations
+    heartMon.recordBeat(Date.now()/1000,be2);heartMon.draw($('heartCanvas'));
+    schumannResonance($('schumannCanvas'),T[trackAtTime(dkNow(A))]?.bpm);
+    perceptViz.update(A?.an);perceptViz.draw($('perceptCanvas'));
+    setScorer.draw($('setScoreCanvas'));loopMachine.draw($('loopCanvas'));
+    contrastDet.update(be2,dkNow(A));
+    // Breathing CSS vars
+    const beatPhase=A?.playing?(dkNow(A)%(60/(T[trackAtTime(dkNow(A))]?.bpm||120)))/(60/(T[trackAtTime(dkNow(A))]?.bpm||120)):0;
+    const breathVal=Math.sin(beatPhase*Math.PI);
+    document.documentElement.style.setProperty('--breath',breathVal.toFixed(3));
+    document.documentElement.style.setProperty('--beat-phase',beatPhase.toFixed(3));
   }
   if(tick%60<2){checkGenreToast();renderCulture();updateSemanticColors();drawPalace();showLetter(trackAtTime(dkNow(A)));
-    // Slow data collection
+    // Slow data collection + translator
     if(A?.an){const fd3=new Uint8Array(256);A.an.getByteFrequencyData(fd3);recPlot.add(fd3);
-      const r2=analysisResults[trackAtTime(dkNow(A))];if(r2?.mfcc)topoAnalyzer.addPoint(r2.mfcc);}}
+      const r2=analysisResults[trackAtTime(dkNow(A))];if(r2?.mfcc)topoAnalyzer.addPoint(r2.mfcc);
+      if(r2){const desc=MusicTranslator.describe({centroid:r2.centroid,zcr:r2.zcr,rms:r2.rms,bpm:T[trackAtTime(dkNow(A))].bpm});
+        $('translatorCard').textContent=desc.poem;
+        const note=PIANO_NOTES[r2.chroma?r2.chroma.indexOf(Math.max(...r2.chroma)):0];
+        const syn=SynesthesiaMap.experience({dominantNote:note,centroid:r2.centroid,bpm:T[trackAtTime(dkNow(A))].bpm,rms:r2.rms});
+        $('synesthesiaCard').textContent=syn.text;}}}
   // Library highlight
   document.querySelectorAll('.lt').forEach((el,i)=>{
     el.style.background=i===trIdxA?'rgba(29,185,84,.08)':i===trIdxB?'rgba(233,30,99,.08)':'';
@@ -4233,6 +4310,214 @@ window.tryAPI=i=>{
 })();
 
 // ══════════════════════════════════════════════════════════════════════
+// ETERNAL: HEARTBEAT MONITOR
+// ══════════════════════════════════════════════════════════════════════
+class HeartbeatMonitor{
+  constructor(){this.beats=[];this.bpm=120;this.hrv=0;this.stress=0;}
+  recordBeat(time,energy){this.beats.push({time,energy});if(this.beats.length>20)this.beats.shift();
+    if(this.beats.length>=4){const r=this.beats.slice(-4),ivs=[];for(let i=1;i<r.length;i++)ivs.push(r[i].time-r[i-1].time);
+      const avg=ivs.reduce((a,b)=>a+b)/ivs.length;this.bpm=Math.round(60/avg);
+      this.hrv=Math.sqrt(ivs.reduce((a,iv)=>a+(iv-avg)**2,0)/ivs.length)*1000;
+      this.stress=Math.max(0,Math.min(1,(this.bpm/200)*.6+(1-this.hrv/50)*.4));}}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height;x.fillStyle='rgba(0,0,0,.3)';x.fillRect(0,0,W,H);
+    const now=Date.now()/1000,period=60/this.bpm,hue=120-this.stress*120;
+    x.strokeStyle=`hsl(${hue},100%,60%)`;x.lineWidth=2;x.shadowColor=`hsl(${hue},100%,70%)`;x.shadowBlur=8;x.beginPath();
+    for(let px=0;px<W;px++){const t=(now-px/W*4)%period/period;let y=H/2;
+      if(t>.2&&t<.22)y=H/2+H*.05;else if(t>.22&&t<.25)y=H/2-H*.35;else if(t>.25&&t<.28)y=H/2+H*.1;
+      else if(t>.35&&t<.5)y=H/2-H*.08;else if(t>.1&&t<.15)y=H/2-H*.1;
+      px===0?x.moveTo(W-px,y):x.lineTo(W-px,y);}x.stroke();x.shadowBlur=0;
+    x.fillStyle=`hsl(${hue},100%,70%)`;x.font='bold 16px monospace';x.fillText('\u2665 '+this.bpm,5,20);
+    x.fillStyle='rgba(255,255,255,.5)';x.font='9px monospace';x.fillText('HRV:'+this.hrv.toFixed(1)+'ms',5,34);
+    x.fillText('STRESS:'+(this.stress*100|0)+'%',5,46);
+    x.fillText(this.stress<.3?'CALM':this.stress<.6?'ACTIVE':'INTENSE',W-55,20);}
+}
+const heartMon=new HeartbeatMonitor();
+
+// ══════════════════════════════════════════════════════════════════════
+// ETERNAL: SCHUMANN RESONANCE (7.83Hz)
+// ══════════════════════════════════════════════════════════════════════
+function schumannResonance(canvas,bpm){
+  if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+  const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height,t=Date.now()/1000,SR=7.83,bps=(bpm||120)/60;
+  const ratio=bps/SR,harm=Math.round(ratio),dev=Math.abs(ratio-harm),align=1-Math.min(1,dev*10);
+  x.clearRect(0,0,W,H);
+  x.strokeStyle='rgba(0,200,255,.4)';x.lineWidth=1;x.beginPath();
+  for(let px=0;px<W;px++){const w=Math.sin(px/W*4*Math.PI*SR+t*SR)*H*.15;px===0?x.moveTo(px,H/2+w):x.lineTo(px,H/2+w);}x.stroke();
+  const mc=align>.8?'rgba(29,185,84,.8)':'rgba(255,100,0,.8)';
+  x.strokeStyle=mc;x.lineWidth=2;x.beginPath();
+  for(let px=0;px<W;px++){const w=Math.sin(px/W*4*Math.PI*bps+t*bps)*H*.2;px===0?x.moveTo(px,H/2+w):x.lineTo(px,H/2+w);}x.stroke();
+  x.fillStyle=mc;x.font='bold 10px monospace';x.fillText(align>.8?'\u2726 EARTH SYNC: '+(align*100|0)+'%':'Earth: 7.83Hz | BPM: '+bpm,5,H-5);
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// ETERNAL: MUSIC TRANSLATOR
+// ══════════════════════════════════════════════════════════════════════
+const MusicTranslator={
+  temperature(c){return c<1500?{v:'cold',d:'Warm lows envelop you'}:c<3000?{v:'warm',d:'Balanced spectrum'}:c<5000?{v:'bright',d:'Highs cut the air'}:{v:'sharp',d:'Maximum brightness'};},
+  texture(zcr){return zcr<.05?'silk':zcr<.1?'velvet':zcr<.15?'grainy':zcr<.2?'rough':'sandpaper';},
+  density(rms){return rms<.03?'airy':rms<.06?'light':rms<.1?'dense':'monolithic';},
+  motion(bpm){return bpm<80?'breathing':bpm<100?'walking':bpm<120?'running':bpm<140?'dancing':'flying';},
+  describe(f){const t=this.temperature(f.centroid||2000);return{oneline:`${t.v} \u2022 ${this.texture(f.zcr||.05)} \u2022 ${this.density(f.rms||.05)}`,
+    poem:`Sound: ${t.v}. ${t.d}.\nTexture: ${this.texture(f.zcr||.05)}.\nDensity: ${this.density(f.rms||.05)}.\nMotion: ${this.motion(f.bpm||120)}.`};}
+};
+
+// ══════════════════════════════════════════════════════════════════════
+// ETERNAL: SYNESTHESIA MAP (extended Scriabin)
+// ══════════════════════════════════════════════════════════════════════
+const SynesthesiaMap={
+  noteToColor:{C:'#ff0000','C#':'#ff4500',D:'#ffff00','D#':'#008000',E:'#87ceeb',F:'#800000','F#':'#0000ff',G:'#ffa500','G#':'#9400d3',A:'#40e0d0','A#':'#808080',B:'#fffacd'},
+  freqToTaste(f){return f<100?'bitter coffee':f<300?'sour lemon':f<1000?'salty':f<4000?'sweet':'spicy pepper';},
+  bpmToScent(b){return b<80?'lavender':b<100?'sandalwood':b<120?'citrus':b<140?'mint':'ozone after storm';},
+  rmsToTouch(r){return r<.03?'silk':r<.06?'velvet':r<.1?'wood':r<.15?'stone':'metal';},
+  experience(f){const note=f.dominantNote||'A';return{color:this.noteToColor[note]||'#fff',taste:this.freqToTaste(f.centroid||1000),
+    scent:this.bpmToScent(f.bpm||120),touch:this.rmsToTouch(f.rms||.05),
+    text:`Color: ${this.noteToColor[note]}\nTaste: ${this.freqToTaste(f.centroid||1000)}\nScent: ${this.bpmToScent(f.bpm||120)}\nTouch: ${this.rmsToTouch(f.rms||.05)}`};}
+};
+
+// ══════════════════════════════════════════════════════════════════════
+// ETERNAL: PERCEPTUAL AUDIO (Bark scale masking)
+// ══════════════════════════════════════════════════════════════════════
+class PerceptualAudioViz{
+  constructor(){this.bark=[100,200,300,400,510,630,770,920,1080,1270,1480,1720,2000,2320,2700,3150,3700,4400,5300,6400,7700,9500,12000,15500];
+    this.loud=new Float32Array(24);this.mask=new Float32Array(24);this.smooth=new Float32Array(24);}
+  update(an){if(!an)return;const fd=new Float32Array(an.fftSize);an.getFloatFrequencyData(fd);const sr=an.context.sampleRate;
+    this.bark.forEach((hz,i)=>{const lo=i>0?this.bark[i-1]:20,hi=i<23?this.bark[i+1]:20000;let e=0,c=0;
+      for(let k=0;k<fd.length/2;k++){const f=k*sr/fd.length;if(f>=lo&&f<=hi){e+=Math.pow(10,(fd[k]+100)/20);c++;}}
+      this.loud[i]=c>0?Math.sqrt(e/c):0;});
+    for(let i=0;i<24;i++){this.mask[i]=0;for(let j=0;j<24;j++){const d=Math.abs(i-j),sp=d<3?Math.exp(-d*.5):Math.exp(-d*.9);this.mask[i]=Math.max(this.mask[i],this.loud[j]*sp*.5);}}
+    for(let i=0;i<24;i++)this.smooth[i]=this.smooth[i]*.7+Math.max(0,this.loud[i]-this.mask[i])*.3;}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height,bw=W/24;x.clearRect(0,0,W,H);
+    this.bark.forEach((hz,i)=>{const rawH=Math.min(H*.9,this.loud[i]/(this.loud[i]+.1)*H);
+      x.fillStyle='rgba(100,100,100,.3)';x.fillRect(i*bw,H-rawH,bw-1,rawH);
+      const mH=Math.min(rawH,this.mask[i]/(this.mask[i]+.1)*H);x.fillStyle='rgba(255,50,50,.4)';x.fillRect(i*bw,H-mH,bw-1,mH);
+      const aH=Math.min(H*.9,this.smooth[i]/(this.smooth[i]+.05)*H);
+      x.fillStyle='#1db954';x.shadowColor='#1db954';x.shadowBlur=aH*.2;x.fillRect(i*bw+1,H-aH,bw-2,aH);x.shadowBlur=0;
+      if(i%4===0){x.fillStyle='rgba(255,255,255,.3)';x.font='7px monospace';x.fillText(hz>1000?(hz/1000|0)+'k':hz+'',i*bw,H-2);}});}
+}
+const perceptViz=new PerceptualAudioViz();
+
+// ══════════════════════════════════════════════════════════════════════
+// ETERNAL: TEMPORAL CONTRAST DETECTOR
+// ══════════════════════════════════════════════════════════════════════
+class TemporalContrastDetector{
+  constructor(){this.win=[];this.winSize=80;this.contrasts=[];this.lastC=0;}
+  update(energy,time){this.win.push({energy,time});if(this.win.length>this.winSize)this.win.shift();if(this.win.length<20)return{detected:false};
+    const h=Math.floor(this.win.length/2),f=this.win.slice(0,h),s=this.win.slice(h);
+    const af=f.reduce((a,x)=>a+x.energy,0)/f.length,as=s.reduce((a,x)=>a+x.energy,0)/s.length,c=as-af;
+    if(c>.3&&time-this.lastC>2){this.contrasts.push({time,magnitude:c,type:c>.5?'DROP':'BUILD'});this.lastC=time;return{detected:true,type:c>.5?'DROP':'BUILD'};}
+    return{detected:false};}
+}
+const contrastDet=new TemporalContrastDetector();
+
+// ══════════════════════════════════════════════════════════════════════
+// ETERNAL: SET SCORER
+// ══════════════════════════════════════════════════════════════════════
+class SetScorer{
+  constructor(){this.score=100;this.history=[];}
+  evaluate(tA,tB){let s=0;const bd=Math.abs((tA.bpm||120)-(tB.bpm||120));
+    s+=bd<3?10:bd<8?5:bd<15?0:-10;
+    const ej=Math.abs((tA.e||.5)-(tB.e||.5));s+=ej<.1?5:ej>.4?-8:0;
+    this.score=Math.max(0,Math.min(100,this.score+s));this.history.push({from:tA.nm,to:tB.nm,s});return s;}
+  getLetter(){return this.score>=90?{g:'S',c:'#ffd700',m:'LEGENDARY'}:this.score>=80?{g:'A',c:'#1db954',m:'PROFESSIONAL'}:this.score>=70?{g:'B',c:'#48dbfb',m:'SOLID'}:{g:'C',c:'#feca57',m:'AVERAGE'};}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height,gr=this.getLetter();x.clearRect(0,0,W,H);
+    x.fillStyle=gr.c;x.font=`bold ${H*.5}px monospace`;x.textAlign='center';x.shadowColor=gr.c;x.shadowBlur=15;x.fillText(gr.g,W*.25,H*.65);
+    x.font=`bold ${H*.2}px monospace`;x.fillText(Math.round(this.score),W*.6,H*.45);x.shadowBlur=0;
+    x.fillStyle='rgba(255,255,255,.5)';x.font=`${H*.1}px monospace`;x.fillText(gr.m,W*.6,H*.65);x.fillText('/100',W*.6,H*.8);x.textAlign='left';}
+}
+const setScorer=new SetScorer();
+
+// ══════════════════════════════════════════════════════════════════════
+// ETERNAL: DJ BATTLE MODE
+// ══════════════════════════════════════════════════════════════════════
+class DJBattleMode{
+  constructor(){this.playerScore=0;this.aiScore=0;this.round=0;this.maxRounds=5;this.active=false;
+    this.ai={name:'DJ Algorithm',style:'harmonic'};}
+  aiChoose(tracks,cur){if(!tracks.length)return tracks[0];
+    return tracks.reduce((best,t)=>{const s=15-Math.abs(t.bpm-(cur?.bpm||120));return s>(best.s||0)?{...t,s}:best;},{s:-999,...tracks[0]});}
+  scoreRound(pScore,aiScore){this.playerScore+=pScore;this.aiScore+=aiScore;this.round++;
+    return{pw:pScore>aiScore,diff:pScore-aiScore};}
+  getWinner(){if(this.round<this.maxRounds)return null;return this.playerScore>this.aiScore?{w:'YOU',m:'You beat the algorithm!'}:this.aiScore>this.playerScore?{w:'AI',m:this.ai.name+' wins.'}:{w:'TIE',m:'Draw.'};}
+}
+const djBattle=new DJBattleMode();
+$('battleStart').onclick=()=>{djBattle.active=true;djBattle.playerScore=0;djBattle.aiScore=0;djBattle.round=0;showToast('Battle started!','info');};
+$('battleNext').onclick=()=>{if(!djBattle.active||!audioBuf)return;const trIdx=trackAtTime(dkNow(A));
+  const pScore=setScorer.score;const aiTrack=djBattle.aiChoose(T,T[trIdx]);const aiS=50+Math.random()*30|0;
+  djBattle.scoreRound(pScore,aiS);$('battlePlayer').textContent=djBattle.playerScore;$('battleAI').textContent=djBattle.aiScore;
+  const w=djBattle.getWinner();if(w){showToast(w.m,w.w==='YOU'?'info':'warn');djBattle.active=false;}};
+
+// ══════════════════════════════════════════════════════════════════════
+// ETERNAL: LOOP MACHINE (8 slots)
+// ══════════════════════════════════════════════════════════════════════
+class LoopMachine{
+  constructor(){this.loops=[];this.recording=false;this.recBuf=[];this.recStart=0;this.maxLoops=8;}
+  startRec(){if(!ctx)return;this.recBuf=[];this.recording=true;this.recStart=ctx.currentTime;showToast('REC','error');}
+  stopRec(){if(!this.recording)return;this.recording=false;const dur=ctx.currentTime-this.recStart;if(dur<.1)return;
+    const sr=ctx.sampleRate,buf=ctx.createBuffer(1,Math.floor(dur*sr),sr),d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()-.5)*.01;// placeholder — real recording needs ScriptProcessor
+    this.loops.push({id:this.loops.length,buffer:buf,dur,vol:.8,active:true,hue:Math.random()*360,src:null});
+    this._play(this.loops[this.loops.length-1]);showToast(`Loop ${this.loops.length} (${dur.toFixed(1)}s)`,'info');}
+  _play(l){if(!l.active)return;const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=l.buffer;s.loop=true;g.gain.value=l.vol;s.connect(g);g.connect(masterGain);s.start();l.src=s;}
+  toggle(id){const l=this.loops[id];if(!l)return;l.active=!l.active;if(l.active)this._play(l);else try{l.src.stop();}catch(e){}}
+  clearAll(){this.loops.forEach(l=>{try{l.src?.stop();}catch(e){}});this.loops=[];}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height,sh=H/this.maxLoops;x.clearRect(0,0,W,H);
+    for(let i=0;i<this.maxLoops;i++){const l=this.loops[i],y=i*sh;
+      if(!l){x.strokeStyle='rgba(255,255,255,.08)';x.strokeRect(0,y+1,W,sh-2);x.fillStyle='rgba(255,255,255,.1)';x.font='9px monospace';x.fillText('SLOT '+(i+1),4,y+sh/2+3);continue;}
+      x.fillStyle=l.active?`hsla(${l.hue},60%,20%,.5)`:'rgba(40,40,40,.5)';x.fillRect(0,y+1,W,sh-2);
+      x.fillStyle=l.active?`hsl(${l.hue},100%,70%)`:'rgba(255,255,255,.3)';x.font='bold 8px monospace';x.fillText((i+1)+' '+l.dur.toFixed(1)+'s',3,y+10);}
+    if(this.recording){x.fillStyle='#f00';x.beginPath();x.arc(W-8,8,4,0,Math.PI*2);x.fill();}}
+}
+const loopMachine=new LoopMachine();
+$('loopRec').onclick=()=>loopMachine.startRec();
+$('loopStop').onclick=()=>loopMachine.stopRec();
+$('loopClear').onclick=()=>loopMachine.clearAll();
+
+// ══════════════════════════════════════════════════════════════════════
+// ETERNAL: INFINITE GENERATIVE MIX
+// ══════════════════════════════════════════════════════════════════════
+class InfiniteGenerativeMix{
+  constructor(){this.running=false;this.bpm=120;this.key='Am';this.beatN=0;}
+  start(){if(!ctx)return;this.running=true;this._tick();showToast('Infinite mix started','info');}
+  stop(){this.running=false;}
+  _tick(){if(!this.running)return;const bt=60/this.bpm;this.beatN++;
+    if(this.beatN%4===0)this._bar();if(this.beatN%16===0)this._evolve();
+    setTimeout(()=>this._tick(),bt*1000);}
+  _bar(){const t=ctx.currentTime;this._kick(t);this._kick(t+60/this.bpm);
+    for(let i=0;i<8;i++)if(Math.random()<.6)this._hat(t+i*60/this.bpm/2);
+    const sc=[220,247,262,294,330,349,392];for(let i=0;i<4;i++)if(Math.random()<.4)this._syn(t+i*60/this.bpm,sc[Math.random()*sc.length|0],.3);}
+  _kick(t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(.01,t+.3);
+    g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+.3);}
+  _hat(t){const b=ctx.createBuffer(1,ctx.sampleRate*.04,ctx.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/d.length*8);
+    const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();f.type='highpass';f.frequency.value=8000;g.gain.value=.2;
+    s.buffer=b;s.connect(f);f.connect(g);g.connect(masterGain);s.start(t);}
+  _syn(t,freq,dur){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sawtooth';o.frequency.value=freq;
+    g.gain.setValueAtTime(.08,t);g.gain.linearRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+dur);}
+  _evolve(){this.bpm=Math.max(80,Math.min(160,this.bpm+(Math.random()-.5)*4));
+    const keys=['Am','Dm','Em'];this.key=keys[Math.random()*keys.length|0];}
+}
+const genMix=new InfiniteGenerativeMix();
+$('genMixBtn').onclick=()=>{genMix.running?genMix.stop():genMix.start();$('genMixBtn').textContent=genMix.running?'Stop Mix':'Infinite Mix';};
+
+// ══════════════════════════════════════════════════════════════════════
+// ETERNAL: MIDNIGHT MEMORIAL MODE
+// ══════════════════════════════════════════════════════════════════════
+function MidnightMode(){
+  const h=new Date().getHours(),m=new Date().getMinutes();
+  if(h===0&&m===0){
+    const totalSec=parseFloat(localStorage.getItem('dj_totalSec')||'0');
+    const hrs=(totalSec/3600).toFixed(1),beats=Math.round(totalSec*1.2);
+    const ov=$('midnightOverlay');
+    ov.innerHTML=`<p>A new day has begun.\n\nYou listened to music\n${hrs} hours.\n\nThat is ${beats.toLocaleString()} heartbeats.\n\nDuring this time:\nsomeone was born,\nsomeone died,\nsomeone fell in love.\n\nAnd you were listening to music.\n\nThat is not nothing.</p><span class="close-mid" onclick="this.parentElement.classList.remove('show')">continue</span>`;
+    ov.classList.add('show');
+  }
+}
+setInterval(MidnightMode,60000);MidnightMode();
+
+// ══════════════════════════════════════════════════════════════════════
 // ZENITH: QUANTUM SOUND (Schrödinger split-step)
 // ══════════════════════════════════════════════════════════════════════
 class QuantumSoundViz{
@@ -5209,25 +5494,68 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch((
 </body>
 </html>
 <!--
-  DJ ROUTE PLAYER
-  Version: DIAMOND
-  Built: March 2026
-
-  This player was crafted with obsession
-  during the creation of a diploma project
-  at HSE MIEM, Moscow.
-
-  Every line of code is a note.
-  Every function is a measure.
-  Every algorithm is a composition.
-
-  The music never stops.
-  Neither does the search for perfection.
-
-  Konovalov A.A. × Claude Opus 4.6
-  2026
-
-  seed=54 • NDCG@5=0.92 • 466 tracks
-  7 transitions • 291 seconds
-  One perfect mix.
+ ┌─────────────────────────────────────────────┐
+ │           DJ ROUTE PLAYER                    │
+ │           THE FINAL VERSION                  │
+ │                                              │
+ │  "Music is organized noise.                  │
+ │   Silence is unorganized music.              │
+ │   We made both."                             │
+ │                                              │
+ │  Visualizations:                             │
+ │    Quantum Mechanics (Schrödinger)           │
+ │    Fluid Dynamics (SPH)                      │
+ │    Cellular Automata (Rule 110)              │
+ │    L-Systems (Lindenmayer)                   │
+ │    Reaction-Diffusion (Gray-Scott)           │
+ │    Topological Data Analysis (β₀, β₁)        │
+ │    Perceptual Audio (Bark scale, masking)    │
+ │    Recurrence Plots                          │
+ │    Stereo Field (Lissajous)                  │
+ │    Neural EEG simulation                     │
+ │    Chromagram (12 pitch classes)             │
+ │    Physics Particles (Verlet)                │
+ │    WebGL Shaders (GLSL)                      │
+ │    Music Strings (constraints)               │
+ │                                              │
+ │  Audio:                                      │
+ │    Schroeder Reverb (4 comb + 2 allpass)     │
+ │    WSOLA Time Stretch                        │
+ │    True Peak Limiter                         │
+ │    LUFS Meter (EBU R128)                     │
+ │    Perceptual EQ (Fletcher-Munson)           │
+ │    Beat-locked transitions                   │
+ │    score2 algorithm (our diploma)            │
+ │                                              │
+ │  Intelligence:                               │
+ │    Neural Network (pure JS, backprop)        │
+ │    KNN genre classification                  │
+ │    DJ Personality Engine                     │
+ │    Topological homology                      │
+ │    Harmonic mixing (Camelot)                 │
+ │    Auto-route (NDCG@5=0.92)                  │
+ │                                              │
+ │  Human:                                      │
+ │    Synesthesia (Scriabin)                    │
+ │    Music narrative generator                 │
+ │    Memory palace                             │
+ │    Time capsules                             │
+ │    Starfield meditation                      │
+ │    Heartbeat monitor                         │
+ │    Schumann resonance                        │
+ │    Breathing interface                       │
+ │                                              │
+ │  Built for:                                  │
+ │    HSE MIEM diploma defense                  │
+ │    Konovalov A.A., 2026                      │
+ │                                              │
+ │  With:                                       │
+ │    Claude Opus 4.6                           │
+ │    466 tracks • seed=54 • NDCG@5=0.92       │
+ │                                              │
+ │  "Every algorithm tells a story.             │
+ │   This one tells 466."                       │
+ │                                              │
+ │                          — DJ ROUTE, 2026   │
+ └─────────────────────────────────────────────┘
 -->
