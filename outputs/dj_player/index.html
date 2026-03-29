@@ -257,6 +257,34 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 .pl-bd .bd-val{font-size:.85rem;font-weight:600;margin-top:2px}
 .pl-bd .bd-bar{height:3px;background:var(--s3);border-radius:2px;margin-top:3px;overflow:hidden}
 .pl-bd .bd-bar i{display:block;height:100%;border-radius:2px;background:var(--green)}
+
+/* ═══════════════════════ AUTO DJ ═══════════════════════ */
+.adj-toggle{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.adj-btn{padding:6px 18px;border-radius:6px;border:none;font-size:.7rem;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}
+.adj-btn.off{background:var(--s3);color:var(--t3)}
+.adj-btn.on{background:var(--green);color:#fff;box-shadow:0 0 12px rgba(29,185,84,.3)}
+.adj-status{font-size:.65rem;color:var(--t3);font-style:italic}
+.trans-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-bottom:8px}
+.trans-card{background:var(--s2);border-radius:var(--r);padding:8px 10px;border-left:3px solid var(--s4)}
+.trans-card.phrase_blend{border-left-color:var(--green)}
+.trans-card.crossfade{border-left-color:var(--cyan)}
+.trans-card.filter_fade{border-left-color:var(--purple)}
+.trans-card.cut{border-left-color:var(--red)}
+.trans-card.impact{border-left-color:var(--orange)}
+.trans-card h4{font-size:.6rem;color:var(--t3);margin-bottom:3px}
+.trans-card .tv{font-size:.75rem;color:var(--t1);font-weight:500}
+.trans-card .td{font-size:.55rem;color:var(--t4);margin-top:2px}
+.beat-sync{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--s2);border-radius:var(--r);margin-bottom:8px}
+.beat-dot{width:10px;height:10px;border-radius:50%;transition:.3s}
+.beat-dot.sync{background:var(--green);box-shadow:0 0 8px var(--green)}
+.beat-dot.off{background:var(--red);box-shadow:0 0 8px var(--red)}
+.beat-info{font-size:.65rem;color:var(--t2)}
+.fx-chain{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.fx-btn{padding:4px 10px;border-radius:4px;border:1px solid rgba(255,255,255,.06);background:var(--s2);color:var(--t3);font-size:.6rem;cursor:pointer;transition:.15s;font-family:inherit}
+.fx-btn:hover{background:var(--s3);color:var(--t2)}
+.fx-btn.on{border-color:var(--orange);color:var(--orange);background:rgba(255,152,0,.08)}
+.auto-timeline{height:50px;background:var(--s2);border-radius:var(--r);overflow:hidden}
+.auto-timeline canvas{width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -452,8 +480,32 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
           <canvas class="pl-viz-canvas" id="plVizCanvas"></canvas>
         </div>
       </div>
-      <!-- AUTO DJ (block 3) -->
-      <div class="bpanel" id="bp-fx"><div class="ana-section" id="autoDJPanel"><h3>Auto DJ Transitions</h3><p style="color:var(--t4);font-size:.7rem">Coming in Block 3...</p></div></div>
+      <!-- AUTO DJ -->
+      <div class="bpanel" id="bp-fx">
+        <div class="ana-section">
+          <h3>Auto DJ Engine</h3>
+          <div class="adj-toggle">
+            <button class="adj-btn off" id="adjToggle">AUTO DJ: OFF</button>
+            <span class="adj-status" id="adjStatus">Click to enable automatic transitions</span>
+          </div>
+          <div class="beat-sync">
+            <div class="beat-dot off" id="beatDot"></div>
+            <span class="beat-info" id="beatInfo">Beat Sync: inactive</span>
+          </div>
+          <h3>Transition Effects</h3>
+          <div class="fx-chain" id="fxChain">
+            <button class="fx-btn on" data-fx="filter">Filter Fade</button>
+            <button class="fx-btn" data-fx="bass">Bass Swap</button>
+            <button class="fx-btn" data-fx="echo">Echo Out</button>
+            <button class="fx-btn" data-fx="riser">Riser</button>
+            <button class="fx-btn" data-fx="cut">Hard Cut</button>
+          </div>
+          <h3>Transition Analysis</h3>
+          <div class="trans-grid" id="transGrid"></div>
+          <h3>Auto DJ Timeline</h3>
+          <div class="auto-timeline"><canvas id="autoTimeline"></canvas></div>
+        </div>
+      </div>
       <!-- STATS (block 4) -->
       <div class="bpanel" id="bp-stats"><div class="ana-section" id="statsPanel"><h3>Statistics</h3><p style="color:var(--t4);font-size:.7rem">Coming in Block 4...</p></div></div>
       <!-- STUDIO (block 5) -->
@@ -936,8 +988,8 @@ function animate(){
   drawOverview('woA',A,'green');drawOverview('woB',B,'pink');
   // VU
   updateVU(A,'vuA');updateVU(B,'vuB');
-  // AI Graph (every 3rd frame)
-  if(performance.now()%3<1.5)drawAIGraph();
+  // AI Graph + Auto timeline (throttled)
+  if(performance.now()%3<1.5){drawAIGraph();drawAutoTimeline();}
   // Library highlight
   document.querySelectorAll('.lt').forEach((el,i)=>{
     el.style.background=i===trIdxA?'rgba(29,185,84,.08)':i===trIdxB?'rgba(233,30,99,.08)':'';
@@ -1175,6 +1227,180 @@ function renderAnalysis(g){
     if(!r)return'';const tr=T[i];
     return`<tr><td>${tr.n}</td><td>${tr.nm}</td><td>${r.rms.toFixed(3)}</td><td>${r.zcr.toFixed(4)}</td><td>${Math.round(r.centroid)}</td><td>${r.bpm}</td><td>${r.genres[0]?.name||'-'}</td><td>${r.moods[0]||'-'}</td></tr>`;
   }).join('');
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// BLOCK 3: AUTO DJ TRANSITIONS
+// ══════════════════════════════════════════════════════════════════════
+
+let autoDJOn=false,autoDJTimer=null,selectedFX='filter';
+let filterNodeA=null,filterNodeB=null,delayNode=null,oscNode=null;
+
+// Transition type analyzer
+function analyzeTransition(trackA,trackB){
+  const bpmDiff=Math.abs(trackA.bpm-trackB.bpm);
+  const eJump=Math.abs(trackA.e-trackB.e);
+  const rA=analysisResults[trackA.n-1],rB=analysisResults[trackB.n-1];
+  const kA=rA?chromaToKey(rA.chroma):'1A',kB=rB?chromaToKey(rB.chroma):'1A';
+  const kc=keyCompat(kA,kB);
+  let type,reason;
+  if(eJump>.3){type='impact';reason=`energy jump ${(eJump*100).toFixed(0)}%`;}
+  else if(bpmDiff<3&&kc>.7){type='phrase_blend';reason=`BPM \u0394${bpmDiff.toFixed(1)}, key compatible`;}
+  else if(bpmDiff<8){type='crossfade';reason=`BPM \u0394${bpmDiff.toFixed(1)}`;}
+  else if(bpmDiff<15){type='filter_fade';reason=`BPM \u0394${bpmDiff.toFixed(1)}, need HPF sweep`;}
+  else{type='cut';reason=`BPM \u0394${bpmDiff.toFixed(1)}, too far for blend`;}
+  return{type,reason,bpmDiff,eJump,keyCompat:kc,keyA:kA,keyB:kB};
+}
+
+function buildTransitionAnalysis(){
+  const grid=$('transGrid');grid.innerHTML='';
+  for(let i=0;i<T.length-1;i++){
+    const ta=analyzeTransition(T[i],T[i+1]);
+    const typeLabels={phrase_blend:'Phrase Blend (8 bars)',crossfade:'Crossfade (4 bars)',
+      filter_fade:'Filter Fade (HPF sweep)',cut:'Hard Cut',impact:'Impact Drop'};
+    grid.innerHTML+=`<div class="trans-card ${ta.type}"><h4>Step ${i+1}: ${T[i].nm} \u2192 ${T[i+1].nm}</h4>
+      <div class="tv">${typeLabels[ta.type]||ta.type}</div>
+      <div class="td">${ta.reason} | Key: ${ta.keyA}\u2192${ta.keyB} (${(ta.keyCompat*100).toFixed(0)}%)</div></div>`;
+  }
+}
+
+// FX chain selector
+document.querySelectorAll('.fx-btn').forEach(b=>{
+  b.onclick=()=>{document.querySelectorAll('.fx-btn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');selectedFX=b.dataset.fx;};
+});
+
+// Transition effects via Web Audio
+function applyFilterFade(deck,durationSec){
+  if(!ctx)return;
+  const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=20;f.Q.value=.7;
+  // Insert into chain
+  if(deck===A&&A.eqH){A.eqH.disconnect();A.eqH.connect(f);f.connect(A.an);filterNodeA=f;}
+  else if(deck===B&&B.eqH){B.eqH.disconnect();B.eqH.connect(f);f.connect(B.an);filterNodeB=f;}
+  // Sweep frequency
+  f.frequency.setValueAtTime(20,ctx.currentTime);
+  f.frequency.exponentialRampToValueAtTime(8000,ctx.currentTime+durationSec);
+  setTimeout(()=>{removeFilter(deck);},durationSec*1000+100);
+}
+
+function applyBassSwap(deckOut,deckIn,durationSec){
+  if(!ctx)return;
+  const fOut=ctx.createBiquadFilter();fOut.type='highpass';fOut.frequency.value=20;fOut.Q.value=.5;
+  if(deckOut===A){A.eqH.disconnect();A.eqH.connect(fOut);fOut.connect(A.an);filterNodeA=fOut;}
+  fOut.frequency.setValueAtTime(20,ctx.currentTime);
+  fOut.frequency.exponentialRampToValueAtTime(200,ctx.currentTime+durationSec);
+  setTimeout(()=>{removeFilter(deckOut);},durationSec*1000+100);
+}
+
+function applyEchoOut(deck,durationSec){
+  if(!ctx||!deck.gain)return;
+  const delay=ctx.createDelay(2);delay.delayTime.value=60/(T[deck.trIdx]?.bpm||120)*.5;
+  const fb=ctx.createGain();fb.gain.value=.5;
+  deck.gain.connect(delay);delay.connect(fb);fb.connect(delay);delay.connect(masterGain);
+  delayNode={delay,fb,deck};
+  fb.gain.setValueAtTime(.5,ctx.currentTime);
+  fb.gain.linearRampToValueAtTime(0,ctx.currentTime+durationSec);
+  setTimeout(()=>{try{delay.disconnect();fb.disconnect();}catch(e){}delayNode=null;},durationSec*1000+500);
+}
+
+function applyRiser(durationSec){
+  if(!ctx)return;
+  const osc=ctx.createOscillator(),g=ctx.createGain();
+  osc.type='sawtooth';osc.frequency.value=200;g.gain.value=.08;
+  osc.connect(g);g.connect(masterGain);osc.start();
+  osc.frequency.exponentialRampToValueAtTime(3000,ctx.currentTime+durationSec);
+  g.gain.setValueAtTime(.08,ctx.currentTime);
+  g.gain.linearRampToValueAtTime(0,ctx.currentTime+durationSec);
+  osc.stop(ctx.currentTime+durationSec+.1);oscNode=osc;
+}
+
+function removeFilter(deck){
+  try{
+    if(deck===A&&filterNodeA){filterNodeA.disconnect();A.eqH.disconnect();A.eqH.connect(A.an);filterNodeA=null;}
+    if(deck===B&&filterNodeB){filterNodeB.disconnect();B.eqH.disconnect();B.eqH.connect(B.an);filterNodeB=null;}
+  }catch(e){}
+}
+
+// Auto DJ engine
+function autoDJTick(){
+  if(!autoDJOn||!audioBuf||!A.playing)return;
+  const nowA=dkNow(A),trIdx=trackAtTime(nowA),nxt=T[trIdx+1];
+  if(!nxt)return;
+  const beatSec=60/(T[trIdx].bpm||120);
+  const transTime=beatSec*16; // 16 beats before transition
+  const timeToTrans=nxt.t-nowA;
+
+  // Update beat sync indicator
+  const beatPhase=(nowA%(beatSec*4))/(beatSec*4);
+  const synced=beatPhase<.05||beatPhase>.95;
+  $('beatDot').className='beat-dot '+(synced?'sync':'off');
+  $('beatInfo').textContent=`Beat Sync: ${synced?'ON BEAT':'off-beat'} | Phase: ${(beatPhase*100).toFixed(0)}% | ${T[trIdx].bpm} BPM`;
+
+  if(timeToTrans>0&&timeToTrans<=transTime&&!B.playing){
+    // Start transition sequence
+    $('adjStatus').textContent=`Transitioning to "${nxt.title}" in ${timeToTrans.toFixed(0)}s...`;
+    loadTrackToDeck(B,trIdx+1);seekDeck(B,nxt.t);playDeck(B);
+    // Apply selected effect
+    const fx=selectedFX,dur=beatSec*8;
+    if(fx==='filter')applyFilterFade(A,dur);
+    else if(fx==='bass')applyBassSwap(A,B,dur);
+    else if(fx==='echo')applyEchoOut(A,dur);
+    else if(fx==='riser')applyRiser(dur);
+    // Crossfade A→B
+    const steps=30,stepMs=dur*1000/steps;
+    let step=0;
+    const cfInterval=setInterval(()=>{
+      step++;crossfade=step/steps;
+      $('cfSlider').value=crossfade;applyCF();
+      $('cfVal').textContent=`A ${((1-crossfade)*100)|0}/${(crossfade*100)|0} B`;
+      if(step>=steps){clearInterval(cfInterval);
+        pauseDeck(A);crossfade=0;$('cfSlider').value=0;
+        // Swap: B becomes new A
+        const tmpTp=B.tp;pauseDeck(B);
+        loadTrackToDeck(A,B.trIdx);A.tp=dkNow(B)||tmpTp;playDeck(A);
+        applyCF();$('adjStatus').textContent='Auto DJ: waiting for next transition...';}
+    },stepMs);
+  }
+}
+
+$('adjToggle').onclick=()=>{
+  autoDJOn=!autoDJOn;
+  $('adjToggle').className='adj-btn '+(autoDJOn?'on':'off');
+  $('adjToggle').textContent='AUTO DJ: '+(autoDJOn?'ON':'OFF');
+  $('adjStatus').textContent=autoDJOn?'Monitoring Deck A for transitions...':'Click to enable';
+  if(autoDJOn){buildTransitionAnalysis();autoDJTimer=setInterval(autoDJTick,200);}
+  else{if(autoDJTimer)clearInterval(autoDJTimer);autoDJTimer=null;}
+};
+
+// Auto timeline canvas
+function drawAutoTimeline(){
+  const c=$('autoTimeline');if(!c)return;c.width=c.offsetWidth;c.height=c.offsetHeight;
+  const x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+  if(!audioBuf)return;
+  const dur=audioBuf.duration;
+  const colors=['#1db954','#2ecc71','#00bcd4','#3498db','#9c27b0','#e91e63','#ff9800','#f44336'];
+  T.forEach((tr,i)=>{
+    const x0=(tr.t/dur)*W,w=(tr.dur/dur)*W;
+    x.fillStyle=colors[i%8]+'30';x.fillRect(x0,0,w,H);
+    x.fillStyle=colors[i%8]+'90';x.font='bold 8px sans-serif';
+    x.fillText(tr.n+'',x0+4,14);
+    // Transition zone
+    if(i<T.length-1){
+      const ta=analyzeTransition(T[i],T[i+1]);
+      const txX=(T[i+1].t/dur)*W;
+      const zoneW=20;
+      const tColors={phrase_blend:'#1db954',crossfade:'#00bcd4',filter_fade:'#9c27b0',cut:'#f44336',impact:'#ff9800'};
+      x.fillStyle=(tColors[ta.type]||'#fff')+'40';
+      x.fillRect(txX-zoneW/2,0,zoneW,H);
+      x.fillStyle=(tColors[ta.type]||'#fff')+'90';x.font='6px sans-serif';
+      x.save();x.translate(txX,H/2);x.rotate(-Math.PI/2);x.fillText(ta.type,- 20,3);x.restore();
+    }
+  });
+  // Deck markers
+  if(A.playing||A.tp>0){const px=(dkNow(A)/dur)*W;x.fillStyle='#1db954';x.fillRect(px-1,0,2,H);
+    x.beginPath();x.moveTo(px-4,0);x.lineTo(px+4,0);x.lineTo(px,6);x.fill();}
+  if(B.playing||B.tp>0){const px=(dkNow(B)/dur)*W;x.fillStyle='#e91e63';x.fillRect(px-1,0,2,H);
+    x.beginPath();x.moveTo(px-4,H);x.lineTo(px+4,H);x.lineTo(px,H-6);x.fill();}
 }
 
 // ══════════════════════════════════════════════════════════════════════
