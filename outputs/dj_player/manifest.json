@@ -1,10 +1,10 @@
 {
-  "name": "DJ UNIVERSE v4",
+  "name": "DJ UNIVERSE v5",
   "short_name": "DJ Universe",
-  "description": "AI-powered DJ mix player — seed=54, v6.15 production",
+  "description": "Spotify × rekordbox × FL Studio — dual deck DJ player with AI DJ analysis",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#06060b",
+  "background_color": "#0a0a0f",
   "theme_color": "#1db954",
   "orientation": "any",
   "icons": [
