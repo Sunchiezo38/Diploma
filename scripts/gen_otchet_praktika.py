@@ -14,7 +14,7 @@ import os
 
 OUT = os.path.join(
     os.path.dirname(__file__), "..", "outputs",
-    "Otchet_Praktika_Konovalov_2026_v14.docx",
+    "Otchet_Praktika_Konovalov_2026_v15.docx",
 )
 
 doc = Document()
@@ -400,6 +400,130 @@ dash_item("Экспериментальное подтверждение пре�
           "(средний NDCG@5 = 0.92, прирост от +59% до +150% "
           "в зависимости от сценария).")
 dash_item("Отчёт по практике с таблицами и приложением.")
+
+blank()
+p("План-график выполнения работы:", bold=True)
+blank()
+
+# Plan-schedule table — full width, 22%|38%|30%|10%
+plan_caption = doc.add_paragraph()
+plan_caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
+plan_caption.paragraph_format.first_line_indent = Cm(0)
+plan_caption.paragraph_format.space_before = Pt(6)
+
+plan_headers = ["Этап", "Содержание работы", "Результат", "Срок"]
+plan_rows = [
+    ["1. Анализ предметной области",
+     "Обзор литературы по автоматическому диджеингу и рекомендательным системам. "
+     "Сравнительный анализ с Pioneer rekordbox. Постановка задачи",
+     "Обзор литературы (12 источников). "
+     "Таблица сравнения с rekordbox. "
+     "Цель и 5 задач исследования",
+     "Янв."],
+    ["2. Формирование корпуса данных",
+     "Сбор авторского корпуса (466 треков, 7 жанров). "
+     "Извлечение акустических признаков (BPM, energy, key, тембр) "
+     "и структурных маркеров (drop, outro, energy profile) "
+     "средствами librosa",
+     "Корпус: 77 треков (верификация), "
+     "258 треков (ML), 466 треков (структурный анализ). "
+     "Жанровая таблица",
+     "Янв."],
+    ["3. Проектирование и реализация конвейера",
+     "Итеративная разработка по методологии «пирамиды качества» "
+     "(v1\u2013v6.15). Решение проблем непрерывности, "
+     "времени звучания и артефактов стыков. "
+     "Реализация модуля рендеринга (OLA, 44100 Гц стерео)",
+     "Программный комплекс (36 скриптов). "
+     "Проверки: непрерывность, время звучания 6/6, стыки",
+     "Фев."],
+    ["4. Разработка эвристических моделей",
+     "Реализация базовой модели по формуле (1). "
+     "Слой стилей переходов (3 варианта). "
+     "Предварительное приглушение (\u22121.5 дБ / 0.5 с). "
+     "Логика учёта вокала (HR > 0.85). "
+     "Взвешенная модель с 4 сценарными профилями",
+     "Базовая и взвешенная модели. "
+     "Прирост NDCG@5 на +0.23 (взвешенная). "
+     "3 рисунка, 4 сценарных профиля",
+     "Фев.\u2013Мар."],
+    ["5. Расширения системы",
+     "Генератор DJ-эффектов (5 типов, NumPy/SciPy). "
+     "Конвейер аудио-улучшений (LUFS, привязка к долям). "
+     "Замедленный рендер с реверберацией (алгоритм Шрёдера). "
+     "Структурно-осознанные переходы",
+     "54 WAV-рендера. "
+     "Замедленный рендер: 3 варианта. "
+     "Реверберация: 3 интенсивности",
+     "Мар."],
+    ["6. ML-эксперимент",
+     "Формирование синтетической разметки релевантности (шкала 0\u20133). "
+     "Обучение LTR-модели (RandomForest). "
+     "Сравнение 3 моделей по NDCG@5 на 4 сценариях",
+     "LTR-модель: средний NDCG@5 = 0.92. "
+     "Прирост от +59% до +150%. "
+     "Сравнительная таблица",
+     "Мар."],
+    ["7. Оформление отчёта",
+     "Подготовка отчёта по практике (ГОСТ). "
+     "Генерация презентации к предзащите. "
+     "Финальный WAV-микс производственного качества",
+     "Отчёт (\u224824 стр., 7 таблиц, 3 рисунка, "
+     "22 источника). Презентация (12 слайдов)",
+     "Мар."],
+]
+
+# Create table with specific column widths
+total_width = Cm(16.5)  # page width minus margins: 21cm - 3cm - 1.5cm
+col_pcts = [0.22, 0.38, 0.30, 0.10]
+
+plan_tbl = doc.add_table(rows=1 + len(plan_rows), cols=4)
+plan_tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+
+# Set full-width and column widths
+plan_tbl.autofit = False
+for ci, pct in enumerate(col_pcts):
+    w = int(total_width * pct)
+    for row in plan_tbl.rows:
+        row.cells[ci].width = w
+
+# Borders
+plan_tblPr = plan_tbl._tbl.tblPr if plan_tbl._tbl.tblPr is not None else parse_xml(
+    f'<w:tblPr {nsdecls("w")}/>',
+)
+plan_borders = parse_xml(
+    f'<w:tblBorders {nsdecls("w")}>'
+    '  <w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+    '  <w:left w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+    '  <w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+    '  <w:right w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+    '  <w:insideH w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+    '  <w:insideV w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
+    '</w:tblBorders>'
+)
+plan_tblPr.append(plan_borders)
+
+def _set_plan_cell(cell, text, bold=False):
+    cell.text = ""
+    par = cell.paragraphs[0]
+    par.paragraph_format.first_line_indent = Cm(0)
+    par.paragraph_format.space_before = Pt(1)
+    par.paragraph_format.space_after = Pt(1)
+    par.paragraph_format.line_spacing = 1.0
+    run = par.add_run(str(text))
+    run.font.name = "Times New Roman"
+    run.font.size = Pt(12)
+    run.bold = bold
+
+# Header
+for ci, h in enumerate(plan_headers):
+    _set_plan_cell(plan_tbl.rows[0].cells[ci], h, bold=True)
+    plan_tbl.rows[0].cells[ci].paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+# Data
+for ri, row_data in enumerate(plan_rows):
+    for ci, val in enumerate(row_data):
+        _set_plan_cell(plan_tbl.rows[ri + 1].cells[ci], val)
 
 blank()
 blank()
