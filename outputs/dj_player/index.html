@@ -633,6 +633,29 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 .portrait-canvas{width:80px;height:80px;border-radius:var(--r);display:block;background:var(--s1)}
 /* WebSocket indicator */
 .ws-badge{position:fixed;bottom:60px;right:10px;font-size:.45rem;color:var(--t4);z-index:20;padding:2px 6px;background:var(--s2);border-radius:3px;border:1px solid rgba(255,255,255,.04)}
+
+/* ═══════════════════════ REBORN ADDITIONS ═══════════════════════ */
+.toast-container{position:fixed;top:56px;right:12px;z-index:200;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.toast{padding:8px 14px;border-radius:var(--r);font-size:.65rem;color:var(--t1);pointer-events:auto;animation:fadeIn .3s ease;backdrop-filter:blur(8px)}
+.toast-info{background:rgba(29,185,84,.85)}
+.toast-error{background:rgba(255,0,110,.85)}
+.toast-warn{background:rgba(255,152,0,.85)}
+.settings-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center}
+.settings-overlay.show{display:flex}
+.settings-card{background:var(--s1);border:1px solid rgba(255,255,255,.06);border-radius:var(--r2);padding:16px;width:min(360px,90%);max-height:80vh;overflow-y:auto}
+.settings-card h3{font-size:.75rem;color:var(--t1);margin-bottom:10px}
+.setting-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:.65rem;color:var(--t2)}
+.setting-row select,.setting-row input[type=range]{accent-color:var(--green)}
+.setting-row select{background:var(--s2);border:1px solid rgba(255,255,255,.06);color:var(--t2);padding:2px 6px;border-radius:4px;font-family:inherit;font-size:.6rem}
+.setting-toggle{width:32px;height:16px;border-radius:8px;border:none;cursor:pointer;position:relative;transition:.2s}
+.setting-toggle.on{background:var(--green)}
+.setting-toggle.off{background:var(--s4)}
+.about-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center}
+.about-overlay.show{display:flex}
+.about-card{background:var(--s1);border:1px solid rgba(29,185,84,.15);border-radius:var(--r2);padding:24px;text-align:center;max-width:320px}
+.about-card h2{color:var(--green);font-size:1.1rem;margin-bottom:4px}
+.about-card p{font-size:.65rem;color:var(--t3);line-height:1.6;margin-top:6px}
+.about-card .ver{font-size:.5rem;color:var(--t4);margin-top:10px}
 </style>
 </head>
 <body>
@@ -659,6 +682,7 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
       <span id="h-file"></span>
       <span id="h-dur"></span>
     </div>
+    <button class="reload-btn" id="settingsBtn" style="font-size:.8rem">&#9881;</button>
     <button class="reload-btn" id="reloadBtn">Load File</button>
   </header>
 
@@ -1206,6 +1230,33 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
   </div>
 </div>
 
+<!-- TOASTS -->
+<div class="toast-container" id="toastBox"></div>
+<!-- SETTINGS -->
+<div class="settings-overlay" id="settingsOverlay">
+  <div class="settings-card">
+    <h3>Settings</h3>
+    <div class="setting-row"><span>FFT Size</span><select id="setFFT"><option>512</option><option selected>1024</option><option>2048</option><option>4096</option></select></div>
+    <div class="setting-row"><span>Beat Flash</span><button class="setting-toggle on" id="setBeatFlash">ON</button></div>
+    <div class="setting-row"><span>Particles</span><button class="setting-toggle on" id="setParticles">ON</button></div>
+    <div class="setting-row"><span>Haptic</span><button class="setting-toggle on" id="setHaptic">ON</button></div>
+    <div class="setting-row"><span>UI Sounds</span><button class="setting-toggle on" id="setUISounds">ON</button></div>
+    <div class="setting-row"><span>Theme</span><select id="setTheme"><option>Dark</option><option>Neon</option><option>Sunset</option></select></div>
+    <div class="setting-row"><span>Reverb Send</span><input type="range" id="setReverb" min="0" max="1" step=".05" value="0" style="width:80px"></div>
+    <div class="setting-row" style="justify-content:center;border:none;margin-top:8px"><button class="booth-btn" onclick="$('settingsOverlay').classList.remove('show')">Close</button></div>
+  </div>
+</div>
+<!-- ABOUT -->
+<div class="about-overlay" id="aboutOverlay">
+  <div class="about-card">
+    <h2>DJ ROUTE</h2>
+    <p>THE DIAMOND COMPLETE</p>
+    <p>Diploma project at HSE MIEM 2026<br>Konovalov A.A. &times; Claude Opus 4.6</p>
+    <p>seed=54 &bull; NDCG@5=0.92 &bull; 466 tracks<br>7 transitions &bull; 291 seconds &bull; One perfect mix.</p>
+    <div class="ver">v9.0 REBORN &bull; 0 dependencies &bull; Pure Web Audio</div>
+    <button class="booth-btn" style="margin-top:12px" onclick="$('aboutOverlay').classList.remove('show')">Close</button>
+  </div>
+</div>
 <!-- COMMAND PALETTE -->
 <div class="cmd-palette" id="cmdPalette">
   <input class="cmd-input" id="cmdInput" placeholder="Type a command... (Ctrl+K)">
@@ -1362,11 +1413,14 @@ fi.onchange=e=>{if(e.target.files[0])loadFile(e.target.files[0])};
 $('reloadBtn').onclick=()=>{$('drop-screen').classList.remove('hidden');$('app').classList.remove('on');};
 
 async function loadFile(f){
-  dz.querySelector('h2').textContent='Decoding...';
+  try{
+  setLoadingState('Loading...');
   dz.querySelector('p').textContent=f.name;
   const ab=await f.arrayBuffer();
-  initEngine();
+  setLoadingState('Decoding...');
+  initEngine();initReverb();
   audioBuf=await ctx.decodeAudioData(ab);
+  setLoadingState('Analyzing BPM...');
   // Compute waveform
   const ch=audioBuf.getChannelData(0),N=2000,bs=ch.length/N|0;
   wfData=new Float32Array(N);
@@ -1379,8 +1433,10 @@ async function loadFile(f){
   // Show app
   $('drop-screen').classList.add('hidden');$('app').classList.add('on');
   resizeAll();animate();
+  setLoadingState('Ready!');showToast('Audio loaded: '+f.name,'info');
   // Run ML analysis then render all panels (async)
-  setTimeout(()=>{runAnalysis();buildLibraryGrid();setTimeout(()=>{renderStats();renderAnalytics();drawSharePreview();initStemFilters();startSession();startCapsule();renderCulture();WSSimulator.connect();},50);},100);
+  setTimeout(()=>{setLoadingState('Classifying genre...');runAnalysis();buildLibraryGrid();setTimeout(()=>{renderStats();renderAnalytics();drawSharePreview();initStemFilters();startSession();startCapsule();renderCulture();WSSimulator.connect();showToast('Analysis complete','info');},50);},100);
+  }catch(e){showToast('Error: '+e.message,'error');console.error(e);}
 }
 
 // ══════════════════════════════════════════════════════════════════════
@@ -1717,7 +1773,7 @@ function animate(){
   drawOverview('woA',A,'green');drawOverview('woB',B,'pink');
   // VU
   updateVU(A,'vuA');updateVU(B,'vuB');
-  checkPerformanceBudget();checkSilence();updateCapsule();checkLoops();
+  checkPerformanceBudget();checkSilence();updateCapsule();checkLoops();detectBeatFlash();
   // All visualizations (throttled by quality level)
   const tick=performance.now();
   if(tick%Math.round(3/qualityLevel)<1.5){drawAIGraph();drawAutoTimeline();updateNowPlaying();drawPianoRoll();updateFLVU();drawAutomation();drawBooth();updateStemVU();drawDAWTimeline();gamTick();trackSession();renderNeural();updateLUFS();drawCircleOfFifths();detectChords();updateSynesthesia();updateDebug();renderPsychoacoustics();renderEmotion();renderPhysics();renderPoem();}
@@ -4008,6 +4064,98 @@ window.tryAPI=i=>{
     }
   }
 })();
+
+// ══════════════════════════════════════════════════════════════════════
+// REBORN: TOAST SYSTEM
+// ══════════════════════════════════════════════════════════════════════
+function showToast(msg,type='info'){
+  const t=document.createElement('div');t.className='toast toast-'+type;t.textContent=msg;
+  $('toastBox').appendChild(t);setTimeout(()=>t.remove(),3000);
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// REBORN: CONVOLVER REVERB IN AUDIO CHAIN
+// ══════════════════════════════════════════════════════════════════════
+let reverbConvolver=null,reverbGain=null,reverbDry=null;
+function initReverb(){
+  if(!ctx)return;
+  // Create impulse response (synthetic hall reverb)
+  const len=ctx.sampleRate*2,imp=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=imp.getChannelData(ch);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.5);}
+  reverbConvolver=ctx.createConvolver();reverbConvolver.buffer=imp;
+  reverbGain=ctx.createGain();reverbGain.gain.value=0; // wet=0 by default
+  reverbDry=ctx.createGain();reverbDry.gain.value=1;
+  // Re-wire master: masterGain → dry → dest + masterGain → convolver → wet → dest
+  masterGain.disconnect();
+  masterGain.connect(reverbDry);reverbDry.connect(ctx.destination);
+  masterGain.connect(reverbConvolver);reverbConvolver.connect(reverbGain);reverbGain.connect(ctx.destination);
+  console.log('audio chain OK: source→EQ→analyser→gain→master→convolver→destination');
+}
+$('setReverb').oninput=()=>{if(reverbGain)reverbGain.gain.value=+$('setReverb').value;};
+
+// ══════════════════════════════════════════════════════════════════════
+// REBORN: SETTINGS PANEL
+// ══════════════════════════════════════════════════════════════════════
+$('settingsBtn').onclick=()=>$('settingsOverlay').classList.toggle('show');
+let beatFlashOn=true,particlesOn=true;
+function setupSettingToggle(id,getter,setter){
+  const el=$(id);el.onclick=()=>{const v=el.classList.contains('on');el.classList.toggle('on');el.classList.toggle('off');
+    el.textContent=v?'OFF':'ON';setter(!v);};
+}
+setupSettingToggle('setBeatFlash',()=>beatFlashOn,v=>{beatFlashOn=v;});
+setupSettingToggle('setParticles',()=>particlesOn,v=>{particlesOn=v;});
+setupSettingToggle('setHaptic',()=>hapticOn,v=>{hapticOn=v;});
+setupSettingToggle('setUISounds',()=>uiSoundsOn,v=>{uiSoundsOn=v;});
+$('setFFT').onchange=()=>{const v=+$('setFFT').value;if(A&&A.an)A.an.fftSize=v;if(B&&B.an)B.an.fftSize=v;};
+$('setTheme').onchange=()=>{
+  const t=$('setTheme').value;
+  if(t==='Neon'){document.documentElement.style.setProperty('--green','#00ff88');document.documentElement.style.setProperty('--pink','#ff00ff');}
+  else if(t==='Sunset'){document.documentElement.style.setProperty('--green','#ff6b35');document.documentElement.style.setProperty('--pink','#ff1493');}
+  else{document.documentElement.style.setProperty('--green','#1db954');document.documentElement.style.setProperty('--pink','#e91e63');}
+};
+
+// ══════════════════════════════════════════════════════════════════════
+// REBORN: ABOUT MODAL
+// ══════════════════════════════════════════════════════════════════════
+document.querySelector('.logo').style.cursor='pointer';
+document.querySelector('.logo').onclick=()=>$('aboutOverlay').classList.toggle('show');
+
+// ══════════════════════════════════════════════════════════════════════
+// REBORN: BEAT FLASH ON BODY
+// ══════════════════════════════════════════════════════════════════════
+let lastBassE=0;
+function detectBeatFlash(){
+  if(!beatFlashOn||!A||!A.an||!A.playing)return;
+  const d=new Uint8Array(32);A.an.getByteFrequencyData(d);
+  const bassE=(d[0]+d[1]+d[2]+d[3]+d[4]+d[5]+d[6]+d[7])/8/255;
+  const isBeat=bassE>.55&&bassE>lastBassE*1.25;
+  lastBassE=lastBassE*.88+bassE*.12;
+  if(isBeat){
+    document.body.style.boxShadow='inset 0 0 80px rgba(29,185,84,0.15)';
+    setTimeout(()=>{document.body.style.boxShadow='';},80);
+    haptic([5]);
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// REBORN: LOADING STATES
+// ══════════════════════════════════════════════════════════════════════
+function setLoadingState(msg){
+  const dz2=$('dz');if(dz2)dz2.querySelector('h2').textContent=msg;
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// REBORN: AUTO-SAVE (every 30s)
+// ══════════════════════════════════════════════════════════════════════
+setInterval(()=>{
+  try{
+    localStorage.setItem('dj_autosave',JSON.stringify({
+      version:'9.0',crossfade,masterVol:+$('masterVol').value,
+      hcA:A?A.hc:[],hcB:B?B.hc:[],settings:{beatFlash:beatFlashOn,haptic:hapticOn,uiSounds:uiSoundsOn}
+    }));
+  }catch(e){}
+},30000);
 
 // ══════════════════════════════════════════════════════════════════════
 // FIX 1: A-B LOOP PER DECK
