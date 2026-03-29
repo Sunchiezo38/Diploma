@@ -710,6 +710,11 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 .mind-canvas{width:100%;height:120px;display:block;border-radius:var(--r);background:var(--s1)}
 .market-canvas{width:100%;height:100px;display:block;border-radius:var(--r)}
 .turing-canvas{width:100%;height:80px;display:block;border-radius:var(--r)}
+.city-canvas{width:100%;height:150px;display:block;border-radius:var(--r);background:#020810}
+.weather-canvas{width:100%;height:130px;display:block;border-radius:var(--r)}
+.thermo-canvas{width:100%;height:110px;display:block;border-radius:var(--r)}
+.game-canvas{width:100%;height:110px;display:block;border-radius:var(--r)}
+.crystal-canvas{width:100%;height:120px;display:block;border-radius:var(--r);background:rgba(5,5,15,.9)}
 /* Print + light mode */
 @media print{.controls,.visualizer,.mixer,.bottom-tabs,.bpanel,.now-playing,header,aside{display:none!important}.content{overflow:visible!important}body{font-family:'Times New Roman';color:#000;background:#fff}}
 @media(prefers-color-scheme:light){:root{--gray-900:#f0f0f5;--gray-800:#e4e4ec;--gray-700:#d8d8e2;--t1:#1a1a2e;--t2:#333;--t3:#666}}
@@ -949,6 +954,11 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
         <div class="btab" data-bp="cosmo">Cosmo</div>
         <div class="btab" data-bp="mind">Mind</div>
         <div class="btab" data-bp="market">Market</div>
+        <div class="btab" data-bp="city">City</div>
+        <div class="btab" data-bp="weather">Weather</div>
+        <div class="btab" data-bp="thermo">Thermo</div>
+        <div class="btab" data-bp="gametheory">Game</div>
+        <div class="btab" data-bp="crystal">Crystal</div>
       </div>
 
       <!-- AI GRAPH -->
@@ -1372,6 +1382,11 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
           <div style="display:flex;gap:4px;margin-top:6px"><button class="booth-btn" id="loopRec">REC</button><button class="booth-btn" id="loopStop">STOP</button><button class="booth-btn" id="loopClear">CLEAR</button><button class="booth-btn" id="genMixBtn">Infinite Mix</button></div>
         </div>
       </div>
+      <!-- CITY --><div class="bpanel" id="bp-city"><div class="ana-section"><h3>Sound City</h3><canvas class="city-canvas" id="cityCanvas"></canvas></div></div>
+      <!-- WEATHER --><div class="bpanel" id="bp-weather"><div class="ana-section"><h3>Sound Weather</h3><canvas class="weather-canvas" id="weatherCanvas"></canvas></div></div>
+      <!-- THERMO --><div class="bpanel" id="bp-thermo"><div class="ana-section"><h3>Sound Thermodynamics</h3><canvas class="thermo-canvas" id="thermoCanvas"></canvas></div></div>
+      <!-- GAME THEORY --><div class="bpanel" id="bp-gametheory"><div class="ana-section"><h3>Music Game Theory (Nash)</h3><canvas class="game-canvas" id="gameCanvas"></canvas></div></div>
+      <!-- CRYSTAL --><div class="bpanel" id="bp-crystal"><div class="ana-section"><h3>Sound Crystal (3D Lattice)</h3><canvas class="crystal-canvas" id="crystalCanvas"></canvas></div></div>
       <!-- ECO --><div class="bpanel" id="bp-eco"><div class="ana-section"><h3>Digital Ecosystem</h3><canvas class="eco-canvas" id="ecoCanvas"></canvas></div></div>
       <!-- TURING --><div class="bpanel" id="bp-turing"><div class="ana-section"><h3>Music Turing Test</h3><canvas class="turing-canvas" id="turingCanvas"></canvas><div style="display:flex;gap:4px;margin-top:4px"><button class="booth-btn" id="turingA">A sounds human</button><button class="booth-btn" id="turingB">B sounds human</button></div></div></div>
       <!-- COSMO --><div class="bpanel" id="bp-cosmo"><div class="ana-section"><h3>Sound Cosmology</h3><canvas class="cosmo-canvas" id="cosmoCanvas"></canvas></div></div>
@@ -1688,8 +1703,11 @@ async function loadFile(f){
   $('drop-screen').classList.add('hidden');$('app').classList.add('on');
   resizeAll();animate();
   lufsMeter=new LUFSMeter(audioBuf.sampleRate);timeMachine.init(audioBuf.sampleRate);musicAgent.adaptToTime();
-  // Populate vector DB + market
-  T.forEach((t,i)=>{const r=analysisResults[i];if(r?.mfcc)vectorDB.add(r.mfcc,{name:t.nm,idx:i});soundMarket.list(i,t.nm,50+Math.random()*100);});
+  // Populate vector DB + market + city + game theory
+  T.forEach((t,i)=>{const r=analysisResults[i];if(r?.mfcc)vectorDB.add(r.mfcc,{name:t.nm,idx:i});soundMarket.list(i,t.nm,50+Math.random()*100);
+    soundCity.addTrack(t,r?.genres?.[0]?.name||'chill');});
+  for(let i=0;i<T.length-1;i++)soundCity.addBridge(i,i+1,1);
+  gameTheory.addPlayers(T.map((t,i)=>({...t,genre:analysisResults[i]?.genres?.[0]?.name||'chill'})));gameTheory.findNash();
   setLoadingState('Ready!');showToast('Audio loaded: '+f.name,'info');
   // Run ML analysis then render all panels (async)
   setTimeout(()=>{setLoadingState('Classifying genre...');runAnalysis();buildLibraryGrid();setTimeout(()=>{renderStats();renderAnalytics();drawSharePreview();initStemFilters();startSession();startCapsule();renderCulture();WSSimulator.connect();showToast('Analysis complete','info');},50);},100);
@@ -2084,6 +2102,12 @@ function animate(){
     cosmology.update(be2,T[trackAtTime(dkNow(A))]?.bpm||120);cosmology.draw($('cosmoCanvas'));
     const r3=analysisResults[trackAtTime(dkNow(A))];consciousness.update(r3?{bass:be2,mid:.3,high:.2,energy:r3.rms,centroid:r3.centroid,zcr:r3.zcr}:null);consciousness.draw($('mindCanvas'));
     soundMarket.onPlay(trackAtTime(dkNow(A)),be2);soundMarket.draw($('marketCanvas'));
+    // Legend
+    const wc=$('weatherCanvas');if(wc&&wc.offsetWidth){soundWeather.update(be2,.3,.2,be2,wc.offsetWidth,wc.offsetHeight);soundWeather.draw(wc);}
+    thermo.update(be2,T[trackAtTime(dkNow(A))]?.bpm||120);thermo.draw($('thermoCanvas'));
+    soundCrystal.update(be2,.2);soundCrystal.draw($('crystalCanvas'));
+    soundCity.draw($('cityCanvas'),trackAtTime(dkNow(A)));
+    gameTheory.draw($('gameCanvas'));
   }
   if(tick%60<2){checkGenreToast();renderCulture();updateSemanticColors();drawPalace();showLetter(trackAtTime(dkNow(A)));
     // Slow data collection + translator
@@ -4380,6 +4404,141 @@ window.tryAPI=i=>{
     }
   }
 })();
+
+// ══════════════════════════════════════════════════════════════════════
+// LEGEND: SOUND CITY
+// ══════════════════════════════════════════════════════════════════════
+class SoundCity{
+  constructor(){this.buildings=[];this.bridges=[];}
+  addTrack(t,genre){const dist={'trap':{x:-150,y:-150},'phonk':{x:-150,y:150},'house':{x:150,y:-150},'techno':{x:150,y:150},'ambient':{x:0,y:-200},'chill':{x:0,y:200}};
+    const d=dist[genre]||{x:0,y:0};const b={x:d.x+(Math.random()-.5)*80,y:d.y+(Math.random()-.5)*80,w:15+(t.e||.5)*30,h:(t.bpm||120)/2.5,
+      color:`hsl(${Math.random()*360},60%,50%)`,name:(t.nm||'?').slice(0,8),active:false,pulse:0};
+    this.buildings.push(b);return b;}
+  addBridge(i,j,score){this.bridges.push({from:i,to:j,color:score>1?'#1db954':score>.5?'#ffd700':'#ff4757'});}
+  draw(canvas,activeIdx){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+    const h=new Date().getHours(),night=h>18||h<6;x.fillStyle=night?'#020810':'#1a2a4a';x.fillRect(0,0,W,H);
+    if(night)for(let i=0;i<60;i++){x.fillStyle='rgba(255,255,255,.3)';x.beginPath();x.arc((Math.sin(i*1234.5)*.5+.5)*W,(Math.cos(i*5678.9)*.5+.5)*H*.5,.6,0,Math.PI*2);x.fill();}
+    x.fillStyle=night?'#050a0f':'#1a3a1a';x.fillRect(0,H*.65,W,H*.35);
+    this.bridges.forEach(br=>{const a=this.buildings[br.from],b=this.buildings[br.to];if(!a||!b)return;
+      x.strokeStyle=br.color+'44';x.lineWidth=1;x.beginPath();x.moveTo(cx+a.x*.5,cy+a.y*.2);x.lineTo(cx+b.x*.5,cy+b.y*.2);x.stroke();});
+    this.buildings.forEach((b,i)=>{const bx=cx+b.x*.5,by=cy+b.y*.2,bw=b.w*.5,bh=b.h*.4;b.active=i===activeIdx;
+      if(b.active){x.shadowColor=b.color;x.shadowBlur=15;}
+      x.fillStyle=b.active?b.color:b.color+'88';x.fillRect(bx-bw/2,by-bh,bw,bh);x.shadowBlur=0;
+      x.fillStyle=b.color+'55';x.beginPath();x.moveTo(bx+bw/2,by-bh);x.lineTo(bx+bw/2+bw*.15,by-bh-bw*.08);x.lineTo(bx+bw/2+bw*.15,by-bw*.08);x.lineTo(bx+bw/2,by);x.fill();
+      if(b.active||this.buildings.length<12){x.fillStyle='rgba(255,255,255,.6)';x.font='6px monospace';x.textAlign='center';x.fillText(b.name,bx,by+8);x.textAlign='left';}});}
+}
+const soundCity=new SoundCity();
+
+// ══════════════════════════════════════════════════════════════════════
+// LEGEND: SOUND WEATHER
+// ══════════════════════════════════════════════════════════════════════
+class SoundWeather{
+  constructor(){this.particles=[];this.weather='clear';this.temp=20;this.clouds=[];
+    for(let i=0;i<4;i++)this.clouds.push({x:Math.random()*400,y:Math.random()*50,w:Math.random()*100+60,h:Math.random()*30+15,sp:Math.random()*.3+.1,op:Math.random()*.3+.1});}
+  update(bass,mid,high,energy,W,H){
+    this.temp=-10+energy*50;this.weather=energy>.8&&bass>.7?'storm':energy>.6?'rain':mid>.7?'cloudy':energy<.2?'snow':'clear';
+    if(this.weather==='rain'||this.weather==='storm')for(let i=0;i<3;i++)this.particles.push({t:'rain',x:Math.random()*W,y:-3,vx:(high-.5)*3,vy:6+energy*3,life:1,s:.5+Math.random()});
+    if(this.weather==='storm'&&Math.random()<bass*.08)this.particles.push({t:'lightning',x:Math.random()*W,y:0,life:1,pts:[{x:Math.random()*W,y:0},{x:Math.random()*W*.8+W*.1,y:H*.3},{x:Math.random()*W*.6+W*.2,y:H*.6}]});
+    if(this.weather==='snow'&&Math.random()<.08)this.particles.push({t:'snow',x:Math.random()*W,y:-3,vx:(Math.random()-.5),vy:.4+Math.random()*.3,life:1,s:1.5+Math.random()*2});
+    this.particles.forEach(p=>{if(p.t==='rain'){p.x+=p.vx;p.y+=p.vy;p.life-=.02;}else if(p.t==='snow'){p.x+=p.vx+Math.sin(Date.now()/1000+p.y)*.2;p.y+=p.vy;p.life-=.004;}
+      else if(p.t==='lightning')p.life-=.12;if(p.x>W||p.y>H||p.life<=0)p.dead=true;});
+    this.particles=this.particles.filter(p=>!p.dead).slice(-300);this.clouds.forEach(c=>{c.x+=c.sp;if(c.x>W+100)c.x=-100;});}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+    const sg=x.createLinearGradient(0,0,0,H*.7);sg.addColorStop(0,this.weather==='storm'?'#0a0a1a':'#0a0f1f');sg.addColorStop(1,this.weather==='storm'?'#1a1a2a':'#1a2040');x.fillStyle=sg;x.fillRect(0,0,W,H*.7);
+    x.fillStyle='#0a1a0a';x.fillRect(0,H*.7,W,H*.3);
+    this.clouds.forEach(c=>{x.fillStyle=`rgba(150,160,180,${c.op})`;x.beginPath();x.ellipse(c.x,c.y+30,c.w*.4,c.h*.4,0,0,Math.PI*2);x.fill();});
+    this.particles.forEach(p=>{x.globalAlpha=p.life;
+      if(p.t==='rain'){x.strokeStyle='rgba(150,170,220,.5)';x.lineWidth=p.s;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x+p.vx*2,p.y+p.vy*2);x.stroke();}
+      else if(p.t==='snow'){x.fillStyle='rgba(220,230,255,.8)';x.beginPath();x.arc(p.x,p.y,p.s,0,Math.PI*2);x.fill();}
+      else if(p.t==='lightning'){x.strokeStyle=`rgba(200,200,255,${p.life})`;x.lineWidth=2;x.shadowColor='rgba(200,200,255,1)';x.shadowBlur=8;x.beginPath();
+        p.pts.forEach((pt,i)=>i===0?x.moveTo(pt.x,pt.y):x.lineTo(pt.x,pt.y));x.stroke();x.shadowBlur=0;}});
+    x.globalAlpha=1;const icon=this.weather==='storm'?'\u26c8':this.weather==='rain'?'\ud83c\udf27':this.weather==='snow'?'\u2744':'\u2600';
+    x.fillStyle='rgba(255,255,255,.6)';x.font='9px monospace';x.fillText(`${icon} ${this.temp.toFixed(0)}C | ${this.weather}`,3,H-4);}
+}
+const soundWeather=new SoundWeather();
+
+// ══════════════════════════════════════════════════════════════════════
+// LEGEND: SOUND THERMODYNAMICS (Maxwell-Boltzmann)
+// ══════════════════════════════════════════════════════════════════════
+class SoundThermodynamics{
+  constructor(n=120){this.N=n;this.mols=[];this.temp=300;this.entropy=0;
+    for(let i=0;i<n;i++)this.mols.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,mass:Math.random()*1.5+.5,hue:Math.random()*360});}
+  update(bass,bpm){const tTarget=bpm*2;this.temp+=(tTarget-this.temp)*.05;
+    this.mols.forEach(m=>{m.vx+=(Math.random()-.5)*bass*.08;m.vy+=(Math.random()-.5)*bass*.08;m.vx*=.995;m.vy*=.995;
+      m.x+=m.vx*.001;m.y+=m.vy*.001;if(m.x<0||m.x>1)m.vx*=-1;if(m.y<0||m.y>1)m.vy*=-1;m.x=Math.max(0,Math.min(1,m.x));m.y=Math.max(0,Math.min(1,m.y));});
+    this.entropy=this.N*Math.log(this.temp+1)*1e-3;}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height;x.fillStyle=this.temp<200?'#000020':this.temp<400?'#002040':'#200040';x.fillRect(0,0,W,H);
+    this.mols.forEach(m=>{const px=m.x*W,py=m.y*H,sp=Math.hypot(m.vx,m.vy),hue=sp*30%360,sz=Math.max(1,1.5+sp*.3);
+      x.fillStyle=`hsla(${hue},100%,60%,.5)`;x.shadowColor=`hsl(${hue},100%,70%)`;x.shadowBlur=sz*2;
+      x.beginPath();x.arc(px,py,sz,0,Math.PI*2);x.fill();});x.shadowBlur=0;
+    x.fillStyle='rgba(255,255,255,.6)';x.font='8px monospace';x.fillText(`T=${this.temp.toFixed(0)}K S=${this.entropy.toFixed(2)} N=${this.N}`,3,H-3);}
+}
+const thermo=new SoundThermodynamics();
+
+// ══════════════════════════════════════════════════════════════════════
+// LEGEND: MUSIC GAME THEORY (Nash equilibria)
+// ══════════════════════════════════════════════════════════════════════
+class MusicGameTheory{
+  constructor(){this.players=[];this.matrix=[];this.nash=[];}
+  addPlayers(tracks){this.players=tracks;const N=tracks.length;
+    this.matrix=Array.from({length:N},(_,i)=>Array.from({length:N},(_,j)=>{if(i===j)return 0;const a=tracks[i],b=tracks[j];
+      return(Math.max(0,10-Math.abs((a.bpm||120)-(b.bpm||120))/5)+Math.max(0,10-Math.abs((a.e||.5)-(b.e||.5))*10)+(a.genre===b.genre?3:0))/23;}));}
+  findNash(){const N=this.players.length;this.nash=[];
+    for(let i=0;i<N;i++)for(let j=0;j<N;j++){if(i===j)continue;const pij=this.matrix[i]?.[j]||0;
+      const bestI=Math.max(...(this.matrix.map(r=>r[j])||[0]));const bestJ=Math.max(...(this.matrix[i]||[0]));
+      if(Math.abs(pij-bestI)<.05&&Math.abs(this.matrix[j]?.[i]-bestJ)<.05)this.nash.push({i,j,p:pij});}
+    return this.nash;}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height;x.clearRect(0,0,W,H);
+    const N=Math.min(8,this.players.length);if(N<2){x.fillStyle='rgba(255,255,255,.3)';x.font='10px monospace';x.textAlign='center';x.fillText('Load tracks for game theory',W/2,H/2);x.textAlign='left';return;}
+    const cw=Math.min((W-50)/N,(H-50)/N),ox=25,oy=25;
+    for(let i=0;i<N;i++)for(let j=0;j<N;j++){const v=this.matrix[i]?.[j]||0;x.fillStyle=i===j?'rgba(50,50,50,.5)':`hsla(${v*120},80%,40%,.7)`;
+      x.fillRect(ox+j*cw,oy+i*cw,cw-1,cw-1);if(cw>12){x.fillStyle='rgba(255,255,255,.7)';x.font=`${cw*.25}px monospace`;x.textAlign='center';x.fillText(i===j?'\u2014':v.toFixed(1),ox+j*cw+cw/2,oy+i*cw+cw*.6);}}
+    this.nash.slice(0,5).forEach(ne=>{if(ne.i>=N||ne.j>=N)return;x.strokeStyle='#ffd700';x.lineWidth=2;x.strokeRect(ox+ne.j*cw,oy+ne.i*cw,cw-1,cw-1);});
+    x.textAlign='left';x.fillStyle='rgba(255,215,0,.7)';x.font='8px monospace';x.fillText(`Nash: ${this.nash.length}`,3,H-3);}
+}
+const gameTheory=new MusicGameTheory();
+
+// ══════════════════════════════════════════════════════════════════════
+// LEGEND: SOUND CRYSTAL (3D lattice)
+// ══════════════════════════════════════════════════════════════════════
+class SoundCrystal{
+  constructor(){this.atoms=[];this.rot=0;
+    for(let x=-2;x<=2;x++)for(let y=-2;y<=2;y++)for(let z=-2;z<=2;z++)
+      this.atoms.push({x0:x,y0:y,z0:z,x,y,z,vx:0,vy:0,vz:0,hue:((x+y+z)+6)/12*360});}
+  update(bass,high){this.rot+=.02;
+    this.atoms.forEach(a=>{a.vx+=(Math.random()-.5)*bass*.08;a.vy+=(Math.random()-.5)*bass*.08;a.vz+=(Math.random()-.5)*bass*.08;
+      a.vx+=(a.x0-a.x)*.1;a.vy+=(a.y0-a.y)*.1;a.vz+=(a.z0-a.z)*.1;a.vx*=.94;a.vy*=.94;a.vz*=.94;
+      a.x+=a.vx;a.y+=a.vy;a.z+=a.vz;a.hue+=high*1.5;});}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;x.fillStyle='rgba(5,5,15,.2)';x.fillRect(0,0,W,H);
+    const cos=Math.cos(this.rot),sin=Math.sin(this.rot),cos2=Math.cos(this.rot*.7),sin2=Math.sin(this.rot*.7);
+    const proj=a=>{const x1=a.x*cos-a.z*sin,z1=a.x*sin+a.z*cos,y2=a.y*cos2-z1*sin2,z2=a.y*sin2+z1*cos2;const d=4+z2;
+      return{sx:cx+x1/d*W*.08,sy:cy+y2/d*H*.08,depth:z2,size:3/(d+.1)};};
+    const ps=this.atoms.map(a=>({...proj(a),a})).sort((a,b)=>a.depth-b.depth);
+    ps.forEach(p=>{const r=Math.max(.8,p.size);x.fillStyle=`hsl(${p.a.hue},80%,60%)`;x.shadowColor=`hsl(${p.a.hue},100%,70%)`;x.shadowBlur=r*1.5;
+      x.beginPath();x.arc(p.sx,p.sy,r,0,Math.PI*2);x.fill();});x.shadowBlur=0;
+    x.fillStyle='rgba(255,255,255,.4)';x.font='7px monospace';x.fillText(`Crystal: ${this.atoms.length} atoms`,3,H-3);}
+}
+const soundCrystal=new SoundCrystal();
+
+// ══════════════════════════════════════════════════════════════════════
+// LEGEND: TIME CAPSULE 2026→2031
+// ══════════════════════════════════════════════════════════════════════
+class TimeCapsule2026{
+  constructor(){this.sealed=!!localStorage.getItem('djr_capsule_2026');this.openDate=new Date('2031-01-01').getTime();}
+  seal(){if(this.sealed)return;const c={sealed:new Date().toISOString(),msg:'In 2026 a student at HSE MIEM wrote a thesis on automatic DJ mixing. NDCG@5 grew from 0.47 to 0.92. seed=54. 466 tracks. 7 transitions. 291 seconds.',stats:{NDCG:.92,tracks:466}};
+    localStorage.setItem('djr_capsule_2026',JSON.stringify(c));this.sealed=true;showToast('Time capsule sealed until 2031','info');}
+  check(){const s=localStorage.getItem('djr_capsule_2026');if(!s)return;if(Date.now()>=this.openDate){const c=JSON.parse(s);
+    const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:99999;display:flex;align-items:center;justify-content:center;font-family:monospace';
+    ov.innerHTML=`<div style="max-width:400px;text-align:center;color:#fff;padding:20px"><div style="font-size:40px;margin-bottom:16px">&#128142;</div><h2 style="color:#ffd700">Time Capsule Opened</h2><p style="font-size:12px;line-height:1.7;color:rgba(255,255,255,.8);white-space:pre-line;margin-top:12px">${c.msg}</p><button onclick="this.parentElement.parentElement.remove()" style="margin-top:16px;padding:8px 24px;background:#ffd700;color:#000;border:none;cursor:pointer;border-radius:6px;font-family:monospace;font-weight:bold">Close</button></div>`;
+    document.body.appendChild(ov);}}
+}
+const timeCapsule=new TimeCapsule2026();
+timeCapsule.check();
 
 // ══════════════════════════════════════════════════════════════════════
 // TRANSCENDENCE: DIGITAL ECOSYSTEM
