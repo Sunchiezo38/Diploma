@@ -634,6 +634,47 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 /* WebSocket indicator */
 .ws-badge{position:fixed;bottom:60px;right:10px;font-size:.45rem;color:var(--t4);z-index:20;padding:2px 6px;background:var(--s2);border-radius:3px;border:1px solid rgba(255,255,255,.04)}
 
+/* ═══════════════════════ DIAMOND v10 ═══════════════════════ */
+/* Onboarding */
+.onboard{position:fixed;inset:0;z-index:400;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;transition:opacity 1s}
+.onboard.hidden{opacity:0;pointer-events:none}
+.onboard h1{font-size:1.8rem;color:var(--green);letter-spacing:6px;opacity:0;animation:fadeIn 2s ease forwards}
+.onboard p{color:rgba(255,255,255,.3);font-size:.75rem}
+.onboard input{background:transparent;border:none;border-bottom:2px solid var(--green);color:var(--t1);font-size:1.2rem;text-align:center;padding:8px;outline:none;font-family:inherit;width:200px}
+.onboard .genre-grid{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:360px}
+.onboard .genre-chip{padding:6px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.1);color:var(--t3);font-size:.7rem;cursor:pointer;transition:.2s}
+.onboard .genre-chip.on{border-color:var(--green);color:var(--green);background:rgba(29,185,84,.1)}
+.onboard .ob-btn{padding:8px 32px;border-radius:20px;border:none;background:var(--green);color:#fff;font-size:.8rem;cursor:pointer;font-family:inherit;margin-top:12px}
+/* WebGL canvas */
+.gl-canvas{width:100%;height:200px;display:block;border-radius:var(--r)}
+/* Score2 */
+.score2-display{font-size:2rem;font-weight:700;text-align:center;padding:12px;font-variant-numeric:tabular-nums}
+.score2-formula{font-size:.55rem;color:var(--t3);font-family:var(--font-mono);text-align:center;margin:6px 0}
+.score2-sliders{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px}
+.score2-sl{background:var(--s2);border-radius:var(--r);padding:6px 8px}
+.score2-sl label{font-size:.5rem;color:var(--t4);display:block;margin-bottom:2px}
+.score2-sl input{width:100%;accent-color:var(--green)}
+.score2-sl .sv{font-size:.55rem;color:var(--green);text-align:right}
+/* Defense demo */
+.defense-overlay{position:fixed;inset:0;z-index:350;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.defense-overlay.show{display:flex}
+.defense-step{text-align:center;animation:fadeIn 1s ease}
+.defense-step h2{color:var(--t1);font-size:1.2rem;margin-bottom:8px}
+.defense-step p{color:rgba(255,255,255,.4);font-size:.8rem;line-height:1.6}
+.defense-bars{display:flex;gap:24px;align-items:flex-end;height:120px;margin:16px 0}
+.defense-bar{width:60px;border-radius:4px 4px 0 0;transition:height 2s ease;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:4px}
+.defense-bar span{font-size:.6rem;color:#fff;font-weight:700}
+.defense-bar small{font-size:.5rem;color:rgba(255,255,255,.5);margin-top:2px}
+/* A/B test */
+.ab-pair{display:flex;gap:12px;margin-bottom:8px}
+.ab-choice{flex:1;padding:12px;border-radius:var(--r);border:2px solid var(--s4);background:var(--s2);cursor:pointer;text-align:center;font-size:.7rem;color:var(--t2);transition:.2s}
+.ab-choice:hover{border-color:var(--green)}
+.ab-choice.chosen{border-color:var(--green);background:rgba(29,185,84,.08)}
+.ab-results{background:var(--s2);border-radius:var(--r);padding:10px;text-align:center;font-size:.7rem;color:var(--t2)}
+/* Quote */
+.quote-bar{position:fixed;bottom:56px;left:0;right:0;text-align:center;font-size:.65rem;color:rgba(255,255,255,.2);font-style:italic;z-index:15;pointer-events:none;opacity:0;transition:opacity 1.5s}
+.quote-bar.show{opacity:1}
+
 /* ═══════════════════════ REBORN ADDITIONS ═══════════════════════ */
 .toast-container{position:fixed;top:56px;right:12px;z-index:200;display:flex;flex-direction:column;gap:4px;pointer-events:none}
 .toast{padding:8px 14px;border-radius:var(--r);font-size:.65rem;color:var(--t1);pointer-events:auto;animation:fadeIn .3s ease;backdrop-filter:blur(8px)}
@@ -682,6 +723,7 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
       <span id="h-file"></span>
       <span id="h-dur"></span>
     </div>
+    <button class="reload-btn" id="defenseBtn" style="color:var(--orange)">&#11088; DEMO</button>
     <button class="reload-btn" id="settingsBtn" style="font-size:.8rem">&#9881;</button>
     <button class="reload-btn" id="reloadBtn">Load File</button>
   </header>
@@ -840,6 +882,8 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
         <div class="btab" data-bp="meditate">Meditate</div>
         <div class="btab" data-bp="exports">Export</div>
         <div class="btab" data-bp="api">API</div>
+        <div class="btab" data-bp="score2">Score2</div>
+        <div class="btab" data-bp="abtest">A/B Test</div>
       </div>
 
       <!-- AI GRAPH -->
@@ -1183,6 +1227,36 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
   </div>
 </div>
 
+      <!-- SCORE2 CALCULATOR -->
+      <div class="bpanel" id="bp-score2">
+        <div class="ana-section">
+          <h3>Score2 Calculator (from diploma)</h3>
+          <div class="score2-display" id="s2Display" style="color:var(--green)">1.000</div>
+          <div class="score2-formula">score2 = 1.00&middot;s<sub>base</sub> + 0.25&middot;s<sub>timbre</sub> + 0.22&middot;s<sub>chroma</sub> + 0.12&middot;b<sub>boundary</sub> - 0.16&middot;d<sub>key</sub> - 0.90&middot;e<sub>jump</sub> - 1.10&middot;&delta;<sub>stretch</sub></div>
+          <div class="score2-sliders" id="s2Sliders"></div>
+          <h3 style="margin-top:8px">Route Pairs (seed=54)</h3>
+          <div style="display:flex;gap:3px;flex-wrap:wrap" id="s2Pairs"></div>
+        </div>
+      </div>
+
+      <!-- A/B TEST -->
+      <div class="bpanel" id="bp-abtest">
+        <div class="ana-section">
+          <h3>A/B Listening Test</h3>
+          <p style="font-size:.6rem;color:var(--t3);margin-bottom:8px">Which transition sounds better?</p>
+          <div class="ab-pair" id="abPair">
+            <div class="ab-choice" id="abA" data-ch="A">Sample A<br><small>click to play</small></div>
+            <div class="ab-choice" id="abB" data-ch="B">Sample B<br><small>click to play</small></div>
+          </div>
+          <div style="display:flex;gap:4px;justify-content:center;margin-bottom:8px">
+            <button class="booth-btn" id="abChooseA">A is better</button>
+            <button class="booth-btn" id="abChooseB">B is better</button>
+            <button class="booth-btn" id="abChooseTie">Equal</button>
+          </div>
+          <div class="ab-results" id="abResults">Complete 10 pairs to see results</div>
+        </div>
+      </div>
+
       <!-- MEMORY PALACE -->
       <div class="bpanel" id="bp-palace">
         <div class="ana-section">
@@ -1230,6 +1304,12 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
   </div>
 </div>
 
+<!-- ONBOARDING -->
+<div class="onboard" id="onboard" style="display:none"></div>
+<!-- DEFENSE DEMO -->
+<div class="defense-overlay" id="defenseOverlay"></div>
+<!-- QUOTE BAR -->
+<div class="quote-bar" id="quoteBar"></div>
 <!-- TOASTS -->
 <div class="toast-container" id="toastBox"></div>
 <!-- SETTINGS -->
@@ -1766,7 +1846,7 @@ function animate(){
   $('dkA-bpm').textContent=Math.round(T[trIdxA].bpm*A.speed);
   $('dkB-bpm').textContent=Math.round(T[trIdxB].bpm*B.speed);
   if(A.trIdx!==trIdxA){A.trIdx=trIdxA;updateDeckUI(A);
-    const pc=+(localStorage.getItem('dj_plays_'+trIdxA)||'0');localStorage.setItem('dj_plays_'+trIdxA,(pc+1).toString());haptic([5]);}
+    const pc=+(localStorage.getItem('dj_plays_'+trIdxA)||'0');localStorage.setItem('dj_plays_'+trIdxA,(pc+1).toString());haptic([5]);showQuote();}
   if(B.trIdx!==trIdxB){B.trIdx=trIdxB;updateDeckUI(B);}
   // Waveforms
   drawScrolling('wsA',A,'green');drawScrolling('wsB',B,'pink');
@@ -4064,6 +4144,265 @@ window.tryAPI=i=>{
     }
   }
 })();
+
+// ══════════════════════════════════════════════════════════════════════
+// L1: BEAT SYNC ENGINE (spectral flux onset detection)
+// ══════════════════════════════════════════════════════════════════════
+class BeatSyncEngine{
+  detectBeats(buffer){
+    const sr=buffer.sampleRate,data=buffer.getChannelData(0),hop=512;
+    const energies=[];
+    for(let i=0;i<data.length-hop;i+=hop){let e=0;for(let j=0;j<hop;j++)e+=data[i+j]**2;energies.push(Math.sqrt(e/hop));}
+    const minLag=Math.floor(sr*60/200/hop),maxLag=Math.floor(sr*60/60/hop);
+    let bestLag=minLag,bestCorr=0;
+    for(let lag=minLag;lag<Math.min(maxLag,energies.length);lag++){let corr=0;for(let i=0;i<energies.length-lag;i++)corr+=energies[i]*energies[i+lag];if(corr>bestCorr){bestCorr=corr;bestLag=lag;}}
+    const bpm=Math.round(sr*60/hop/bestLag);
+    const beatPeriod=60/bpm,beatGrid=[];
+    for(let t=0;t<buffer.duration;t+=beatPeriod)beatGrid.push(t);
+    return{beatGrid,bpm};
+  }
+}
+const beatSyncEngine=new BeatSyncEngine();
+
+// ══════════════════════════════════════════════════════════════════════
+// L1: WSOLA TIME STRETCH
+// ══════════════════════════════════════════════════════════════════════
+async function timeStretch(buffer,factor){
+  if(!ctx)return buffer;
+  const sr=buffer.sampleRate,inp=buffer.getChannelData(0);
+  const outLen=Math.floor(inp.length*factor);
+  const outBuf=ctx.createBuffer(buffer.numberOfChannels,outLen,sr);
+  const winSize=1024,hopOut=winSize/4,hopIn=Math.floor(hopOut/factor);
+  const win=new Float32Array(winSize);for(let i=0;i<winSize;i++)win[i]=.5*(1-Math.cos(2*Math.PI*i/winSize));
+  for(let ch=0;ch<buffer.numberOfChannels;ch++){
+    const src=buffer.getChannelData(ch),out=outBuf.getChannelData(ch);
+    let posIn=0,posOut=0;
+    while(posOut+winSize<outLen&&posIn+winSize<src.length){
+      for(let i=0;i<winSize;i++)if(posOut+i<outLen)out[posOut+i]+=src[Math.min(posIn+i,src.length-1)]*win[i];
+      posIn+=hopIn;posOut+=hopOut;
+    }
+  }
+  return outBuf;
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// L2: WEBGL SHADER VISUALIZER
+// ══════════════════════════════════════════════════════════════════════
+class ShaderVisualizer{
+  constructor(canvas){
+    this.gl=canvas.getContext('webgl')||canvas.getContext('experimental-webgl');
+    this.time=0;this.programs={};
+    if(!this.gl)return;
+    const gl=this.gl;
+    const vs=`attribute vec4 aPos;void main(){gl_Position=aPos;}`;
+    const plasmaFS=`precision highp float;uniform float uTime;uniform float uBass;uniform float uMid;uniform vec2 uRes;
+      void main(){vec2 uv=gl_FragCoord.xy/uRes;float t=uTime*.5;
+      float v1=sin(uv.x*10.+t+uBass*5.);float v2=sin(uv.y*8.+t*1.3+uMid*4.);
+      float v3=sin((uv.x+uv.y)*6.+t*.7);float v=(v1+v2+v3)/3.;
+      vec3 c=mix(vec3(.1,.8,.3),vec3(.5,0.,1.),sin(v*3.14)*.5+.5);
+      gl_FragColor=vec4(c*.6,1.);}`;
+    this._compile('plasma',vs,plasmaFS);
+    const q=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,q);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    this.quad=q;
+  }
+  _compile(name,vs,fs){
+    const gl=this.gl,p=gl.createProgram();
+    const v=gl.createShader(gl.VERTEX_SHADER),f=gl.createShader(gl.FRAGMENT_SHADER);
+    gl.shaderSource(v,vs);gl.shaderSource(f,fs);gl.compileShader(v);gl.compileShader(f);
+    gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);this.programs[name]=p;
+  }
+  render(name,uniforms){
+    const gl=this.gl;if(!gl)return;const p=this.programs[name];if(!p)return;
+    gl.viewport(0,0,gl.canvas.width,gl.canvas.height);gl.useProgram(p);
+    for(const[k,v]of Object.entries(uniforms)){const l=gl.getUniformLocation(p,k);
+      if(Array.isArray(v))gl.uniform2fv(l,v);else gl.uniform1f(l,v);}
+    gl.bindBuffer(gl.ARRAY_BUFFER,this.quad);const loc=gl.getAttribLocation(p,'aPos');
+    gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);this.time+=.016;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// L3: SCORE2 LIVE CALCULATOR (from diploma formula)
+// ══════════════════════════════════════════════════════════════════════
+function cosineSim(a,b){
+  if(!a||!b||!a.length)return 0;
+  let dot=0,na=0,nb=0;
+  for(let i=0;i<Math.min(a.length,b.length);i++){dot+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i];}
+  return na&&nb?dot/Math.sqrt(na*nb):0;
+}
+function camelotDistance(k1,k2){const i1=CAMELOT.indexOf(k1),i2=CAMELOT.indexOf(k2);return Math.min(Math.abs(i1-i2),12-Math.abs(i1-i2));}
+
+const S2_PARAMS=[
+  {id:'sbase',label:'s_base (BPM)',w:1.00,min:0,max:1,val:.9},
+  {id:'stimbre',label:'s_timbre (MFCC)',w:0.25,min:0,max:1,val:.7},
+  {id:'schroma',label:'s_chroma',w:0.22,min:0,max:1,val:.6},
+  {id:'boundary',label:'b_boundary',w:0.12,min:0,max:1,val:.5},
+  {id:'dkey',label:'d_key',w:-0.16,min:0,max:1,val:.2},
+  {id:'ejump',label:'e_jump',w:-0.90,min:0,max:1,val:.1},
+  {id:'dstretch',label:'delta_stretch',w:-1.10,min:0,max:.5,val:.05},
+];
+function buildScore2UI(){
+  $('s2Sliders').innerHTML=S2_PARAMS.map(p=>
+    `<div class="score2-sl"><label>${p.label} (w=${p.w})</label><input type="range" id="s2_${p.id}" min="${p.min}" max="${p.max}" step=".01" value="${p.val}"><div class="sv" id="s2v_${p.id}">${p.val}</div></div>`
+  ).join('');
+  S2_PARAMS.forEach(p=>{
+    const sl=$('s2_'+p.id);if(sl)sl.oninput=()=>{p.val=+sl.value;$('s2v_'+p.id).textContent=p.val.toFixed(2);updateScore2();};
+  });
+  // Route pair buttons
+  $('s2Pairs').innerHTML=T.slice(0,-1).map((t,i)=>`<button class="booth-btn" data-pi="${i}">${t.nm.split(' ')[0]} \u2192 ${T[i+1].nm.split(' ')[0]}</button>`).join('');
+  $('s2Pairs').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.pi;const rA=analysisResults[i],rB=analysisResults[i+1];
+    if(!rA||!rB)return;
+    S2_PARAMS[0].val=Math.max(0,1-Math.abs(T[i].bpm-T[i+1].bpm)/200);
+    S2_PARAMS[1].val=rA.mfcc&&rB.mfcc?Math.max(0,cosineSim(rA.mfcc,rB.mfcc)):0.5;
+    S2_PARAMS[2].val=rA.chroma&&rB.chroma?Math.max(0,cosineSim(rA.chroma,rB.chroma)):0.5;
+    S2_PARAMS[4].val=camelotDistance(chromaToKey(rA.chroma),chromaToKey(rB.chroma))/12;
+    S2_PARAMS[5].val=Math.abs(T[i].e-T[i+1].e);
+    S2_PARAMS[6].val=Math.abs(T[i].bpm-T[i+1].bpm)/T[i].bpm;
+    S2_PARAMS.forEach(p=>{const sl=$('s2_'+p.id);if(sl){sl.value=p.val;$('s2v_'+p.id).textContent=p.val.toFixed(2);}});
+    updateScore2();
+  });
+  updateScore2();
+}
+function updateScore2(){
+  const s=S2_PARAMS.reduce((acc,p)=>acc+p.w*p.val,0);
+  $('s2Display').textContent=s.toFixed(4);
+  $('s2Display').style.color=s>1?'var(--green)':s>.5?'var(--orange)':'var(--red)';
+}
+buildScore2UI();
+
+// ══════════════════════════════════════════════════════════════════════
+// L4: ONBOARDING FLOW
+// ══════════════════════════════════════════════════════════════════════
+let djName=localStorage.getItem('dj_name')||'';
+function showOnboarding(){
+  const ob=$('onboard');ob.style.display='flex';
+  ob.innerHTML=`<h1>DJ ROUTE</h1><p>Welcome. What's your DJ name?</p>
+    <input id="obName" placeholder="DJ ..." value="${djName}">
+    <p style="margin-top:8px">Select your genres:</p>
+    <div class="genre-grid" id="obGenres">${GENRES.map(g=>`<div class="genre-chip" data-g="${g}">${g}</div>`).join('')}</div>
+    <button class="ob-btn" id="obStart">Let's go</button>`;
+  ob.querySelectorAll('.genre-chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+  $('obStart').onclick=()=>{
+    djName=$('obName').value||'DJ';localStorage.setItem('dj_name',djName);
+    localStorage.setItem('dj_onboarded','1');
+    ob.classList.add('hidden');setTimeout(()=>ob.style.display='none',1000);
+    uiSound('success');showToast('Welcome, '+djName+'!','info');
+  };
+}
+if(!localStorage.getItem('dj_onboarded'))showOnboarding();
+const GENRES=['phonk','trap','hip-hop','house','techno','dnb','ambient','r&b','chill','pop'];
+
+// ══════════════════════════════════════════════════════════════════════
+// L4: GESTURE RECOGNITION
+// ══════════════════════════════════════════════════════════════════════
+class GestureRecognizer{
+  constructor(el){this.el=el;this.sx=0;this.sy=0;this.st=0;this._bind();}
+  _bind(){
+    const el=this.el;
+    el.addEventListener('touchstart',e=>{this.sx=e.touches[0].clientX;this.sy=e.touches[0].clientY;this.st=Date.now();},{passive:true});
+    el.addEventListener('touchend',e=>{
+      const dx=e.changedTouches[0].clientX-this.sx,dy=e.changedTouches[0].clientY-this.sy,dt=Date.now()-this.st;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      let gesture='tap';
+      if(dist<10&&dt>500)gesture='longpress';
+      else if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))gesture=dx>0?'swipe-right':'swipe-left';
+      else if(Math.abs(dy)>50)gesture=dy>0?'swipe-down':'swipe-up';
+      el.dispatchEvent(new CustomEvent('gesture',{detail:gesture}));
+    },{passive:true});
+  }
+}
+// Attach to body
+const bodyGesture=new GestureRecognizer(document.body);
+document.body.addEventListener('gesture',e=>{
+  if(!audioBuf)return;
+  if(e.detail==='swipe-left')seekDeck(A,dkNow(A)+30);
+  if(e.detail==='swipe-right')seekDeck(A,dkNow(A)-30);
+  if(e.detail==='swipe-up'){const idx=Math.min(T.length-1,trackAtTime(dkNow(A))+1);seekDeck(A,T[idx].t);}
+  if(e.detail==='swipe-down'){const idx=Math.max(0,trackAtTime(dkNow(A))-1);seekDeck(A,T[idx].t);}
+});
+
+// ══════════════════════════════════════════════════════════════════════
+// L5: DEFENSE DEMO
+// ══════════════════════════════════════════════════════════════════════
+$('defenseBtn').onclick=startDefenseDemo;
+function startDefenseDemo(){
+  const ov=$('defenseOverlay');ov.classList.add('show');
+  const steps=[
+    {html:`<div class="defense-step"><h2>The Problem</h2><p>How to automatically generate a DJ mix<br>from 466 tracks with smooth transitions?</p><p style="margin-top:12px;color:var(--t4)">Press Space to continue</p></div>`,dur:0},
+    {html:`<div class="defense-step"><h2>Pipeline</h2><p>[Corpus 466] &rarr; [Feature Extraction] &rarr; [LTR Ranking]<br>&rarr; [Route Optimization] &rarr; [Render] &rarr; [WAV]</p><p style="color:var(--green);margin-top:8px">seed=54 &bull; v6.15 &bull; 7 transitions</p></div>`,dur:0},
+    {html:`<div class="defense-step"><h2>NDCG@5 Results</h2><div class="defense-bars"><div class="defense-bar" style="height:47%;background:var(--s4)"><span>0.47</span><small>Baseline</small></div><div class="defense-bar" style="height:70%;background:var(--orange)"><span>0.70</span><small>Weighted</small></div><div class="defense-bar" style="height:92%;background:var(--green)"><span>0.92</span><small>LTR</small></div></div></div>`,dur:0},
+    {html:`<div class="defense-step"><h2>Listen</h2><p>The production WAV is playing...</p><p style="color:var(--green);margin-top:8px">8 tracks &bull; 291 seconds &bull; 7/7 precue</p></div>`,dur:0},
+    {html:`<div class="defense-step"><h2>Try It Yourself</h2><p>Drag any audio file to start mixing.</p><p style="margin-top:8px;color:var(--green)">github.com/Sunchiezo38/Diploma</p><p style="color:var(--t4);margin-top:12px">Press Escape to close</p></div>`,dur:0},
+  ];
+  let step=0;
+  function showStep(){ov.innerHTML=steps[step].html;}
+  showStep();
+  const handler=e=>{
+    if(e.code==='Space'){e.preventDefault();step++;if(step>=steps.length)step=steps.length-1;showStep();}
+    if(e.code==='Escape'){ov.classList.remove('show');document.removeEventListener('keydown',handler);}
+  };
+  document.addEventListener('keydown',handler);
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// L5: A/B TEST FRAMEWORK
+// ══════════════════════════════════════════════════════════════════════
+let abTestResults=JSON.parse(localStorage.getItem('dj_abtest')||'[]');
+let abTestPair=0;
+$('abA').onclick=()=>{if(audioBuf&&T[abTestPair])seekDeck(A,T[abTestPair].t);};
+$('abB').onclick=()=>{if(audioBuf&&T[abTestPair+1])seekDeck(A,T[abTestPair+1].t);};
+function abChoose(choice){
+  abTestResults.push({pair:abTestPair,choice,ts:Date.now()});
+  localStorage.setItem('dj_abtest',JSON.stringify(abTestResults));
+  abTestPair=(abTestPair+2)%(T.length-1);
+  const total=abTestResults.length;
+  const aWins=abTestResults.filter(r=>r.choice==='A').length;
+  const bWins=abTestResults.filter(r=>r.choice==='B').length;
+  $('abResults').textContent=`Results: A=${aWins} B=${bWins} Tie=${total-aWins-bWins} (${total} pairs)`;
+  showToast('Choice recorded','info');
+}
+$('abChooseA').onclick=()=>abChoose('A');
+$('abChooseB').onclick=()=>abChoose('B');
+$('abChooseTie').onclick=()=>abChoose('Tie');
+
+// ══════════════════════════════════════════════════════════════════════
+// L6: MUSIC QUOTES
+// ══════════════════════════════════════════════════════════════════════
+const QUOTES=[
+  '\u00abMusic is the silence between notes\u00bb \u2014 Debussy',
+  '\u00abWithout music, life would be a mistake\u00bb \u2014 Nietzsche',
+  '\u00abRhythm is the memory that you are alive\u00bb',
+  '\u00abOne beat \u2014 and you are in another world\u00bb',
+  '\u00abseed=54 \u2022 NDCG@5=0.92 \u2022 466 tracks\u00bb',
+  '\u00abDJ Route \u2022 HSE MIEM \u2022 2026\u00bb',
+  '\u00abThe algorithm does not feel music. But it hears it.\u00bb',
+  '\u00abEvery transition is a decision\u00bb',
+  '\u00ab7 transitions. 291 seconds. 1 mix.\u00bb',
+  '\u00abGood music never gets old\u00bb \u2014 Santana',
+];
+function showQuote(){
+  const q=QUOTES[Math.floor(Math.random()*QUOTES.length)];
+  $('quoteBar').textContent=q;$('quoteBar').classList.add('show');
+  setTimeout(()=>$('quoteBar').classList.remove('show'),4000);
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// L6: EASTER EGGS
+// ══════════════════════════════════════════════════════════════════════
+let konamiSeq=[],konamiCode='ArrowUpArrowUpArrowDownArrowDownArrowLeftArrowRightArrowLeftArrowRightKeyBKeyA';
+let ultraMode=false;
+document.addEventListener('keydown',e=>{
+  konamiSeq.push(e.code);if(konamiSeq.length>20)konamiSeq.shift();
+  if(konamiSeq.join('').includes(konamiCode)){
+    ultraMode=!ultraMode;
+    document.body.style.filter=ultraMode?'saturate(2) contrast(1.2)':'';
+    showToast(ultraMode?'ULTRA MODE ACTIVATED':'Ultra mode off',ultraMode?'warn':'info');
+    uiSound('levelup');haptic([50,10,50,10,50]);konamiSeq=[];
+  }
+});
 
 // ══════════════════════════════════════════════════════════════════════
 // REBORN: TOAST SYSTEM
