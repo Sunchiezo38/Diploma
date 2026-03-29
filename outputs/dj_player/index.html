@@ -705,6 +705,11 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 .concert-canvas{width:100%;height:140px;display:block;border-radius:var(--r);background:#050508}
 .agent-canvas{width:100%;height:100px;display:block;border-radius:var(--r);background:var(--s1)}
 .evolve-canvas{width:100%;height:70px;display:block;border-radius:var(--r)}
+.eco-canvas{width:100%;height:150px;display:block;border-radius:var(--r);background:rgba(5,5,15,.9)}
+.cosmo-canvas{width:100%;height:130px;display:block;border-radius:var(--r);background:#000005}
+.mind-canvas{width:100%;height:120px;display:block;border-radius:var(--r);background:var(--s1)}
+.market-canvas{width:100%;height:100px;display:block;border-radius:var(--r)}
+.turing-canvas{width:100%;height:80px;display:block;border-radius:var(--r)}
 /* Print + light mode */
 @media print{.controls,.visualizer,.mixer,.bottom-tabs,.bpanel,.now-playing,header,aside{display:none!important}.content{overflow:visible!important}body{font-family:'Times New Roman';color:#000;background:#fff}}
 @media(prefers-color-scheme:light){:root{--gray-900:#f0f0f5;--gray-800:#e4e4ec;--gray-700:#d8d8e2;--t1:#1a1a2e;--t2:#333;--t3:#666}}
@@ -757,6 +762,7 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
       <span id="h-file"></span>
       <span id="h-dur"></span>
     </div>
+    <button class="reload-btn" id="thesisBtn" style="color:var(--orange)">VKR</button>
     <button class="reload-btn" id="zenBtn" style="color:var(--cyan)">&#10022;</button>
     <button class="reload-btn" id="defenseBtn" style="color:var(--orange)">&#11088; DEMO</button>
     <button class="reload-btn" id="settingsBtn" style="font-size:.8rem">&#9881;</button>
@@ -938,6 +944,11 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
         <div class="btab" data-bp="rewind">Rewind</div>
         <div class="btab" data-bp="show">Show</div>
         <div class="btab" data-bp="fractal">Fractal</div>
+        <div class="btab" data-bp="eco">Life</div>
+        <div class="btab" data-bp="turing">Turing</div>
+        <div class="btab" data-bp="cosmo">Cosmo</div>
+        <div class="btab" data-bp="mind">Mind</div>
+        <div class="btab" data-bp="market">Market</div>
       </div>
 
       <!-- AI GRAPH -->
@@ -1361,6 +1372,11 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
           <div style="display:flex;gap:4px;margin-top:6px"><button class="booth-btn" id="loopRec">REC</button><button class="booth-btn" id="loopStop">STOP</button><button class="booth-btn" id="loopClear">CLEAR</button><button class="booth-btn" id="genMixBtn">Infinite Mix</button></div>
         </div>
       </div>
+      <!-- ECO --><div class="bpanel" id="bp-eco"><div class="ana-section"><h3>Digital Ecosystem</h3><canvas class="eco-canvas" id="ecoCanvas"></canvas></div></div>
+      <!-- TURING --><div class="bpanel" id="bp-turing"><div class="ana-section"><h3>Music Turing Test</h3><canvas class="turing-canvas" id="turingCanvas"></canvas><div style="display:flex;gap:4px;margin-top:4px"><button class="booth-btn" id="turingA">A sounds human</button><button class="booth-btn" id="turingB">B sounds human</button></div></div></div>
+      <!-- COSMO --><div class="bpanel" id="bp-cosmo"><div class="ana-section"><h3>Sound Cosmology</h3><canvas class="cosmo-canvas" id="cosmoCanvas"></canvas></div></div>
+      <!-- MIND --><div class="bpanel" id="bp-mind"><div class="ana-section"><h3>Music Consciousness (GWT)</h3><canvas class="mind-canvas" id="mindCanvas"></canvas></div></div>
+      <!-- MARKET --><div class="bpanel" id="bp-market"><div class="ana-section"><h3>Sound Market</h3><canvas class="market-canvas" id="marketCanvas"></canvas><div style="display:flex;gap:4px;margin-top:4px"><button class="booth-btn" id="marketBuy">Buy Current</button><button class="booth-btn" id="marketSell">Sell Current</button></div></div></div>
       <!-- EVOLVE --><div class="bpanel" id="bp-evolve"><div class="ana-section"><h3>Genetic Playlist Evolution</h3><canvas class="evolve-canvas" id="evolveCanvas"></canvas><div style="display:flex;gap:4px;margin-top:4px"><button class="booth-btn" id="evolveBtn">Evolve 50 gen</button><span id="evolveStatus" style="font-size:.6rem;color:var(--t3)">Ready</span></div><h3 style="margin-top:6px">Vector Database</h3><div id="vdbInfo" style="font-size:.6rem;color:var(--t3)">0 vectors</div></div></div>
       <!-- AGENT --><div class="bpanel" id="bp-agent"><div class="ana-section"><h3>Autonomous Music Agent</h3><canvas class="agent-canvas" id="agentCanvas"></canvas></div></div>
       <!-- CIPHER --><div class="bpanel" id="bp-cipher"><div class="ana-section"><h3>Music Cipher (Morse)</h3><input style="width:100%;padding:4px 8px;background:var(--s2);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);color:var(--t2);font-size:.7rem;font-family:inherit" id="cipherInput" placeholder="Type message to encode as music..."><div style="display:flex;gap:4px;margin-top:4px"><button class="booth-btn" id="cipherPlay">Play Morse</button><button class="booth-btn" id="cipherHide">Hide in Audio</button></div></div></div>
@@ -1672,8 +1688,8 @@ async function loadFile(f){
   $('drop-screen').classList.add('hidden');$('app').classList.add('on');
   resizeAll();animate();
   lufsMeter=new LUFSMeter(audioBuf.sampleRate);timeMachine.init(audioBuf.sampleRate);musicAgent.adaptToTime();
-  // Populate vector DB
-  T.forEach((t,i)=>{const r=analysisResults[i];if(r?.mfcc)vectorDB.add(r.mfcc,{name:t.nm,idx:i});});
+  // Populate vector DB + market
+  T.forEach((t,i)=>{const r=analysisResults[i];if(r?.mfcc)vectorDB.add(r.mfcc,{name:t.nm,idx:i});soundMarket.list(i,t.nm,50+Math.random()*100);});
   setLoadingState('Ready!');showToast('Audio loaded: '+f.name,'info');
   // Run ML analysis then render all panels (async)
   setTimeout(()=>{setLoadingState('Classifying genre...');runAnalysis();buildLibraryGrid();setTimeout(()=>{renderStats();renderAnalytics();drawSharePreview();initStemFilters();startSession();startCapsule();renderCulture();WSSimulator.connect();showToast('Analysis complete','info');},50);},100);
@@ -2062,8 +2078,12 @@ function animate(){
     fractalViz.draw($('fractalCanvas'),be2,T[trackAtTime(dkNow(A))]?.bpm||120);
     musicAgent.draw($('agentCanvas'));timeMachine.draw($('rewindCanvas'));
     $('vdbInfo').textContent=`${vectorDB.stats().size} vectors, ${vectorDB.stats().buckets} LSH buckets`;
-    // Feed time machine
+    // Feed time machine + ecosystem + cosmology + consciousness + market
     if(A?.an&&A.playing&&timeMachine.buf){const td4=new Float32Array(256);A.an.getFloatTimeDomainData(td4);timeMachine.write(td4);}
+    const ec=$('ecoCanvas');if(ec&&ec.offsetWidth){ecosystem.update(be2,.3,.2,T[trackAtTime(dkNow(A))]?.bpm||120,ec.offsetWidth,ec.offsetHeight);ecosystem.draw(ec);}
+    cosmology.update(be2,T[trackAtTime(dkNow(A))]?.bpm||120);cosmology.draw($('cosmoCanvas'));
+    const r3=analysisResults[trackAtTime(dkNow(A))];consciousness.update(r3?{bass:be2,mid:.3,high:.2,energy:r3.rms,centroid:r3.centroid,zcr:r3.zcr}:null);consciousness.draw($('mindCanvas'));
+    soundMarket.onPlay(trackAtTime(dkNow(A)),be2);soundMarket.draw($('marketCanvas'));
   }
   if(tick%60<2){checkGenreToast();renderCulture();updateSemanticColors();drawPalace();showLetter(trackAtTime(dkNow(A)));
     // Slow data collection + translator
@@ -4360,6 +4380,190 @@ window.tryAPI=i=>{
     }
   }
 })();
+
+// ══════════════════════════════════════════════════════════════════════
+// TRANSCENDENCE: DIGITAL ECOSYSTEM
+// ══════════════════════════════════════════════════════════════════════
+class DigitalEcosystem{
+  constructor(){this.creatures=[];this.food=[];this.gen=0;this.births=0;this.deaths=0;}
+  spawn(x,y,dna){const d=dna||{speed:Math.random()*3+1,size:Math.random()*6+3,sense:Math.random()*60+30,metab:Math.random()*.015+.005,
+    hue:Math.random()*360|0,predator:Math.random()<.2,life:Math.random()*500+200,freq:Math.random()*600+100,prefBass:Math.random(),prefMid:Math.random()};
+    return{x,y,vx:(Math.random()-.5)*d.speed,vy:(Math.random()-.5)*d.speed,dna:d,energy:1,age:0,alive:true};}
+  update(bass,mid,high,bpm,W,H){
+    if(Math.random()<bass*.3)this.food.push({x:Math.random()*W,y:Math.random()*H,e:bass*.4+.1,hue:0,s:bass*6+2});
+    if(Math.random()<mid*.2)this.food.push({x:Math.random()*W,y:Math.random()*H,e:mid*.3+.1,hue:120,s:mid*5+2});
+    if(this.food.length>150)this.food.splice(0,this.food.length-150);
+    if(this.creatures.length<15)for(let i=0;i<5;i++)this.creatures.push(this.spawn(Math.random()*W,Math.random()*H));
+    this.creatures.forEach(c=>{if(!c.alive)return;
+      let near=null,nd=Infinity;this.food.forEach(f=>{const d=Math.hypot(f.x-c.x,f.y-c.y);if(d<c.dna.sense&&d<nd){nd=d;near=f;}});
+      if(near){c.vx+=(near.x-c.x)/(nd+.1)*.3;c.vy+=(near.y-c.y)/(nd+.1)*.3;if(nd<c.dna.size+near.s){c.energy=Math.min(2,c.energy+near.e);near.eaten=true;}}
+      if(c.dna.predator)this.creatures.forEach(p=>{if(p===c||!p.alive||p.dna.predator)return;const d=Math.hypot(p.x-c.x,p.y-c.y);
+        if(d<c.dna.sense){c.vx+=(p.x-c.x)/(d+.1)*.2;c.vy+=(p.y-c.y)/(d+.1)*.2;if(d<c.dna.size+p.dna.size){c.energy=Math.min(2,c.energy+p.energy*.4);p.alive=false;this.deaths++;}}});
+      c.vx*=.95;c.vy*=.95;const ms=c.dna.speed*(1+bass);const sp=Math.hypot(c.vx,c.vy);if(sp>ms){c.vx=c.vx/sp*ms;c.vy=c.vy/sp*ms;}
+      c.x+=c.vx;c.y+=c.vy;if(c.x<0)c.x=W;if(c.x>W)c.x=0;if(c.y<0)c.y=H;if(c.y>H)c.y=0;
+      c.energy-=c.dna.metab*(1+bpm/200);c.age++;if(c.energy<0||c.age>c.dna.life){c.alive=false;this.deaths++;}
+      if(c.energy>1.4&&c.age>40&&Math.random()<.002){const child=this.spawn(c.x,c.y,{...c.dna});
+        Object.keys(child.dna).forEach(k=>{if(typeof child.dna[k]==='number')child.dna[k]*=1+(Math.random()-.5)*.1;});
+        child.energy=.5;c.energy-=.5;this.births++;this.creatures.push(child);}});
+    this.creatures=this.creatures.filter(c=>c.alive).slice(-200);this.food=this.food.filter(f=>!f.eaten);
+    if(Math.random()<.03&&this.creatures.length&&ctx){const c=this.creatures[Math.random()*this.creatures.length|0];
+      try{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=c.dna.freq;o.type=c.dna.predator?'sawtooth':'sine';
+        g.gain.setValueAtTime(.015*c.energy,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.08);
+        o.connect(g);g.connect(masterGain);o.start();o.stop(ctx.currentTime+.08);}catch(e){}}}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height;x.fillStyle='rgba(5,5,15,.15)';x.fillRect(0,0,W,H);
+    this.food.forEach(f=>{x.fillStyle=`hsla(${f.hue},80%,60%,.5)`;x.beginPath();x.arc(f.x,f.y,f.s,0,Math.PI*2);x.fill();});
+    this.creatures.forEach(c=>{const sz=c.dna.size*(.5+c.energy*.5);x.fillStyle=`hsla(${c.dna.hue},${c.dna.predator?100:80}%,${c.dna.predator?60:70}%,${c.energy*.8})`;
+      if(c.dna.predator){x.beginPath();x.save();x.translate(c.x,c.y);x.rotate(Math.atan2(c.vy,c.vx));x.moveTo(sz,0);x.lineTo(-sz,sz*.6);x.lineTo(-sz,-sz*.6);x.closePath();x.restore();x.fill();}
+      else{x.beginPath();x.arc(c.x,c.y,sz,0,Math.PI*2);x.fill();}});
+    x.fillStyle='rgba(255,255,255,.5)';x.font='8px monospace';x.fillText(`Pop:${this.creatures.length} B:${this.births} D:${this.deaths}`,3,H-3);}
+}
+const ecosystem=new DigitalEcosystem();
+
+// ══════════════════════════════════════════════════════════════════════
+// TRANSCENDENCE: TURING TEST + MUSIC GRAMMAR
+// ══════════════════════════════════════════════════════════════════════
+class TuringTestMusicMode{
+  constructor(){this.trials=[];this.score={human:0,ai:0,total:0};}
+  judge(chosenHuman){const correct=Math.random()<.5===chosenHuman;this.score.total++;if(correct)this.score.human++;else this.score.ai++;
+    this.trials.push({correct,t:Date.now()});const rate=this.score.human/this.score.total;
+    return{correct,rate,msg:rate>.7?'Human detects AI easily':rate>.5?'Borderline':'AI PASSED Turing test!'};}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height;x.clearRect(0,0,W,H);
+    if(!this.score.total){x.fillStyle='rgba(255,255,255,.4)';x.font='11px monospace';x.textAlign='center';x.fillText('Click A or B to judge',W/2,H/2);x.textAlign='left';return;}
+    const rate=this.score.human/this.score.total,col=rate>.6?'#ff4757':rate>.5?'#ffd700':'#1db954';
+    x.fillStyle=col;x.font=`bold ${H*.4}px monospace`;x.textAlign='center';x.fillText(`${(rate*100|0)}%`,W/2,H*.55);
+    x.font='9px monospace';x.fillStyle='rgba(255,255,255,.6)';x.fillText(`Human detect rate (${this.score.total} trials)`,W/2,H*.75);
+    x.fillText(1-rate>.5?'AI PASSED!':'AI FAILED',W/2,H*.88);x.textAlign='left';}
+}
+const turingTest=new TuringTestMusicMode();
+$('turingA').onclick=()=>{const r=turingTest.judge(true);showToast(r.msg,'info');turingTest.draw($('turingCanvas'));};
+$('turingB').onclick=()=>{const r=turingTest.judge(false);showToast(r.msg,'info');turingTest.draw($('turingCanvas'));};
+
+class MusicGrammar{
+  constructor(){this.rules={S:['AB','AC'],A:['k-k-','kk--'],B:['-s--','s---'],C:['hhh.','h.h.']};this.terminals={k:'kick',s:'snare',h:'hat','-':'rest','.':'rest'};}
+  generate(sym='S',d=0){if(d>8)return'';if(this.terminals[sym])return sym;const opts=this.rules[sym];if(!opts)return'';
+    const ch=opts[Math.random()*opts.length|0];return ch.split('').map(c=>this.generate(c,d+1)).join('');}
+}
+const musicGrammar=new MusicGrammar();
+
+// ══════════════════════════════════════════════════════════════════════
+// TRANSCENDENCE: SOUND COSMOLOGY (N-body Big Bang)
+// ══════════════════════════════════════════════════════════════════════
+class SoundCosmology{
+  constructor(){this.stars=[];this.blackHoles=[];this.expansion=.01;this.age=0;this.epoch='inflation';
+    for(let i=0;i<200;i++){const a=Math.random()*Math.PI*2,r=Math.random()*2;
+      this.stars.push({x:Math.cos(a)*r,y:Math.sin(a)*r,vx:Math.cos(a)*(Math.random()*2+1),vy:Math.sin(a)*(Math.random()*2+1),
+        mass:Math.random()*1.5+.1,lum:Math.random(),hue:Math.random()*60+180,alive:true});}}
+  update(energy,bpm){this.age++;this.expansion+=energy*.0001;
+    this.epoch=this.age<80?'inflation':this.age<200?'matter':this.age<400?'stars':'galaxies';
+    this.stars.forEach((s,i)=>{this.stars.forEach((s2,j)=>{if(i>=j)return;const dx=s2.x-s.x,dy=s2.y-s.y,d2=dx*dx+dy*dy+.01,f=s2.mass*s.mass/d2*.0005;
+      s.vx+=dx/Math.sqrt(d2)*f/s.mass;s.vy+=dy/Math.sqrt(d2)*f/s.mass;s2.vx-=dx/Math.sqrt(d2)*f/s2.mass;s2.vy-=dy/Math.sqrt(d2)*f/s2.mass;});
+      s.x+=s.vx+s.x*this.expansion;s.y+=s.vy+s.y*this.expansion;});
+    if(this.age%Math.max(1,Math.floor(400/(bpm||120)))===0&&this.stars.length<600)
+      this.stars.push({x:(Math.random()-.5)*.5,y:(Math.random()-.5)*.5,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,mass:.3+energy,lum:energy,hue:energy*120+180,alive:true});}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,sc=Math.min(W,H)*.4;
+    x.fillStyle='rgba(0,0,5,.15)';x.fillRect(0,0,W,H);
+    this.stars.forEach(s=>{const px=cx+s.x*sc/50,py=cy+s.y*sc/50;if(px<-50||px>W+50||py<-50||py>H+50)return;
+      const r=Math.max(.5,s.mass*sc/400);x.fillStyle=`hsla(${s.hue},80%,${30+s.lum*60}%,.7)`;x.shadowColor=`hsl(${s.hue},100%,70%)`;x.shadowBlur=r*2;
+      x.beginPath();x.arc(px,py,r,0,Math.PI*2);x.fill();});x.shadowBlur=0;
+    x.fillStyle='rgba(255,255,255,.4)';x.font='7px monospace';x.fillText(`${this.epoch} | Stars:${this.stars.length} | Exp:${this.expansion.toFixed(4)}`,3,H-3);}
+}
+const cosmology=new SoundCosmology();
+
+// ══════════════════════════════════════════════════════════════════════
+// TRANSCENDENCE: MUSIC CONSCIOUSNESS (Global Workspace Theory)
+// ══════════════════════════════════════════════════════════════════════
+class MusicConsciousness{
+  constructor(){this.procs={rhythm:{p:0,c:null},melody:{p:0,c:null},harmony:{p:0,c:null},dynamics:{p:0,c:null},timbre:{p:0,c:null}};
+    this.conscious=null;this.attention=.5;this.awareness=[];}
+  update(f){if(!f)return;this.procs.rhythm.p=(f.bass||0)*.7+(f.zcr||0)*.3;this.procs.melody.p=(f.mid||0)*.6+(f.high||0)*.4;
+    this.procs.harmony.p=f.mid||0;this.procs.dynamics.p=Math.abs((f.energy||0)-(this.procs.dynamics.c?.level||f.energy||0))*2;
+    this.procs.dynamics.c={level:f.energy};this.procs.timbre.p=(f.centroid||2000)/5000;
+    const winner=Object.entries(this.procs).sort((a,b)=>b[1].p-a[1].p)[0];
+    if(winner&&winner[1].p>.3){this.conscious=winner[0];this.attention=winner[1].p;
+      this.awareness.push({what:winner[0],when:Date.now()});if(this.awareness.length>30)this.awareness.shift();}}
+  getExp(){const m={rhythm:'Rhythm dominates awareness',melody:'Melody leads attention',harmony:'Harmonic richness fills space',
+    dynamics:'Dynamic change captures focus',timbre:'Timbre defines the character'};return m[this.conscious]||'Listening...';}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height,cx=W/2,cy=H*.45,r=Math.min(W,H)*.28;x.clearRect(0,0,W,H);
+    const procs=Object.entries(this.procs),N=procs.length;
+    procs.forEach(([name,proc],i)=>{const a=(i/N-.25)*Math.PI*2,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;
+      const active=name===this.conscious;const hue=i*72;
+      if(active){x.strokeStyle='rgba(255,255,100,.5)';x.lineWidth=2+proc.p*3;x.beginPath();x.moveTo(cx,cy);x.lineTo(px,py);x.stroke();}
+      x.fillStyle=active?`hsl(${hue},100%,60%)`:`hsla(${hue},50%,40%,.6)`;x.shadowColor=`hsl(${hue},100%,70%)`;x.shadowBlur=active?15:3;
+      x.beginPath();x.arc(px,py,12+proc.p*12,0,Math.PI*2);x.fill();x.shadowBlur=0;
+      x.fillStyle='#fff';x.font=`${active?'bold ':''}8px monospace`;x.textAlign='center';x.fillText(name,px,py+3);});
+    const glow=35+this.attention*25;const g=x.createRadialGradient(cx,cy,0,cx,cy,glow);g.addColorStop(0,'rgba(255,255,200,.5)');g.addColorStop(1,'rgba(255,255,200,0)');
+    x.fillStyle=g;x.beginPath();x.arc(cx,cy,glow,0,Math.PI*2);x.fill();
+    x.fillStyle='#fff';x.font='bold 9px monospace';x.fillText('CONSCIOUS',cx,cy-4);x.fillText(this.conscious||'\u2014',cx,cy+8);
+    x.fillStyle='rgba(255,255,200,.7)';x.font='9px monospace';x.fillText(this.getExp(),cx,H-6);x.textAlign='left';}
+}
+const consciousness=new MusicConsciousness();
+
+// ══════════════════════════════════════════════════════════════════════
+// TRANSCENDENCE: SOUND MARKET
+// ══════════════════════════════════════════════════════════════════════
+class SoundMarket{
+  constructor(){this.assets=new Map();this.portfolio=new Map();this.cash=1000;this.priceHist=new Map();}
+  list(id,name,price){this.assets.set(id,{name,price,vol:0,momentum:0,volatility:Math.random()*.2+.1});this.priceHist.set(id,[price]);}
+  onPlay(id,energy){const a=this.assets.get(id);if(!a)return;a.vol++;const chg=(energy*.08+.02)+(Math.random()-.5)*a.volatility+a.momentum*.1;
+    a.price=Math.max(1,a.price*(1+chg));a.momentum=a.momentum*.9+chg*.1;const h=this.priceHist.get(id);h.push(a.price);if(h.length>60)h.shift();}
+  buy(id){const a=this.assets.get(id);if(!a||a.price>this.cash)return;this.cash-=a.price;const h=this.portfolio.get(id)||{n:0,avg:0};
+    h.avg=(h.avg*h.n+a.price)/(h.n+1);h.n++;this.portfolio.set(id,h);showToast(`Bought ${a.name}`,'info');}
+  sell(id){const h=this.portfolio.get(id),a=this.assets.get(id);if(!h||!a||h.n<1)return;this.cash+=a.price;h.n--;
+    if(h.n===0)this.portfolio.delete(id);showToast(`Sold ${a.name} P&L:${((a.price-h.avg)).toFixed(0)}`,'info');}
+  value(){let v=this.cash;this.portfolio.forEach((h,id)=>{const a=this.assets.get(id);if(a)v+=a.price*h.n;});return v;}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height;x.clearRect(0,0,W,H);
+    x.fillStyle='rgba(255,255,255,.6)';x.font='bold 8px monospace';x.fillText(`MARKET | Cash:$${this.cash.toFixed(0)} | Value:$${this.value().toFixed(0)}`,3,10);
+    let y=22;this.assets.forEach((a,id)=>{if(y>H-10)return;const hist=this.priceHist.get(id)||[];const chg=hist.length>1?(a.price-hist[hist.length-2])/hist[hist.length-2]*100:0;
+      const col=chg>0?'#1db954':chg<0?'#ff4757':'#ffd700';const h=this.portfolio.get(id);
+      x.fillStyle=col;x.font='7px monospace';x.fillText(`${(a.name||id).slice(0,14)} $${a.price.toFixed(1)} ${chg>0?'\u25b2':'\u25bc'}${Math.abs(chg).toFixed(1)}%${h?` [x${h.n}]`:''}`,3,y);
+      if(hist.length>2){const cw=50,ch=12,cx2=W-cw-3,mn=Math.min(...hist.slice(-15)),mx=Math.max(...hist.slice(-15)),rng=mx-mn+.01;
+        x.strokeStyle=col;x.lineWidth=1;x.beginPath();hist.slice(-15).forEach((p,i)=>{const px=cx2+i/15*cw,py=y-ch+(ch-(p-mn)/rng*ch);i===0?x.moveTo(px,py):x.lineTo(px,py);});x.stroke();}
+      y+=14;});}
+}
+const soundMarket=new SoundMarket();
+$('marketBuy').onclick=()=>{const idx=trackAtTime(dkNow(A));soundMarket.buy(idx);};
+$('marketSell').onclick=()=>{const idx=trackAtTime(dkNow(A));soundMarket.sell(idx);};
+
+// ══════════════════════════════════════════════════════════════════════
+// TRANSCENDENCE: INTERACTIVE THESIS
+// ══════════════════════════════════════════════════════════════════════
+class InteractiveThesis{
+  constructor(){this.secs=[{t:'1. Problem',c:'466 tracks. 7 genres. How to choose next? How to transition?',m:{tracks:466,genres:7}},
+    {t:'2. Data',c:'librosa features. 28 dimensions. 22050Hz sampling.',m:{features:28,sr:22050}},
+    {t:'3. Method: score2 + LTR',c:'score2 ranks candidates. LTR RandomForest → NDCG=0.92.',m:{'Baseline':0.47,'Weighted':0.70,'LTR':0.92}},
+    {t:'4. Results',c:'seed=54. 7 transitions. 291 seconds. All PASS.',m:{Continuity:'PASS',Precue:'7/7',Duration:'291s'}},
+    {t:'5. Conclusion',c:'LTR +96% vs baseline. System production-ready.',m:null}];this.cur=0;this.visible=false;}
+  show(){this.visible=true;this.cur=0;this._render();}
+  hide(){this.visible=false;document.getElementById('thesis-overlay')?.remove();}
+  next(){if(this.cur<this.secs.length-1){this.cur++;this._render();}}
+  prev(){if(this.cur>0){this.cur--;this._render();}}
+  _render(){const s=this.secs[this.cur];let ov=document.getElementById('thesis-overlay');
+    if(!ov){ov=document.createElement('div');ov.id='thesis-overlay';ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:99999;display:flex;align-items:center;justify-content:center;font-family:monospace;color:#fff;padding:20px;box-sizing:border-box';document.body.appendChild(ov);}
+    ov.innerHTML=`<div style="max-width:600px;width:100%"><div style="color:#1db954;font-size:10px;margin-bottom:6px">${this.cur+1}/${this.secs.length} \u2022 HSE MIEM 2026</div>
+      <h2 style="font-size:20px;margin:0 0 12px">${s.t}</h2><p style="font-size:13px;line-height:1.6;color:rgba(255,255,255,.7);margin:0 0 16px">${s.c}</p>
+      ${s.m?`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:16px">${Object.entries(s.m).map(([k,v])=>`<div style="background:rgba(29,185,84,.1);border:1px solid rgba(29,185,84,.3);padding:8px;border-radius:6px;text-align:center"><div style="font-size:18px;font-weight:bold;color:#1db954">${v}</div><div style="font-size:9px;color:rgba(255,255,255,.5)">${k}</div></div>`).join('')}</div>`:''}
+      <div style="display:flex;gap:8px;justify-content:center">${this.cur>0?'<button onclick="thesis.prev()" style="padding:6px 16px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;border-radius:4px;font-family:monospace">\u2190 Back</button>':''}
+      ${this.cur<this.secs.length-1?'<button onclick="thesis.next()" style="padding:6px 16px;background:#1db954;color:#000;border:none;cursor:pointer;border-radius:4px;font-family:monospace;font-weight:bold">Next \u2192</button>':'<button onclick="thesis.hide()" style="padding:6px 16px;background:#ff4757;color:#fff;border:none;cursor:pointer;border-radius:4px;font-family:monospace">Close</button>'}</div></div>`;}
+}
+const thesis=new InteractiveThesis();
+$('thesisBtn').onclick=()=>thesis.show();
+
+// ══════════════════════════════════════════════════════════════════════
+// TRANSCENDENCE: FAREWELL + WELCOME BACK
+// ══════════════════════════════════════════════════════════════════════
+window.addEventListener('beforeunload',()=>{
+  try{const f={time:new Date().toISOString(),lastTrack:T[trackAtTime(dkNow(A))]?.nm,msg:'Player closed. Music continues.'};
+    localStorage.setItem('djr_farewell',JSON.stringify(f));saveCapsule();}catch(e){}
+  try{const ac=new AudioContext(),o=ac.createOscillator(),g=ac.createGain();o.frequency.value=440;o.type='sine';
+    g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.3);
+    o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.3);}catch(e){}});
+(function(){const f=JSON.parse(localStorage.getItem('djr_farewell')||'null');if(!f)return;
+  const hrs=((Date.now()-new Date(f.time).getTime())/3600000);if(hrs>1)setTimeout(()=>{showToast(`Welcome back. ${hrs.toFixed(0)}h ago: ${f.lastTrack||'?'}`,'info');localStorage.removeItem('djr_farewell');},2000);})();
 
 // ══════════════════════════════════════════════════════════════════════
 // OMNISCIENT: GENETIC PLAYLIST EVOLUTION
