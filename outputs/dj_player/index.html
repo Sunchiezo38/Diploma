@@ -191,6 +191,46 @@ header .reload-btn:hover{background:var(--s4);color:var(--t1)}
 
 /* ═══════════════════════ SCROLLBAR FIX ═══════════════════════ */
 input[type=range]{-webkit-appearance:auto;appearance:auto}
+
+/* ═══════════════════════ BOTTOM TABS ═══════════════════════ */
+.bottom-tabs{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex-shrink:0}
+.bottom-tabs::-webkit-scrollbar{display:none}
+.btab{padding:5px 12px;border-radius:6px;background:var(--s2);color:var(--t3);font-size:.65rem;cursor:pointer;white-space:nowrap;transition:.15s;border:1px solid transparent;font-family:inherit}
+.btab:hover{background:var(--s3);color:var(--t2)}
+.btab.on{background:rgba(29,185,84,.1);border-color:rgba(29,185,84,.25);color:var(--green)}
+.bpanel{display:none}.bpanel.on{display:block;animation:fadeIn .25s ease}
+
+/* ═══════════════════════ ML ANALYSIS ═══════════════════════ */
+.ana-section h3{font-size:.65rem;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin:10px 0 6px}
+.ana-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.ana-card{background:var(--s2);border-radius:var(--r);padding:8px 10px}
+.ana-card h4{font-size:.55rem;color:var(--t4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.ana-card .av{font-size:1rem;color:var(--t1);font-weight:600;font-variant-numeric:tabular-nums}
+.ana-card .as{font-size:.55rem;color:var(--t3);margin-top:1px}
+.genre-bars{display:flex;flex-direction:column;gap:3px}
+.genre-bar{display:flex;align-items:center;gap:6px;font-size:.65rem}
+.genre-bar .gn{width:55px;color:var(--t2);text-align:right;font-weight:500}
+.genre-bar .gf{flex:1;height:6px;background:var(--s3);border-radius:3px;overflow:hidden}
+.genre-bar .gf i{display:block;height:100%;border-radius:3px;transition:width .6s ease}
+.genre-bar .gp{width:30px;color:var(--green);font-variant-numeric:tabular-nums;text-align:right}
+.mood-tags{display:flex;gap:5px;flex-wrap:wrap}
+.mood-tag{padding:3px 10px;border-radius:10px;font-size:.65rem;font-weight:600;border:1px solid}
+.mood-tag.energetic{color:#ff9800;border-color:rgba(255,152,0,.3);background:rgba(255,152,0,.08)}
+.mood-tag.calm{color:#00bcd4;border-color:rgba(0,188,212,.3);background:rgba(0,188,212,.08)}
+.mood-tag.melancholic{color:#9c27b0;border-color:rgba(156,39,176,.3);background:rgba(156,39,176,.08)}
+.mood-tag.bright{color:#ffeb3b;border-color:rgba(255,235,59,.3);background:rgba(255,235,59,.08)}
+.mood-tag.aggressive{color:#f44336;border-color:rgba(244,67,54,.3);background:rgba(244,67,54,.08)}
+.mood-tag.dark{color:#607d8b;border-color:rgba(96,125,139,.3);background:rgba(96,125,139,.08)}
+.mfcc-row{display:flex;gap:2px;align-items:flex-end;height:40px;padding:4px;background:var(--s2);border-radius:var(--r)}
+.mfcc-bar{flex:1;border-radius:2px 2px 0 0;min-width:4px;transition:height .4s ease}
+.chroma-row{display:flex;gap:1px;height:28px;padding:4px;background:var(--s2);border-radius:var(--r)}
+.chroma-bar{flex:1;border-radius:2px;position:relative;display:flex;align-items:flex-end;justify-content:center}
+.chroma-bar span{font-size:.45rem;color:rgba(255,255,255,.5);position:absolute;bottom:1px}
+.per-track-table{width:100%;border-collapse:collapse;font-size:.6rem;margin-top:6px}
+.per-track-table th,.per-track-table td{padding:3px 6px;text-align:left;border-bottom:1px solid rgba(255,255,255,.03)}
+.per-track-table th{color:var(--t4);font-weight:600;text-transform:uppercase;font-size:.5rem;letter-spacing:.5px}
+.per-track-table td{color:var(--t2);font-variant-numeric:tabular-nums}
+.per-track-table tr:hover{background:rgba(255,255,255,.02)}
 </style>
 </head>
 <body>
@@ -329,14 +369,53 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
         <div class="mixer-master"><label>Master</label><input type="range" id="masterVol" min="0" max="1" step=".01" value=".9"><span class="mv" id="mvVal">90%</span></div>
       </div>
 
-      <!-- AI DJ GRAPH -->
-      <div class="ai-graph">
-        <div class="ai-graph-head">
-          <h3>&#129302; AI DJ Analysis</h3>
-          <span class="ai-tip" id="aiTip">Load audio to activate</span>
-        </div>
-        <canvas class="ai-canvas" id="aiCanvas"></canvas>
+      <!-- BOTTOM TABS -->
+      <div class="bottom-tabs" id="btabs">
+        <div class="btab on" data-bp="ai">AI Graph</div>
+        <div class="btab" data-bp="analysis">ML Analysis</div>
+        <div class="btab" data-bp="playlist">Playlist</div>
+        <div class="btab" data-bp="fx">Auto DJ</div>
+        <div class="btab" data-bp="stats">Stats</div>
+        <div class="btab" data-bp="studio">Studio</div>
       </div>
+
+      <!-- AI GRAPH -->
+      <div class="bpanel on" id="bp-ai">
+        <div class="ai-graph">
+          <div class="ai-graph-head">
+            <h3>&#129302; AI DJ Analysis</h3>
+            <span class="ai-tip" id="aiTip">Load audio to activate</span>
+          </div>
+          <canvas class="ai-canvas" id="aiCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- ML ANALYSIS -->
+      <div class="bpanel" id="bp-analysis">
+        <div class="ana-section">
+          <h3>Global Audio Features</h3>
+          <div class="ana-grid" id="anaGrid"></div>
+          <h3>Genre Classification (kNN)</h3>
+          <div class="genre-bars" id="genreBars"></div>
+          <h3>Mood Detection</h3>
+          <div class="mood-tags" id="moodTags"></div>
+          <div style="display:flex;gap:10px;margin-top:6px">
+            <div style="flex:1"><h3>MFCC (13 coefficients)</h3><div class="mfcc-row" id="mfccRow"></div></div>
+            <div style="flex:1"><h3>Chroma (12 pitch classes)</h3><div class="chroma-row" id="chromaRow"></div></div>
+          </div>
+          <h3>Per-Track Analysis</h3>
+          <table class="per-track-table" id="perTrackTable"><thead><tr><th>#</th><th>Track</th><th>RMS</th><th>ZCR</th><th>Centroid</th><th>BPM</th><th>Genre</th><th>Mood</th></tr></thead><tbody id="ptBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- PLAYLIST (block 2) -->
+      <div class="bpanel" id="bp-playlist"><div class="ana-section" id="playlistPanel"><h3>Smart Playlist Builder</h3><p style="color:var(--t4);font-size:.7rem">Coming in Block 2...</p></div></div>
+      <!-- AUTO DJ (block 3) -->
+      <div class="bpanel" id="bp-fx"><div class="ana-section" id="autoDJPanel"><h3>Auto DJ Transitions</h3><p style="color:var(--t4);font-size:.7rem">Coming in Block 3...</p></div></div>
+      <!-- STATS (block 4) -->
+      <div class="bpanel" id="bp-stats"><div class="ana-section" id="statsPanel"><h3>Statistics</h3><p style="color:var(--t4);font-size:.7rem">Coming in Block 4...</p></div></div>
+      <!-- STUDIO (block 5) -->
+      <div class="bpanel" id="bp-studio"><div class="ana-section" id="studioPanel"><h3>FL Studio</h3><p style="color:var(--t4);font-size:.7rem">Coming in Block 5...</p></div></div>
     </div>
   </div>
 </div>
@@ -479,6 +558,8 @@ async function loadFile(f){
   // Show app
   $('drop-screen').classList.add('hidden');$('app').classList.add('on');
   resizeAll();animate();
+  // Run ML analysis (async to not block UI)
+  setTimeout(runAnalysis,100);
 }
 
 // ══════════════════════════════════════════════════════════════════════
@@ -838,6 +919,221 @@ A=mkDeck('a');B=mkDeck('b');
 buildHC(A,'hcA');buildHC(B,'hcB');
 bindEQ(A,'A');bindEQ(B,'B');
 bindSpeed(A,'A');bindSpeed(B,'B');
+
+// ══════════════════════════════════════════════════════════════════════
+// BOTTOM TAB SWITCHING
+// ══════════════════════════════════════════════════════════════════════
+document.querySelectorAll('.btab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.btab').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.bpanel').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');$('bp-'+t.dataset.bp).classList.add('on');
+    resizeAll();
+  };
+});
+
+// ══════════════════════════════════════════════════════════════════════
+// BLOCK 1: ML AUDIO ANALYSIS
+// ══════════════════════════════════════════════════════════════════════
+
+// --- FFT (Cooley-Tukey radix-2) ---
+function fftInPlace(re,im){
+  const N=re.length;
+  for(let i=1,j=0;i<N;i++){let bit=N>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;
+    if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]];}}
+  for(let len=2;len<=N;len<<=1){const half=len>>1,a=-2*Math.PI/len,wR=Math.cos(a),wI=Math.sin(a);
+    for(let i=0;i<N;i+=len){let cR=1,cI=0;
+      for(let j=0;j<half;j++){const tR=cR*re[i+j+half]-cI*im[i+j+half],tI=cR*im[i+j+half]+cI*re[i+j+half];
+        re[i+j+half]=re[i+j]-tR;im[i+j+half]=im[i+j]-tI;re[i+j]+=tR;im[i+j]+=tI;
+        const nR=cR*wR-cI*wI;cI=cR*wI+cI*wR;cR=nR;}}}
+}
+
+// --- Mel filterbank ---
+function hzToMel(f){return 2595*Math.log10(1+f/700);}
+function melToHz(m){return 700*(Math.pow(10,m/2595)-1);}
+function buildMelFB(nFilters,fftSize,sr){
+  const nBins=fftSize/2+1,loMel=hzToMel(20),hiMel=hzToMel(sr/2);
+  const mels=[];for(let i=0;i<=nFilters+1;i++)mels.push(loMel+i*(hiMel-loMel)/(nFilters+1));
+  const bins=mels.map(m=>Math.round(melToHz(m)*fftSize/sr));
+  const fb=[];
+  for(let i=0;i<nFilters;i++){
+    const f=new Float32Array(nBins);
+    for(let j=bins[i];j<bins[i+1];j++)f[j]=(j-bins[i])/(bins[i+1]-bins[i]);
+    for(let j=bins[i+1];j<bins[i+2]&&j<nBins;j++)f[j]=(bins[i+2]-j)/(bins[i+2]-bins[i+1]);
+    fb.push(f);
+  }
+  return fb;
+}
+
+// --- DCT-II (for MFCC) ---
+function dctII(input,nOut){
+  const N=input.length,out=new Float32Array(nOut);
+  for(let k=0;k<nOut;k++){let s=0;for(let n=0;n<N;n++)s+=input[n]*Math.cos(Math.PI*k*(n+.5)/N);out[k]=s;}
+  return out;
+}
+
+// --- Feature extraction for a segment ---
+function analyzeSegment(buffer,startSec,endSec){
+  const sr=buffer.sampleRate,ch=buffer.getChannelData(0);
+  const s=Math.max(0,Math.floor(startSec*sr)),e=Math.min(Math.floor(endSec*sr),ch.length);
+  const samples=ch.slice(s,e),N=samples.length;
+  if(N<2048)return null;
+
+  // RMS
+  let rmsS=0;for(let i=0;i<N;i++)rmsS+=samples[i]*samples[i];
+  const rms=Math.sqrt(rmsS/N);
+
+  // ZCR
+  let zcr=0;for(let i=1;i<N;i++)if((samples[i]>=0)!==(samples[i-1]>=0))zcr++;
+  zcr/=N;
+
+  // FFT frames
+  const fftSize=2048,hop=1024,nFrames=Math.min(Math.floor((N-fftSize)/hop)+1,80);
+  let centroidAcc=0;
+  const melFB=buildMelFB(26,fftSize,sr);
+  const mfccAcc=new Float32Array(13);
+  const chromaAcc=new Float32Array(12);
+  let powerSpecAcc=new Float32Array(fftSize/2+1);
+
+  for(let f=0;f<nFrames;f++){
+    const off=f*hop;
+    const re=new Float32Array(fftSize),im=new Float32Array(fftSize);
+    for(let i=0;i<fftSize;i++){re[i]=(off+i<N?samples[off+i]:0)*(0.5-0.5*Math.cos(2*Math.PI*i/(fftSize-1)));}
+    fftInPlace(re,im);
+    // Power spectrum
+    const ps=new Float32Array(fftSize/2+1);
+    for(let k=0;k<=fftSize/2;k++)ps[k]=re[k]*re[k]+im[k]*im[k];
+    for(let k=0;k<ps.length;k++)powerSpecAcc[k]+=ps[k];
+    // Spectral centroid
+    let wS=0,mS=0;for(let k=1;k<=fftSize/2;k++){const m=Math.sqrt(ps[k]),freq=k*sr/fftSize;wS+=freq*m;mS+=m;}
+    centroidAcc+=mS>0?wS/mS:0;
+    // Mel filterbank energies → MFCC
+    const melE=new Float32Array(26);
+    for(let i=0;i<26;i++){let s2=0;for(let k=0;k<ps.length;k++)s2+=melFB[i][k]*ps[k];melE[i]=Math.log(Math.max(s2,1e-10));}
+    const mfcc=dctII(melE,13);
+    for(let i=0;i<13;i++)mfccAcc[i]+=mfcc[i];
+    // Chroma
+    for(let k=1;k<=fftSize/2;k++){const freq=k*sr/fftSize;if(freq<20||freq>5000)continue;
+      const note=Math.round(12*Math.log2(freq/440)+69);const pc=((note%12)+12)%12;
+      chromaAcc[pc]+=Math.sqrt(ps[k]);}
+  }
+
+  const centroid=nFrames>0?centroidAcc/nFrames:0;
+  for(let i=0;i<13;i++)mfccAcc[i]/=Math.max(nFrames,1);
+  const chromaMax=Math.max(...chromaAcc)||1;
+  const chromaNorm=Array.from(chromaAcc).map(v=>v/chromaMax);
+
+  // Tempo via autocorrelation of onset envelope
+  const envSize=Math.floor(N/hop);
+  const env=new Float32Array(envSize);
+  for(let i=0;i<envSize;i++){const o2=i*hop;let s2=0;for(let j=0;j<hop&&o2+j<N;j++)s2+=samples[o2+j]*samples[o2+j];env[i]=Math.sqrt(s2/hop);}
+  // Onset = positive diff
+  const onset=new Float32Array(envSize);
+  for(let i=1;i<envSize;i++)onset[i]=Math.max(0,env[i]-env[i-1]);
+  // Autocorrelation for BPM 60-200
+  const minLag=Math.floor(60*sr/(200*hop)),maxLag=Math.floor(60*sr/(60*hop));
+  let bestLag=minLag,bestCorr=-1;
+  for(let lag=minLag;lag<=Math.min(maxLag,envSize-1);lag++){
+    let corr=0;for(let i=0;i<envSize-lag;i++)corr+=onset[i]*onset[i+lag];
+    if(corr>bestCorr){bestCorr=corr;bestLag=lag;}}
+  const detectedBPM=bestLag>0?60*sr/(bestLag*hop):120;
+
+  return{rms,zcr,centroid,mfcc:Array.from(mfccAcc),chroma:chromaNorm,bpm:Math.round(detectedBPM),
+    powerSpec:Array.from(powerSpecAcc).map(v=>v/Math.max(nFrames,1))};
+}
+
+// --- Genre classifier (kNN, k=3) ---
+const GENRE_DB={
+  "hip-hop":{c:2000,z:.05,b:90},"trap":{c:3000,z:.08,b:140},"house":{c:4000,z:.12,b:128},
+  "techno":{c:5000,z:.15,b:135},"drum-bass":{c:4500,z:.18,b:174},"ambient":{c:1500,z:.02,b:80},
+  "pop":{c:3500,z:.10,b:120},"r&b":{c:2500,z:.06,b:95},"phonk":{c:2800,z:.09,b:140},"chill":{c:2000,z:.04,b:85}
+};
+const GENRE_RANGES={c:[0,6000],z:[0,.25],b:[60,200]};
+function norm(v,key){const r=GENRE_RANGES[key];return(v-r[0])/(r[1]-r[0]);}
+
+function classifyGenre(centroid,zcr,bpm){
+  const dists=[];
+  for(const[name,ref]of Object.entries(GENRE_DB)){
+    const d=Math.sqrt(Math.pow(norm(centroid,'c')-norm(ref.c,'c'),2)+Math.pow(norm(zcr,'z')-norm(ref.z,'z'),2)+Math.pow(norm(bpm,'b')-norm(ref.b,'b'),2));
+    dists.push({name,d});
+  }
+  dists.sort((a,b)=>a.d-b.d);
+  // Convert top-3 distances to probabilities (inverse distance weighting)
+  const top3=dists.slice(0,3);const invSum=top3.reduce((s,x)=>s+1/(x.d+.001),0);
+  return top3.map(x=>({name:x.name,pct:Math.round(100/(x.d+.001)/invSum)}));
+}
+
+// --- Mood detector ---
+function detectMood(rms,bpm,centroid){
+  const moods=[];
+  if(rms>.07&&bpm>120)moods.push('energetic');
+  if(rms>.05&&bpm<100)moods.push('melancholic');
+  if(rms<.03)moods.push('calm');
+  if(centroid>4000)moods.push('bright');
+  if(bpm>130&&rms>.06)moods.push('aggressive');
+  if(centroid<2000&&rms<.05)moods.push('dark');
+  if(!moods.length)moods.push(rms>.04?'neutral':'calm');
+  return moods;
+}
+
+// --- Run full analysis & render UI ---
+let analysisResults=[];
+function runAnalysis(){
+  if(!audioBuf)return;
+  analysisResults=[];
+  // Per-track analysis
+  T.forEach(tr=>{
+    const res=analyzeSegment(audioBuf,tr.t,tr.t+tr.dur);
+    if(res){
+      res.genres=classifyGenre(res.centroid,res.zcr,res.bpm);
+      res.moods=detectMood(res.rms,res.bpm,res.centroid);
+    }
+    analysisResults.push(res);
+  });
+  // Global analysis (full mix)
+  const globalRes=analyzeSegment(audioBuf,0,audioBuf.duration);
+  if(globalRes){
+    globalRes.genres=classifyGenre(globalRes.centroid,globalRes.zcr,globalRes.bpm);
+    globalRes.moods=detectMood(globalRes.rms,globalRes.bpm,globalRes.centroid);
+  }
+  renderAnalysis(globalRes);
+}
+
+function renderAnalysis(g){
+  if(!g)return;
+  // Feature cards
+  $('anaGrid').innerHTML=[
+    {t:'RMS Energy',v:g.rms.toFixed(4),s:'amplitude'},
+    {t:'Zero Cross Rate',v:g.zcr.toFixed(4),s:'per sample'},
+    {t:'Spectral Centroid',v:Math.round(g.centroid)+' Hz',s:'brightness'},
+    {t:'Detected BPM',v:g.bpm,s:'autocorrelation'},
+  ].map(c=>`<div class="ana-card"><h4>${c.t}</h4><div class="av">${c.v}</div><div class="as">${c.s}</div></div>`).join('');
+  // Genre bars
+  const gColors={'hip-hop':'#e91e63','trap':'#f44336','house':'#ff9800','techno':'#ffeb3b',
+    'drum-bass':'#4caf50','ambient':'#00bcd4','pop':'#2196f3','r&b':'#9c27b0','phonk':'#ff5722','chill':'#1db954'};
+  $('genreBars').innerHTML=g.genres.map(x=>
+    `<div class="genre-bar"><span class="gn">${x.name}</span><div class="gf"><i style="width:${x.pct}%;background:${gColors[x.name]||'var(--green)'}"></i></div><span class="gp">${x.pct}%</span></div>`
+  ).join('');
+  // Mood
+  $('moodTags').innerHTML=g.moods.map(m=>`<span class="mood-tag ${m}">${m}</span>`).join('');
+  // MFCC bars
+  const mfccMax=Math.max(...g.mfcc.map(Math.abs))||1;
+  $('mfccRow').innerHTML=g.mfcc.map((v,i)=>{
+    const h=Math.abs(v)/mfccMax*100;const c=v>=0?'var(--green)':'var(--pink)';
+    return`<div class="mfcc-bar" style="height:${Math.max(h,4)}%;background:${c}" title="MFCC[${i}]=${v.toFixed(1)}"></div>`;
+  }).join('');
+  // Chroma
+  const noteNames=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+  $('chromaRow').innerHTML=g.chroma.map((v,i)=>{
+    const h=v*100;const hue=i*30;
+    return`<div class="chroma-bar" style="background:hsla(${hue},60%,40%,${.2+v*.6})"><span>${noteNames[i]}</span></div>`;
+  }).join('');
+  // Per-track table
+  $('ptBody').innerHTML=analysisResults.map((r,i)=>{
+    if(!r)return'';const tr=T[i];
+    return`<tr><td>${tr.n}</td><td>${tr.nm}</td><td>${r.rms.toFixed(3)}</td><td>${r.zcr.toFixed(4)}</td><td>${Math.round(r.centroid)}</td><td>${r.bpm}</td><td>${r.genres[0]?.name||'-'}</td><td>${r.moods[0]||'-'}</td></tr>`;
+  }).join('');
+}
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
