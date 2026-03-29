@@ -568,6 +568,33 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 .cap-poem{margin-top:12px;font-size:.7rem;color:var(--t2);line-height:1.8;font-style:italic;opacity:.7}
 .cap-poem b{color:var(--green);font-style:normal}
 .cap-final{margin-top:16px;font-size:.55rem;color:var(--t4);letter-spacing:2px;text-transform:uppercase}
+
+/* ═══════════════════════ FINAL FACETS ═══════════════════════ */
+:root{--color-beat:hsl(220,60%,50%);--color-energy:hsl(145,60%,30%);--color-mood:hsl(280,50%,50%)}
+.sound-dot{position:fixed;top:4px;right:60px;width:4px;height:4px;border-radius:50%;background:var(--green);opacity:0;transition:opacity .15s;z-index:30}
+.sound-dot.flash{opacity:1}
+.palace-canvas{width:100%;height:160px;display:block;background:var(--s1);border-radius:var(--r)}
+.letter-area{background:var(--s2);border-radius:var(--r);padding:8px;margin-top:6px}
+.letter-area textarea{width:100%;height:45px;background:var(--s1);border:1px solid rgba(255,255,255,.05);border-radius:var(--r);color:var(--t2);font-size:.6rem;padding:6px;resize:none;font-family:inherit;outline:none}
+.letter-area textarea:focus{border-color:rgba(29,185,84,.3)}
+.letter-quote{font-size:.55rem;color:var(--t3);font-style:italic;padding:3px 6px;background:var(--s1);border-radius:4px;border-left:2px solid var(--green);margin-top:4px}
+.med-wrap{text-align:center;padding:12px}
+.med-circle{width:90px;height:90px;border-radius:50%;border:2px solid var(--green);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--green);transition:transform 4s ease-in-out,box-shadow 4s}
+.med-circle.inhale{transform:scale(1.5);box-shadow:0 0 30px rgba(29,185,84,.2)}
+.med-circle.exhale{transform:scale(1);box-shadow:none}
+.med-text{font-size:.6rem;color:var(--t3);min-height:16px;transition:opacity 1s}
+.legacy-screen{position:fixed;inset:0;z-index:300;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;opacity:0;transition:opacity 2s;pointer-events:none}
+.legacy-screen.show{opacity:1;pointer-events:auto}
+.legacy-screen p{color:rgba(255,255,255,.35);font-size:.8rem;text-align:center;line-height:1.8;max-width:380px}
+.legacy-screen .welcome{color:var(--green);font-size:.85rem;margin-top:12px;cursor:pointer;text-decoration:underline}
+.export-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:3px;margin-bottom:6px}
+.export-fmt{padding:4px 8px;border-radius:var(--r);border:1px solid rgba(255,255,255,.04);background:var(--s2);color:var(--t3);font-size:.55rem;cursor:pointer;font-family:inherit;transition:.15s}
+.export-fmt:hover{background:var(--s3);color:var(--t2)}
+.export-fmt b{display:block;color:var(--t2);margin-bottom:1px}
+.api-endpoint{background:var(--s2);border-radius:var(--r);padding:5px 8px;margin-bottom:3px;font-family:monospace;font-size:.5rem}
+.api-endpoint .method{color:var(--green);font-weight:700}
+.api-endpoint .path{color:var(--t2)}
+.api-endpoint .desc{color:var(--t4)}
 </style>
 </head>
 <body>
@@ -745,6 +772,10 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
         <div class="btab" data-bp="culture">Culture</div>
         <div class="btab" data-bp="poem">Poetry</div>
         <div class="btab" data-bp="capsule">Time Capsule</div>
+        <div class="btab" data-bp="palace">Memory</div>
+        <div class="btab" data-bp="meditate">Meditate</div>
+        <div class="btab" data-bp="exports">Export</div>
+        <div class="btab" data-bp="api">API</div>
       </div>
 
       <!-- AI GRAPH -->
@@ -1087,6 +1118,57 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
     </div>
   </div>
 </div>
+
+      <!-- MEMORY PALACE -->
+      <div class="bpanel" id="bp-palace">
+        <div class="ana-section">
+          <h3>Memory Palace</h3>
+          <canvas class="palace-canvas" id="palaceCanvas"></canvas>
+          <h3 style="margin-top:8px">Letter to This Track</h3>
+          <div class="letter-area">
+            <textarea id="letterText" placeholder="What does this track mean to you?"></textarea>
+            <button class="booth-btn" id="letterSave" style="margin-top:4px;width:100%">Save Letter</button>
+            <div id="letterQuote"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEDITATION -->
+      <div class="bpanel" id="bp-meditate">
+        <div class="ana-section">
+          <h3>Music Meditation</h3>
+          <div class="med-wrap">
+            <div class="med-circle" id="medCircle">breathe</div>
+            <div class="med-text" id="medText">Press Start to begin 4-7-8 breathing</div>
+            <button class="booth-btn" id="medStart" style="margin-top:8px">Start</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPORT FORMATS -->
+      <div class="bpanel" id="bp-exports">
+        <div class="ana-section">
+          <h3>Export Playlist To</h3>
+          <div class="export-grid" id="exportGrid"></div>
+          <h3>Import From</h3>
+          <div class="export-grid" id="importGrid"></div>
+        </div>
+      </div>
+
+      <!-- API EXPLORER -->
+      <div class="bpanel" id="bp-api">
+        <div class="ana-section">
+          <h3>Open API Explorer</h3>
+          <div id="apiEndpoints"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGACY SCREEN -->
+<div class="legacy-screen" id="legacyScreen"></div>
+<div class="sound-dot" id="soundDot"></div>
 
 <!-- OVERLAYS -->
 <div class="silence-msg" id="silenceMsg">silence is also music...</div>
@@ -1576,7 +1658,8 @@ function animate(){
   const trIdxA=trackAtTime(nowA),trIdxB=trackAtTime(nowB);
   $('dkA-bpm').textContent=Math.round(T[trIdxA].bpm*A.speed);
   $('dkB-bpm').textContent=Math.round(T[trIdxB].bpm*B.speed);
-  if(A.trIdx!==trIdxA){A.trIdx=trIdxA;updateDeckUI(A);}
+  if(A.trIdx!==trIdxA){A.trIdx=trIdxA;updateDeckUI(A);
+    const pc=+(localStorage.getItem('dj_plays_'+trIdxA)||'0');localStorage.setItem('dj_plays_'+trIdxA,(pc+1).toString());haptic([5]);}
   if(B.trIdx!==trIdxB){B.trIdx=trIdxB;updateDeckUI(B);}
   // Waveforms
   drawScrolling('wsA',A,'green');drawScrolling('wsB',B,'pink');
@@ -1587,7 +1670,7 @@ function animate(){
   // All visualizations (throttled by quality level)
   const tick=performance.now();
   if(tick%Math.round(3/qualityLevel)<1.5){drawAIGraph();drawAutoTimeline();updateNowPlaying();drawPianoRoll();updateFLVU();drawAutomation();drawBooth();updateStemVU();drawDAWTimeline();gamTick();trackSession();renderNeural();updateLUFS();drawCircleOfFifths();detectChords();updateSynesthesia();updateDebug();renderPsychoacoustics();renderEmotion();renderPhysics();renderPoem();}
-  if(tick%60<2){checkGenreToast();renderCulture();}
+  if(tick%60<2){checkGenreToast();renderCulture();updateSemanticColors();drawPalace();showLetter(trackAtTime(dkNow(A)));}
   // Library highlight
   document.querySelectorAll('.lt').forEach((el,i)=>{
     el.style.background=i===trIdxA?'rgba(29,185,84,.08)':i===trIdxB?'rgba(233,30,99,.08)':'';
@@ -3630,14 +3713,224 @@ function saveCapsule(){
 }
 window.addEventListener('beforeunload',saveCapsule);
 
-// This player was built as part of
-// a diploma project at HSE MIEM, 2026
-// by Konovalov A.A.
-// Every transition tells a story.
-// Every beat is a decision.
-// This is DJ Route.
+// ══════════════════════════════════════════════════════════════════════
+// UI SOUNDS (synthesized, 5% volume)
+// ══════════════════════════════════════════════════════════════════════
+let uiSoundsOn=true;
+function uiSound(type){
+  if(!uiSoundsOn||!ctx)return;
+  const g=ctx.createGain();g.gain.value=.03;g.connect(ctx.destination);
+  const o=ctx.createOscillator();o.connect(g);
+  if(type==='click'){o.frequency.value=800;o.start();g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.02);o.stop(ctx.currentTime+.03);}
+  else if(type==='on'){o.frequency.setValueAtTime(440,ctx.currentTime);o.frequency.linearRampToValueAtTime(880,ctx.currentTime+.05);o.start();o.stop(ctx.currentTime+.06);}
+  else if(type==='off'){o.frequency.setValueAtTime(880,ctx.currentTime);o.frequency.linearRampToValueAtTime(440,ctx.currentTime+.05);o.start();o.stop(ctx.currentTime+.06);}
+  else if(type==='success'){[523,659,784].forEach((f,i)=>{const o2=ctx.createOscillator(),g2=ctx.createGain();g2.gain.value=.02;o2.frequency.value=f;o2.connect(g2);g2.connect(ctx.destination);o2.start(ctx.currentTime+i*.07);o2.stop(ctx.currentTime+.2+i*.07);});}
+  else if(type==='error'){o.type='sawtooth';o.frequency.value=150;o.start();g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.3);o.stop(ctx.currentTime+.35);}
+  else if(type==='notify'){o.frequency.value=1047;o.start();g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.08);o.stop(ctx.currentTime+.1);}
+  else if(type==='levelup'){[523,659,784,1047].forEach((f,i)=>{const o2=ctx.createOscillator(),g2=ctx.createGain();g2.gain.value=.025;o2.frequency.value=f;o2.connect(g2);g2.connect(ctx.destination);o2.start(ctx.currentTime+i*.1);o2.stop(ctx.currentTime+.15+i*.1);});}
+  $('soundDot').classList.add('flash');setTimeout(()=>$('soundDot').classList.remove('flash'),150);
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// HAPTIC FEEDBACK
+// ══════════════════════════════════════════════════════════════════════
+let hapticOn=true;
+function haptic(pattern){if(hapticOn&&navigator.vibrate)navigator.vibrate(pattern);}
+
+// ══════════════════════════════════════════════════════════════════════
+// SEMANTIC CSS VARIABLES (dynamic)
+// ══════════════════════════════════════════════════════════════════════
+function updateSemanticColors(){
+  if(!audioBuf||!A)return;
+  const trIdx=trackAtTime(dkNow(A)),tr=T[trIdx];
+  const bpmHue=Math.max(0,Math.min(240,240-(tr.bpm-60)*1.5));
+  document.documentElement.style.setProperty('--color-beat',`hsl(${bpmHue},60%,50%)`);
+  const res=analysisResults[trIdx];
+  if(res){
+    const eLum=30+res.rms*400;
+    document.documentElement.style.setProperty('--color-energy',`hsl(145,60%,${Math.min(70,eLum)}%)`);
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// MEMORY PALACE
+// ══════════════════════════════════════════════════════════════════════
+function drawPalace(){
+  const c=$('palaceCanvas');if(!c||!c.offsetWidth)return;c.width=c.offsetWidth;c.height=c.offsetHeight;
+  const x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+  const colors=['#1db954','#2ecc71','#00bcd4','#3498db','#9c27b0','#e91e63','#ff9800','#f44336'];
+  const rooms=T.map((tr,i)=>{
+    const cols=4,row=Math.floor(i/cols),col=i%cols;
+    const rw=W/cols-16,rh=(H-20)/2-12;
+    return{x:12+col*(rw+12),y:12+row*(rh+12),w:rw,h:rh,tr,i,color:colors[i%8]};
+  });
+  // Draw rooms
+  const activeIdx=trackAtTime(dkNow(A));
+  rooms.forEach(r=>{
+    const isActive=r.i===activeIdx;
+    const playCount=+(localStorage.getItem('dj_plays_'+r.i)||'0');
+    const brightness=Math.min(1,.3+playCount*.05);
+    x.fillStyle=r.color+(isActive?'30':'15');x.strokeStyle=r.color+(isActive?'cc':'40');x.lineWidth=isActive?2:1;
+    x.fillRect(r.x,r.y,r.w,r.h);x.strokeRect(r.x,r.y,r.w,r.h);
+    x.fillStyle=`rgba(255,255,255,${brightness})`;x.font=(isActive?'bold ':'')+' 8px sans-serif';
+    x.fillText(r.tr.nm,r.x+6,r.y+14);
+    x.fillStyle='rgba(255,255,255,.3)';x.font='6px sans-serif';
+    x.fillText(r.tr.bpm+' BPM',r.x+6,r.y+24);
+    // Door to next room
+    if(r.i<T.length-1){
+      const nx=rooms[r.i+1];
+      const fromX=r.x+r.w,fromY=r.y+r.h/2;
+      const toX=nx.x,toY=nx.y+nx.h/2;
+      x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=1;x.setLineDash([3,3]);
+      x.beginPath();x.moveTo(fromX,fromY);x.lineTo(toX,toY);x.stroke();x.setLineDash([]);
+    }
+  });
+}
+
+// Letters
+let letters=JSON.parse(localStorage.getItem('dj_letters')||'{}');
+$('letterSave').onclick=()=>{
+  const trIdx=trackAtTime(dkNow(A));const text=$('letterText').value.trim();
+  if(!text)return;
+  letters[trIdx]=text;localStorage.setItem('dj_letters',JSON.stringify(letters));
+  $('letterText').value='';showLetter(trIdx);uiSound('success');haptic([10,10,10,10,100]);
+};
+function showLetter(idx){
+  const l=letters[idx];
+  $('letterQuote').innerHTML=l?`<div class="letter-quote">"${l}"</div>`:'';
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// MEDITATION MODE (4-7-8 breathing)
+// ══════════════════════════════════════════════════════════════════════
+let medActive=false,medPhase=0,medTimer=null;
+$('medStart').onclick=()=>{
+  medActive=!medActive;
+  $('medStart').textContent=medActive?'Stop':'Start';
+  if(medActive){
+    medPhase=0;
+    const cycle=()=>{
+      if(!medActive)return;
+      const phases=[{name:'inhale',dur:4000,text:'Breathe in... 4 beats'},{name:'hold',dur:7000,text:'Hold... 7 beats'},{name:'exhale',dur:8000,text:'Breathe out... 8 beats'}];
+      const p=phases[medPhase%3];
+      $('medCircle').className='med-circle '+p.name;
+      $('medCircle').textContent=p.name;
+      $('medText').textContent=p.text;
+      haptic(p.name==='inhale'?[20,5,20,5,20]:[5]);
+      medPhase++;
+      medTimer=setTimeout(cycle,p.dur);
+    };
+    cycle();
+  }else{
+    if(medTimer)clearTimeout(medTimer);
+    $('medCircle').className='med-circle';$('medCircle').textContent='breathe';
+    $('medText').textContent='Press Start to begin';
+  }
+};
+
+// ══════════════════════════════════════════════════════════════════════
+// EXPORT FORMATS
+// ══════════════════════════════════════════════════════════════════════
+function buildExportUI(){
+  const fmts=[
+    {name:'Rekordbox XML',ext:'.xml',fn:exportRekordbox},
+    {name:'Spotify JSON',ext:'.json',fn:exportSpotify},
+    {name:'.m3u Playlist',ext:'.m3u',fn:exportM3U},
+    {name:'.txt Tracklist',ext:'.txt',fn:exportTXT},
+    {name:'Serato',ext:'.m3u',fn:exportM3U},
+    {name:'VirtualDJ',ext:'.m3u',fn:exportM3U},
+  ];
+  $('exportGrid').innerHTML=fmts.map((f,i)=>
+    `<button class="export-fmt" data-ei="${i}"><b>${f.name}</b>${f.ext}</button>`
+  ).join('');
+  $('exportGrid').querySelectorAll('.export-fmt').forEach((b,i)=>b.onclick=()=>{fmts[i].fn();uiSound('success');});
+
+  $('importGrid').innerHTML=['Spotify JSON','Last.fm','YouTube Music','.m3u','.txt'].map(n=>
+    `<button class="export-fmt"><b>${n}</b>import</button>`
+  ).join('');
+}
+function exportRekordbox(){
+  const xml=`<?xml version="1.0" encoding="UTF-8"?>\n<DJ_PLAYLISTS Version="1.0.0">\n<PRODUCT Name="DJ Route" Version="DIAMOND"/>\n<COLLECTION Entries="${T.length}">\n${T.map(t=>`<TRACK Name="${t.nm} - ${t.title}" AverageBpm="${t.bpm}"/>`).join('\n')}\n</COLLECTION>\n</DJ_PLAYLISTS>`;
+  download(xml,'dj_route_rekordbox.xml','text/xml');
+}
+function exportSpotify(){
+  download(JSON.stringify({name:'DJ Route Mix',tracks:T.map(t=>({name:t.title,artist:t.nm,bpm:t.bpm}))},null,2),'dj_route_spotify.json','application/json');
+}
+function exportM3U(){
+  download('#EXTM3U\n'+T.map(t=>`#EXTINF:${t.dur},${t.nm} - ${t.title}\n${t.nm}_${t.title}.wav`).join('\n'),'dj_route.m3u','audio/x-mpegurl');
+}
+function exportTXT(){
+  download(T.map((t,i)=>`${i+1}. ${t.nm} — ${t.title} [${t.bpm} BPM, ${t.style}]`).join('\n'),'dj_route_tracklist.txt','text/plain');
+}
+function download(content,name,type){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();
+}
+buildExportUI();
+
+// ══════════════════════════════════════════════════════════════════════
+// API EXPLORER
+// ══════════════════════════════════════════════════════════════════════
+const API_ENDPOINTS=[
+  {method:'GET',path:'/api/tracks',desc:'List all tracks in route',fn:()=>T},
+  {method:'GET',path:'/api/route',desc:'Current route with metrics',fn:()=>({seed:54,tracks:T.length,precue:'7/7',dwell:'6/6',continuity:'PASS'})},
+  {method:'GET',path:'/api/metrics',desc:'Analysis metrics per track',fn:()=>analysisResults.map((r,i)=>r?{track:T[i].nm,rms:r.rms,genre:r.genres[0]?.name}:null)},
+  {method:'GET',path:'/api/emotion',desc:'Current emotion state',fn:computeEmotion},
+  {method:'GET',path:'/api/gamification',desc:'Player stats and badges',fn:()=>gamState},
+];
+$('apiEndpoints').innerHTML=API_ENDPOINTS.map((ep,i)=>
+  `<div class="api-endpoint"><span class="method">${ep.method}</span> <span class="path">${ep.path}</span><div class="desc">${ep.desc}</div><button class="api-try" onclick="tryAPI(${i})">Try it</button><pre class="api-result" id="apiRes${i}"></pre></div>`
+).join('');
+window.tryAPI=i=>{
+  const el=$('apiRes'+i);el.style.display='block';
+  try{el.textContent=JSON.stringify(API_ENDPOINTS[i].fn(),null,1).slice(0,300);}catch(e){el.textContent='Error: '+e.message;}
+};
+
+// ══════════════════════════════════════════════════════════════════════
+// LEGACY MODE (30 days absence)
+// ══════════════════════════════════════════════════════════════════════
+(function checkLegacy(){
+  const lastVisit=localStorage.getItem('dj_lastVisit');
+  const now=Date.now();
+  localStorage.setItem('dj_lastVisit',now.toString());
+  if(lastVisit){
+    const daysSince=(now-parseInt(lastVisit))/(1000*60*60*24);
+    if(daysSince>=30){
+      const el=$('legacyScreen');
+      const totalSec=parseFloat(localStorage.getItem('dj_totalSec')||'0');
+      el.innerHTML=`<p>It has been ${Math.round(daysSince)} days.<br>You were probably listening to music somewhere else.<br>That's okay.<br><br>But your history is still here.<br><b>${T.length}</b> tracks. <b>${fmt(totalSec)}</b> of listening. <b>7</b> transitions.<br><br><span class="welcome" id="legacyClose">Welcome back.</span></p>`;
+      el.classList.add('show');
+      el.querySelector('#legacyClose').onclick=()=>{el.classList.remove('show');uiSound('success');};
+    }
+  }
+})();
+
+// Hook palace + semantic colors + play tracking into animation
+const _origAnimHook=animate;
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
+<!--
+  DJ ROUTE PLAYER
+  Version: DIAMOND
+  Built: March 2026
+
+  This player was crafted with obsession
+  during the creation of a diploma project
+  at HSE MIEM, Moscow.
+
+  Every line of code is a note.
+  Every function is a measure.
+  Every algorithm is a composition.
+
+  The music never stops.
+  Neither does the search for perfection.
+
+  Konovalov A.A. × Claude Opus 4.6
+  2026
+
+  seed=54 • NDCG@5=0.92 • 466 tracks
+  7 transitions • 291 seconds
+  One perfect mix.
+-->
