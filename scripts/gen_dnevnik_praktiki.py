@@ -276,9 +276,9 @@ diary_entries = [
 ]
 
 # Create table: full width, 4 columns
-# Date(15%) | Task(30%) | Result(42%) | Mark(13%)
+# Date(20%) | Task(40%) | Result(30%) | Mark(10%)
 total_width = Cm(16.5)
-col_pcts = [0.15, 0.30, 0.42, 0.13]
+col_pcts = [0.20, 0.40, 0.30, 0.10]
 
 tbl = doc.add_table(rows=1 + len(diary_entries), cols=4)
 tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
