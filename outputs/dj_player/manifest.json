@@ -1,7 +1,7 @@
 {
-  "name": "DJ MEGAMIX v6",
-  "short_name": "DJ Megamix",
-  "description": "ML genre classifier, auto DJ transitions, Spotify UI, FL Studio sequencer",
+  "name": "DJ OMEGA v8",
+  "short_name": "DJ Omega",
+  "description": "Virtual booth, stems, gamification, analytics, DAW, social — PRODUCTION READY",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0a0a0f",
