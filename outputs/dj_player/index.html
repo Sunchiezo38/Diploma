@@ -231,6 +231,32 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 .per-track-table th{color:var(--t4);font-weight:600;text-transform:uppercase;font-size:.5rem;letter-spacing:.5px}
 .per-track-table td{color:var(--t2);font-variant-numeric:tabular-nums}
 .per-track-table tr:hover{background:rgba(255,255,255,.02)}
+
+/* ═══════════════════════ PLAYLIST BUILDER ═══════════════════════ */
+.pl-modes{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.pl-mode{padding:5px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.06);background:var(--s2);color:var(--t3);font-size:.65rem;cursor:pointer;transition:.15s;font-family:inherit}
+.pl-mode:hover{background:var(--s3);color:var(--t2)}
+.pl-mode.on{border-color:var(--green);color:var(--green);background:rgba(29,185,84,.1)}
+.pl-build{padding:6px 20px;border-radius:6px;border:none;background:var(--green);color:#fff;font-size:.7rem;font-weight:600;cursor:pointer;transition:.15s;font-family:inherit;margin-bottom:8px}
+.pl-build:hover{background:var(--gl);transform:scale(1.02)}
+.pl-score{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:6px;background:var(--s2);font-size:.75rem;margin-bottom:8px}
+.pl-score .sc{font-size:1.1rem;font-weight:700;color:var(--green)}
+.pl-score .fire{font-size:.85rem}
+.pl-list{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.pl-item{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:var(--r);background:var(--s2);font-size:.68rem;transition:.15s}
+.pl-item:hover{background:var(--s3)}
+.pl-item .pi-n{width:16px;color:var(--t4);text-align:center}
+.pl-item .pi-name{flex:1;color:var(--t2)}
+.pl-item .pi-bpm{color:var(--orange);font-variant-numeric:tabular-nums;width:40px;text-align:right}
+.pl-item .pi-key{color:var(--purple);width:24px;text-align:center}
+.pl-item .pi-compat{width:16px;text-align:center;font-size:.6rem}
+.pl-viz-canvas{width:100%;height:90px;border-radius:var(--r);background:var(--s2);display:block}
+.pl-breakdown{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.pl-bd{background:var(--s2);border-radius:var(--r);padding:6px 8px;text-align:center}
+.pl-bd .bd-label{font-size:.5rem;color:var(--t4);text-transform:uppercase}
+.pl-bd .bd-val{font-size:.85rem;font-weight:600;margin-top:2px}
+.pl-bd .bd-bar{height:3px;background:var(--s3);border-radius:2px;margin-top:3px;overflow:hidden}
+.pl-bd .bd-bar i{display:block;height:100%;border-radius:2px;background:var(--green)}
 </style>
 </head>
 <body>
@@ -408,8 +434,24 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
         </div>
       </div>
 
-      <!-- PLAYLIST (block 2) -->
-      <div class="bpanel" id="bp-playlist"><div class="ana-section" id="playlistPanel"><h3>Smart Playlist Builder</h3><p style="color:var(--t4);font-size:.7rem">Coming in Block 2...</p></div></div>
+      <!-- PLAYLIST BUILDER -->
+      <div class="bpanel" id="bp-playlist">
+        <div class="ana-section">
+          <h3>Smart Playlist Builder</h3>
+          <div class="pl-modes" id="plModes">
+            <button class="pl-mode on" data-mode="energy">Energy Arc</button>
+            <button class="pl-mode" data-mode="genre">Genre Journey</button>
+            <button class="pl-mode" data-mode="key">Key Mixing</button>
+            <button class="pl-mode" data-mode="bpm">BPM Flow</button>
+          </div>
+          <button class="pl-build" id="plBuild">BUILD PLAYLIST</button>
+          <div class="pl-score" id="plScore" style="display:none"><span class="sc" id="plScVal">0</span><span>/100</span><span class="fire" id="plFire"></span></div>
+          <div class="pl-list" id="plList"></div>
+          <div class="pl-breakdown" id="plBreakdown"></div>
+          <h3>Playlist Visualization</h3>
+          <canvas class="pl-viz-canvas" id="plVizCanvas"></canvas>
+        </div>
+      </div>
       <!-- AUTO DJ (block 3) -->
       <div class="bpanel" id="bp-fx"><div class="ana-section" id="autoDJPanel"><h3>Auto DJ Transitions</h3><p style="color:var(--t4);font-size:.7rem">Coming in Block 3...</p></div></div>
       <!-- STATS (block 4) -->
@@ -1133,6 +1175,180 @@ function renderAnalysis(g){
     if(!r)return'';const tr=T[i];
     return`<tr><td>${tr.n}</td><td>${tr.nm}</td><td>${r.rms.toFixed(3)}</td><td>${r.zcr.toFixed(4)}</td><td>${Math.round(r.centroid)}</td><td>${r.bpm}</td><td>${r.genres[0]?.name||'-'}</td><td>${r.moods[0]||'-'}</td></tr>`;
   }).join('');
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// BLOCK 2: SMART PLAYLIST BUILDER
+// ══════════════════════════════════════════════════════════════════════
+
+// Camelot wheel keys (assigned per track from chroma analysis)
+const CAMELOT=['1A','1B','2A','2B','3A','3B','4A','4B','5A','5B','6A','6B'];
+function chromaToKey(chroma){
+  if(!chroma||!chroma.length)return'1A';
+  const maxI=chroma.indexOf(Math.max(...chroma));
+  return CAMELOT[maxI%12];
+}
+function keyCompat(k1,k2){
+  const i1=CAMELOT.indexOf(k1),i2=CAMELOT.indexOf(k2);
+  if(i1<0||i2<0)return 0;
+  if(k1===k2)return 1;
+  const n1=parseInt(k1),n2=parseInt(k2),l1=k1.slice(-1),l2=k2.slice(-1);
+  if(n1===n2&&l1!==l2)return .85; // parallel
+  if(l1===l2&&(Math.abs(n1-n2)===1||Math.abs(n1-n2)===11))return .9; // adjacent
+  return Math.max(0,1-Math.abs(i1-i2)/6);
+}
+
+// Genre compatibility graph
+const GENRE_COMPAT={'hip-hop':['r&b','trap','pop'],'trap':['phonk','hip-hop','drum-bass'],
+  'house':['techno','pop','drum-bass'],'techno':['house','drum-bass','ambient'],
+  'drum-bass':['techno','house','trap'],'ambient':['chill','pop','techno'],
+  'pop':['r&b','house','hip-hop'],'r&b':['hip-hop','pop','chill'],
+  'phonk':['trap','hip-hop','techno'],'chill':['ambient','r&b','pop']};
+
+let plMode='energy',plResult=[];
+
+document.querySelectorAll('.pl-mode').forEach(b=>{
+  b.onclick=()=>{document.querySelectorAll('.pl-mode').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');plMode=b.dataset.mode;};
+});
+
+$('plBuild').onclick=()=>{
+  if(!audioBuf||!analysisResults.length)return;
+  // Enrich tracks with analysis
+  const tracks=T.map((tr,i)=>{
+    const r=analysisResults[i]||{rms:.05,zcr:.05,centroid:2000,bpm:tr.bpm,chroma:Array(12).fill(0),genres:[{name:'chill'}],moods:['calm']};
+    return{...tr,rms:r.rms,zcr:r.zcr,centroid:r.centroid,detBPM:r.bpm,genre:r.genres[0]?.name||'chill',
+      key:chromaToKey(r.chroma),chroma:r.chroma};
+  });
+  // Build playlist based on mode
+  plResult=buildPlaylist(tracks,plMode);
+  const score=scorePlaylist(plResult);
+  renderPlaylist(plResult,score);
+  drawPlaylistViz(plResult);
+};
+
+function buildPlaylist(tracks,mode){
+  const pool=[...tracks];
+  const order=[];
+  switch(mode){
+    case'energy':{
+      // Sort into energy zones: warmup → rise → peak → descent → outro
+      const sorted=[...pool].sort((a,b)=>a.e-b.e);
+      const zones=[sorted.slice(0,2),sorted.slice(2,4),sorted.slice(5,8).reverse(),sorted.slice(4,6).reverse(),sorted.slice(0,2)];
+      const used=new Set();
+      for(const zone of zones){for(const t of zone){if(!used.has(t.n)){order.push(t);used.add(t.n);}}}
+      // Add remaining
+      pool.forEach(t=>{if(!used.has(t.n))order.push(t);});
+      break;
+    }
+    case'genre':{
+      // Start with first track's genre, find compatible next
+      const used=new Set();let cur=pool[0];order.push(cur);used.add(cur.n);
+      while(order.length<pool.length){
+        const compat=GENRE_COMPAT[cur.genre]||[];
+        let best=null,bestScore=-1;
+        for(const t of pool){
+          if(used.has(t.n))continue;
+          const gs=t.genre===cur.genre?1:compat.includes(t.genre)?.7:.3;
+          const bs=1-Math.abs(t.bpm-cur.bpm)/50;
+          const s=gs*.6+bs*.4;
+          if(s>bestScore){bestScore=s;best=t;}
+        }
+        if(!best)break;order.push(best);used.add(best.n);cur=best;
+      }
+      break;
+    }
+    case'key':{
+      // Build chain of compatible keys
+      const used=new Set();let cur=pool[0];order.push(cur);used.add(cur.n);
+      while(order.length<pool.length){
+        let best=null,bestKC=-1;
+        for(const t of pool){
+          if(used.has(t.n))continue;
+          const kc=keyCompat(cur.key,t.key);
+          if(kc>bestKC){bestKC=kc;best=t;}
+        }
+        if(!best)break;order.push(best);used.add(best.n);cur=best;
+      }
+      break;
+    }
+    case'bpm':{
+      // Gradual BPM rise then fall
+      const sorted=[...pool].sort((a,b)=>a.bpm-b.bpm);
+      const mid=Math.ceil(sorted.length/2);
+      const rising=sorted.slice(0,mid),falling=sorted.slice(mid).reverse();
+      order.push(...rising,...falling);
+      break;
+    }
+  }
+  return order.slice(0,T.length);
+}
+
+function scorePlaylist(pl){
+  if(pl.length<2)return{total:0,bpm:0,key:0,energy:0,genre:0};
+  let bpmS=0,keyS=0,energyS=0,genreS=0;const n=pl.length-1;
+  const genres=new Set();
+  for(let i=0;i<n;i++){
+    bpmS+=Math.max(0,1-Math.abs(pl[i].bpm-pl[i+1].bpm)/20);
+    keyS+=keyCompat(pl[i].key||'1A',pl[i+1].key||'1A');
+    energyS+=1-Math.abs(pl[i].e-pl[i+1].e)*3;
+    genres.add(pl[i].genre);
+  }
+  genres.add(pl[n]?.genre);
+  bpmS=bpmS/n*100;keyS=keyS/n*100;energyS=Math.max(0,energyS/n*100);
+  genreS=Math.min(100,genres.size/5*100);
+  const total=Math.round(bpmS*.3+keyS*.25+energyS*.25+genreS*.2);
+  return{total,bpm:Math.round(bpmS),key:Math.round(keyS),energy:Math.round(energyS),genre:Math.round(genreS)};
+}
+
+function renderPlaylist(pl,score){
+  $('plScore').style.display='inline-flex';
+  $('plScVal').textContent=score.total;
+  $('plFire').textContent=score.total>=80?'&#128293;':score.total>=60?'&#9989;':'&#128308;';
+  $('plList').innerHTML=pl.map((t,i)=>{
+    const compat=i>0?keyCompat(pl[i-1].key||'1A',t.key||'1A'):1;
+    const dot=compat>.8?'&#128994;':compat>.5?'&#128992;':'&#128308;';
+    return`<div class="pl-item"><span class="pi-n">${i+1}</span><span class="pi-name">${t.nm} \u2014 ${t.title}</span><span class="pi-key">${t.key||'?'}</span><span class="pi-bpm">${t.bpm}</span><span class="pi-compat">${dot}</span></div>`;
+  }).join('');
+  const bd=[{l:'BPM',v:score.bpm,c:'var(--orange)'},{l:'Key',v:score.key,c:'var(--purple)'},
+    {l:'Energy',v:score.energy,c:'var(--green)'},{l:'Genre',v:score.genre,c:'var(--cyan)'}];
+  $('plBreakdown').innerHTML=bd.map(b=>`<div class="pl-bd"><div class="bd-label">${b.l}</div><div class="bd-val" style="color:${b.c}">${b.v}</div><div class="bd-bar"><i style="width:${b.v}%;background:${b.c}"></i></div></div>`).join('');
+}
+
+function drawPlaylistViz(pl){
+  const c=$('plVizCanvas');c.width=c.offsetWidth;c.height=c.offsetHeight;
+  const x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+  if(!pl.length)return;
+  const pad={l:30,r:10,t:10,b:18};
+  const gW=W-pad.l-pad.r,gH=H-pad.t-pad.b;
+  const maxE=Math.max(...pl.map(t=>t.e)),minBPM=Math.min(...pl.map(t=>t.bpm)),maxBPM=Math.max(...pl.map(t=>t.bpm));
+  const colors=['#1db954','#2ecc71','#00bcd4','#3498db','#9c27b0','#e91e63','#ff9800','#f44336'];
+  const segW=gW/pl.length;
+  // Track segments
+  pl.forEach((t,i)=>{
+    const x0=pad.l+i*segW;
+    x.fillStyle=colors[i%8]+'20';x.fillRect(x0,pad.t,segW,gH);
+    x.fillStyle=colors[i%8]+'80';x.font='bold 7px sans-serif';
+    x.fillText(t.nm.split(' ')[0],x0+3,H-4);
+  });
+  // Energy curve
+  x.beginPath();
+  pl.forEach((t,i)=>{
+    const px=pad.l+(i+.5)*segW,py=pad.t+gH*(1-t.e/maxE);
+    i===0?x.moveTo(px,py):x.lineTo(px,py);
+  });
+  x.strokeStyle='#1db954';x.lineWidth=2;x.stroke();
+  // BPM line
+  x.beginPath();
+  pl.forEach((t,i)=>{
+    const px=pad.l+(i+.5)*segW;
+    const py=pad.t+gH*(1-(t.bpm-minBPM+5)/(maxBPM-minBPM+10));
+    i===0?x.moveTo(px,py):x.lineTo(px,py);
+  });
+  x.strokeStyle='#ff9800';x.lineWidth=1.5;x.setLineDash([4,3]);x.stroke();x.setLineDash([]);
+  // Legend
+  x.fillStyle='#1db954';x.fillRect(pad.l,2,12,2);x.fillStyle='rgba(255,255,255,.4)';x.font='7px sans-serif';x.fillText('Energy',pad.l+15,6);
+  x.fillStyle='#ff9800';x.fillRect(pad.l+60,2,12,2);x.fillStyle='rgba(255,255,255,.4)';x.fillText('BPM',pad.l+75,6);
 }
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
