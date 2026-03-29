@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJ Mix Player — seed=54</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0f;color:#e0e0e0;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+h1{font-size:1.4rem;margin:24px 0 4px;color:#fff;letter-spacing:1px}
+.subtitle{font-size:.85rem;color:#888;margin-bottom:20px}
+
+.player-wrap{width:min(720px,95vw);background:#12121a;border-radius:16px;padding:24px;box-shadow:0 8px 32px rgba(0,0,0,.6)}
+
+/* Visualizations */
+.viz-row{display:flex;gap:12px;margin-bottom:16px;height:120px}
+.viz-row canvas{flex:1;border-radius:8px;background:#0d0d14}
+
+canvas#waveform{width:100%;height:64px;border-radius:8px;background:#0d0d14;margin-bottom:12px;cursor:pointer}
+
+/* Controls */
+.controls{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.btn{width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s}
+.btn-play{background:#1db954;color:#fff;font-size:1.2rem}
+.btn-play:hover{background:#1ed760;transform:scale(1.08)}
+.btn-play.playing{background:#e74c3c}
+.btn-sm{width:34px;height:34px;background:#222;color:#aaa;font-size:.9rem}
+.btn-sm:hover{background:#333;color:#fff}
+
+.time{font-size:.85rem;color:#aaa;font-variant-numeric:tabular-nums;min-width:90px}
+.progress-wrap{flex:1;height:6px;background:#222;border-radius:3px;cursor:pointer;position:relative}
+.progress-bar{height:100%;background:linear-gradient(90deg,#1db954,#1ed760);border-radius:3px;width:0;transition:width .1s linear}
+.progress-wrap:hover .progress-bar{height:8px;margin-top:-1px}
+
+.volume-wrap{display:flex;align-items:center;gap:6px}
+.volume-wrap input[type=range]{width:80px;accent-color:#1db954}
+
+/* Track list */
+.tracks{margin-top:16px}
+.tracks h3{font-size:.9rem;color:#888;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.track{display:flex;align-items:center;padding:8px 12px;border-radius:8px;margin-bottom:4px;transition:.15s;font-size:.85rem}
+.track:hover{background:#1a1a28}
+.track.active{background:#1a2a1a;border-left:3px solid #1db954}
+.track .num{width:28px;color:#555;text-align:center;flex-shrink:0}
+.track .name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track .genre{color:#666;font-size:.75rem;margin-left:8px;flex-shrink:0}
+.track .bpm{color:#555;font-size:.75rem;margin-left:8px;flex-shrink:0;width:55px;text-align:right}
+
+/* Info panel */
+.info{display:flex;gap:16px;margin-top:16px;font-size:.8rem;color:#666;flex-wrap:wrap}
+.info div{background:#111;padding:6px 12px;border-radius:6px}
+.info span{color:#1db954;font-weight:600}
+
+/* File drop */
+.drop-zone{border:2px dashed #333;border-radius:12px;padding:40px;text-align:center;color:#555;margin-bottom:16px;transition:.2s}
+.drop-zone.over{border-color:#1db954;color:#1db954;background:#0a1a0a}
+.drop-zone input{display:none}
+.drop-zone label{cursor:pointer;display:block}
+</style>
+</head>
+<body>
+
+<h1>DJ Mix Player</h1>
+<p class="subtitle">seed = 54 &bull; v6.15 production &bull; 8 tracks &bull; 7 transitions</p>
+
+<div class="player-wrap">
+
+  <div class="drop-zone" id="dropZone">
+    <label for="fileInput">
+      Перетащите WAV-файл сюда или <u>нажмите для выбора</u><br>
+      <small style="color:#444">Рекомендуется: selfmade_transition_v6_15_seed54_precue_subtle.wav</small>
+    </label>
+    <input type="file" id="fileInput" accept=".wav,.mp3,.ogg,.flac">
+  </div>
+
+  <div id="playerUI" style="display:none">
+    <!-- Visualizations -->
+    <div class="viz-row">
+      <canvas id="spectrum"></canvas>
+      <canvas id="oscilloscope"></canvas>
+    </div>
+    <canvas id="waveform"></canvas>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn-sm" id="btnRew" title="&minus;10s">&#9664;&#9664;</button>
+      <button class="btn btn-play" id="btnPlay" title="Play/Pause">&#9654;</button>
+      <button class="btn btn-sm" id="btnFwd" title="+10s">&#9654;&#9654;</button>
+      <span class="time" id="timeDisplay">0:00 / 0:00</span>
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="volume-wrap">
+        <span style="font-size:.8rem;color:#555">&#128264;</span>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+      </div>
+    </div>
+
+    <!-- Track list -->
+    <div class="tracks">
+      <h3>Маршрут (seed = 54)</h3>
+      <div id="trackList"></div>
+    </div>
+
+    <!-- Info -->
+    <div class="info" id="infoPanel"></div>
+  </div>
+</div>
+
+<script>
+const ROUTE = [
+  {n:1, name:"Tommee Profitt \u2014 In The End (Mellen Gi Remix)", genre:"chill", bpm:152.0, energy:0.242, t:0},
+  {n:2, name:"Atilla \u2014 \u0412 \u0441\u0430\u043c\u043e\u043b\u0451\u0442\u0435", genre:"chill", bpm:143.6, energy:0.272, t:37},
+  {n:3, name:"commonvoice \u2014 Weeping Dryads", genre:"chill", bpm:143.6, energy:0.281, t:73},
+  {n:4, name:"Samus \u2014 Together Forever", genre:"chill", bpm:152.0, energy:0.363, t:107},
+  {n:5, name:"Berner \u2014 Miss Me (ft. Wiz Khalifa)", genre:"chill", bpm:161.5, energy:0.273, t:147},
+  {n:6, name:"Mos Elian \u2014 \u041c\u043e\u0434\u0443\u043b\u044c", genre:"chill", bpm:152.0, energy:0.264, t:188},
+  {n:7, name:"JJ \u2014 My Life", genre:"chill", bpm:152.0, energy:0.158, t:228},
+  {n:8, name:"alt-J \u2014 Intro", genre:"chill", bpm:143.6, energy:0.154, t:258}
+];
+
+let audioCtx, analyser, gainNode, source, audioBuffer;
+let isPlaying = false, startedAt = 0, pausedAt = 0;
+let waveformData = null;
+let animId;
+
+// DOM
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const playerUI = document.getElementById('playerUI');
+const btnPlay = document.getElementById('btnPlay');
+const btnRew = document.getElementById('btnRew');
+const btnFwd = document.getElementById('btnFwd');
+const timeDisplay = document.getElementById('timeDisplay');
+const progressBar = document.getElementById('progressBar');
+const progressWrap = document.getElementById('progressWrap');
+const volumeSlider = document.getElementById('volume');
+const spectrumCanvas = document.getElementById('spectrum');
+const oscCanvas = document.getElementById('oscilloscope');
+const waveformCanvas = document.getElementById('waveform');
+const trackListEl = document.getElementById('trackList');
+const infoPanel = document.getElementById('infoPanel');
+
+// Build track list
+ROUTE.forEach(tr => {
+  const div = document.createElement('div');
+  div.className = 'track';
+  div.dataset.t = tr.t;
+  div.innerHTML = `<span class="num">${tr.n}</span><span class="name">${tr.name}</span><span class="genre">${tr.genre}</span><span class="bpm">${tr.bpm} BPM</span>`;
+  div.addEventListener('click', () => seekTo(tr.t));
+  trackListEl.appendChild(div);
+});
+
+// File handling
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('over'));
+dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('over'); if(e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+fileInput.addEventListener('change', e => { if(e.target.files[0]) loadFile(e.target.files[0]); });
+
+async function loadFile(file) {
+  dropZone.innerHTML = '<p style="color:#1db954">Loading...</p>';
+  try {
+    const buf = await file.arrayBuffer();
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    audioBuffer = await audioCtx.decodeAudioData(buf);
+
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 2048;
+    gainNode = audioCtx.createGain();
+    gainNode.gain.value = parseFloat(volumeSlider.value);
+    gainNode.connect(audioCtx.destination);
+
+    // Build waveform overview
+    buildWaveform();
+
+    // Show player
+    dropZone.style.display = 'none';
+    playerUI.style.display = 'block';
+
+    // Info
+    const dur = audioBuffer.duration;
+    const size = (file.size / 1024 / 1024).toFixed(1);
+    infoPanel.innerHTML = `
+      <div>Файл: <span>${file.name}</span></div>
+      <div>Длительность: <span>${fmtTime(dur)}</span></div>
+      <div>Размер: <span>${size} МБ</span></div>
+      <div>Частота: <span>${audioBuffer.sampleRate} Гц</span></div>
+      <div>Каналы: <span>${audioBuffer.numberOfChannels}</span></div>
+    `;
+
+    resizeCanvases();
+    drawWaveform();
+  } catch(err) {
+    dropZone.innerHTML = `<p style="color:#e74c3c">Ошибка: ${err.message}</p>`;
+  }
+}
+
+function buildWaveform() {
+  const ch = audioBuffer.getChannelData(0);
+  const buckets = 600;
+  const bSize = Math.floor(ch.length / buckets);
+  waveformData = new Float32Array(buckets);
+  for (let i = 0; i < buckets; i++) {
+    let sum = 0;
+    const off = i * bSize;
+    for (let j = 0; j < bSize; j++) sum += Math.abs(ch[off + j]);
+    waveformData[i] = sum / bSize;
+  }
+}
+
+// Playback
+function play() {
+  if (!audioBuffer) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  source = audioCtx.createBufferSource();
+  source.buffer = audioBuffer;
+  source.connect(analyser);
+  analyser.connect(gainNode);
+  source.start(0, pausedAt);
+  startedAt = audioCtx.currentTime - pausedAt;
+  isPlaying = true;
+  btnPlay.innerHTML = '&#9646;&#9646;';
+  btnPlay.classList.add('playing');
+  source.onended = () => { if(isPlaying) { isPlaying = false; pausedAt = 0; btnPlay.innerHTML = '&#9654;'; btnPlay.classList.remove('playing'); }};
+  animate();
+}
+
+function pause() {
+  if (!isPlaying) return;
+  pausedAt = audioCtx.currentTime - startedAt;
+  source.stop();
+  isPlaying = false;
+  btnPlay.innerHTML = '&#9654;';
+  btnPlay.classList.remove('playing');
+  cancelAnimationFrame(animId);
+}
+
+function seekTo(t) {
+  const wasPlaying = isPlaying;
+  if (isPlaying) { source.onended = null; source.stop(); isPlaying = false; }
+  pausedAt = Math.max(0, Math.min(t, audioBuffer.duration));
+  if (wasPlaying) play();
+  updateUI();
+}
+
+function getCurrentTime() {
+  if (!audioBuffer) return 0;
+  if (isPlaying) return Math.min(audioCtx.currentTime - startedAt, audioBuffer.duration);
+  return pausedAt;
+}
+
+// Controls
+btnPlay.addEventListener('click', () => isPlaying ? pause() : play());
+btnRew.addEventListener('click', () => seekTo(getCurrentTime() - 10));
+btnFwd.addEventListener('click', () => seekTo(getCurrentTime() + 10));
+volumeSlider.addEventListener('input', e => { if(gainNode) gainNode.gain.value = parseFloat(e.target.value); });
+progressWrap.addEventListener('click', e => {
+  if(!audioBuffer) return;
+  const r = e.offsetX / progressWrap.offsetWidth;
+  seekTo(r * audioBuffer.duration);
+});
+waveformCanvas.addEventListener('click', e => {
+  if(!audioBuffer) return;
+  const r = e.offsetX / waveformCanvas.offsetWidth;
+  seekTo(r * audioBuffer.duration);
+});
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if(e.code === 'Space') { e.preventDefault(); isPlaying ? pause() : play(); }
+  if(e.code === 'ArrowLeft') seekTo(getCurrentTime() - 5);
+  if(e.code === 'ArrowRight') seekTo(getCurrentTime() + 5);
+});
+
+// Animation
+function animate() {
+  if (!isPlaying) return;
+  animId = requestAnimationFrame(animate);
+  updateUI();
+  drawSpectrum();
+  drawOscilloscope();
+  drawWaveform();
+}
+
+function updateUI() {
+  if (!audioBuffer) return;
+  const ct = getCurrentTime();
+  const dur = audioBuffer.duration;
+  timeDisplay.textContent = `${fmtTime(ct)} / ${fmtTime(dur)}`;
+  progressBar.style.width = `${(ct/dur)*100}%`;
+
+  // Highlight active track
+  let activeIdx = 0;
+  for (let i = ROUTE.length - 1; i >= 0; i--) {
+    if (ct >= ROUTE[i].t) { activeIdx = i; break; }
+  }
+  document.querySelectorAll('.track').forEach((el, i) => {
+    el.classList.toggle('active', i === activeIdx);
+  });
+}
+
+// Visualizations
+function drawSpectrum() {
+  const canvas = spectrumCanvas;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const bufLen = analyser.frequencyBinCount;
+  const data = new Uint8Array(bufLen);
+  analyser.getByteFrequencyData(data);
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Gradient bars
+  const barCount = 64;
+  const step = Math.floor(bufLen / barCount);
+  const barW = W / barCount - 1;
+
+  for (let i = 0; i < barCount; i++) {
+    let sum = 0;
+    for (let j = 0; j < step; j++) sum += data[i * step + j];
+    const v = sum / step / 255;
+    const h = v * H;
+    const hue = 140 + i * 2;
+    ctx.fillStyle = `hsl(${hue}, 70%, ${30 + v * 40}%)`;
+    ctx.fillRect(i * (barW + 1), H - h, barW, h);
+  }
+}
+
+function drawOscilloscope() {
+  const canvas = oscCanvas;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const bufLen = analyser.fftSize;
+  const data = new Float32Array(bufLen);
+  analyser.getFloatTimeDomainData(data);
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = '#1db954';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+
+  const sliceW = W / bufLen;
+  for (let i = 0; i < bufLen; i++) {
+    const y = (0.5 + data[i] * 0.5) * H;
+    i === 0 ? ctx.moveTo(0, y) : ctx.lineTo(i * sliceW, y);
+  }
+  ctx.stroke();
+
+  // Secondary wave (slightly offset)
+  ctx.strokeStyle = 'rgba(29,185,84,0.3)';
+  ctx.beginPath();
+  for (let i = 0; i < bufLen; i++) {
+    const y = (0.5 + data[Math.min(i + 50, bufLen - 1)] * 0.4) * H;
+    i === 0 ? ctx.moveTo(0, y) : ctx.lineTo(i * sliceW, y);
+  }
+  ctx.stroke();
+}
+
+function drawWaveform() {
+  const canvas = waveformCanvas;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  if (!waveformData) return;
+
+  // Draw waveform bars
+  const barW = W / waveformData.length;
+  const maxVal = Math.max(...waveformData) || 1;
+  const ct = getCurrentTime();
+  const dur = audioBuffer ? audioBuffer.duration : 1;
+  const playPos = ct / dur;
+
+  for (let i = 0; i < waveformData.length; i++) {
+    const v = waveformData[i] / maxVal;
+    const h = v * H * 0.9;
+    const x = i * barW;
+    const played = (i / waveformData.length) < playPos;
+    ctx.fillStyle = played ? '#1db954' : '#2a2a3a';
+    ctx.fillRect(x, (H - h) / 2, Math.max(barW - 0.5, 0.5), h);
+  }
+
+  // Draw track boundaries
+  if (audioBuffer) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    ctx.setLineDash([4, 4]);
+    for (const tr of ROUTE) {
+      if (tr.t === 0) continue;
+      const x = (tr.t / dur) * W;
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, H);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+
+  // Playhead
+  const px = playPos * W;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(px - 1, 0, 2, H);
+}
+
+function resizeCanvases() {
+  [spectrumCanvas, oscCanvas].forEach(c => {
+    c.width = c.offsetWidth * devicePixelRatio;
+    c.height = c.offsetHeight * devicePixelRatio;
+    c.getContext('2d').scale(devicePixelRatio, devicePixelRatio);
+    c.width = c.offsetWidth;
+    c.height = c.offsetHeight;
+  });
+  waveformCanvas.width = waveformCanvas.offsetWidth;
+  waveformCanvas.height = waveformCanvas.offsetHeight;
+}
+window.addEventListener('resize', () => { resizeCanvases(); drawWaveform(); });
+
+function fmtTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${m}:${sec.toString().padStart(2, '0')}`;
+}
+</script>
+</body>
+</html>
