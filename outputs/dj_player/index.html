@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0a0a0f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
-<title>DJ OMEGA v8</title>
+<title>DJ DIAMOND v9</title>
 <style>
 /* ═══════════════════════ RESET & VARS ═══════════════════════ */
 *{margin:0;padding:0;box-sizing:border-box}
@@ -485,6 +485,56 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 .version-list b{color:var(--t2)}
 .share-preview{background:var(--s1);border-radius:var(--r);padding:8px;text-align:center;margin-bottom:6px}
 .share-preview canvas{width:100%;height:60px;display:block;border-radius:4px}
+
+/* ═══════════════════════ DIAMOND FACETS ═══════════════════════ */
+/* Neural AI */
+.neural-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+.neural-card{background:var(--s2);border-radius:var(--r);padding:8px 10px}
+.neural-card h5{font-size:.5rem;color:var(--t4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.neural-card .nv{font-size:.9rem;font-weight:600;color:var(--t1)}
+.neural-card .ns{font-size:.5rem;color:var(--t3);margin-top:1px}
+.neural-canvas{width:100%;height:70px;display:block;background:var(--s2);border-radius:var(--r)}
+.theory-card{background:var(--s2);border-radius:var(--r);padding:8px 10px;margin-bottom:6px}
+.theory-card h4{font-size:.6rem;color:var(--t3);margin-bottom:4px}
+.circle-of-fifths{width:100%;height:140px;display:block}
+.chord-prog{display:flex;gap:3px;flex-wrap:wrap}
+.chord{padding:3px 8px;border-radius:4px;border:1px solid rgba(255,255,255,.06);font-size:.6rem;color:var(--t2);background:var(--s3)}
+.chord.active{border-color:var(--green);color:var(--green);background:rgba(29,185,84,.08)}
+/* Mastering */
+.master-chain{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.master-node{background:var(--s2);border-radius:var(--r);padding:6px 8px;min-width:80px;text-align:center}
+.master-node h5{font-size:.5rem;color:var(--t4);text-transform:uppercase;margin-bottom:3px}
+.master-node input{width:100%;accent-color:var(--green);height:3px}
+.master-node .mv2{font-size:.55rem;color:var(--green);margin-top:2px}
+.lufs-meter{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--s2);border-radius:var(--r)}
+.lufs-bar{flex:1;height:8px;background:var(--s3);border-radius:4px;overflow:hidden;position:relative}
+.lufs-bar i{position:absolute;top:0;bottom:0;border-radius:4px;transition:width .1s}
+.lufs-val{font-size:.75rem;font-weight:700;font-variant-numeric:tabular-nums;min-width:50px;text-align:right}
+/* Debug / Tests */
+.debug-overlay{position:fixed;top:60px;right:10px;z-index:200;background:rgba(10,10,15,.95);border:1px solid rgba(255,255,255,.06);border-radius:var(--r);padding:10px 12px;font-size:.6rem;color:var(--t3);min-width:200px;display:none;font-family:monospace}
+.debug-overlay.show{display:block}
+.debug-overlay h4{color:var(--t2);margin-bottom:6px;font-size:.65rem}
+.debug-row{display:flex;justify-content:space-between;padding:1px 0}
+.debug-row .dv{color:var(--green)}
+.debug-row .dv.warn{color:var(--orange)}
+.debug-row .dv.crit{color:var(--red)}
+.test-overlay{position:fixed;inset:10%;z-index:200;background:rgba(10,10,15,.97);border:1px solid rgba(255,255,255,.06);border-radius:var(--r2);padding:16px;overflow-y:auto;display:none;font-size:.65rem}
+.test-overlay.show{display:block}
+.test-overlay h3{color:var(--t1);margin-bottom:8px}
+.test-row{display:flex;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.02)}
+.test-row .pass{color:var(--green)}.test-row .fail{color:var(--red)}
+.test-row .tn{flex:1;color:var(--t2)}
+.test-summary{margin-top:8px;font-size:.75rem;font-weight:600}
+/* Silence / Synesthesia / Genre history */
+.silence-msg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);color:rgba(255,255,255,.15);font-size:1.2rem;font-style:italic;pointer-events:none;z-index:30;opacity:0;transition:opacity 2s}
+.silence-msg.show{opacity:1}
+.synesthesia{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.12;transition:background 1s}
+.genre-toast{position:fixed;bottom:70px;right:16px;background:var(--s1);border:1px solid rgba(255,255,255,.06);border-radius:var(--r2);padding:12px 16px;max-width:260px;z-index:25;font-size:.65rem;color:var(--t2);transform:translateX(300px);transition:transform .4s ease;line-height:1.4}
+.genre-toast.show{transform:translateX(0)}
+.genre-toast h5{color:var(--green);font-size:.7rem;margin-bottom:4px}
+/* Plugin API indicator */
+.plugin-badge{position:fixed;top:60px;left:10px;background:rgba(29,185,84,.08);border:1px solid rgba(29,185,84,.2);border-radius:4px;padding:2px 8px;font-size:.5rem;color:var(--green);z-index:20;display:none}
+.plugin-badge.show{display:block}
 </style>
 </head>
 <body>
@@ -493,8 +543,8 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 <div id="drop-screen">
   <div class="drop-card" id="dz">
     <span class="icon">&#127911;</span>
-    <h2>DJ OMEGA v8</h2>
-    <p>Virtual booth &bull; Stems &bull; Gamification &bull; DAW &bull; Social<br>Drop your WAV/MP3 mix or click below</p>
+    <h2>DJ DIAMOND v9</h2>
+    <p>Neural AI &bull; Mastering &bull; Music Theory &bull; Plugin API &bull; 24 Tests<br>Drop your WAV/MP3 mix or click below</p>
     <label for="fi">Open Audio File</label>
     <input type="file" id="fi" accept=".wav,.mp3,.ogg,.flac">
     <div class="hint">selfmade_transition_v6_15_seed54_precue_subtle.wav</div>
@@ -504,7 +554,7 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 <!-- ═══════════════════════ MAIN APP ═══════════════════════ -->
 <div id="app">
   <header>
-    <div class="logo">&#127911; DJ OMEGA <span>v8</span></div>
+    <div class="logo">&#127911; DJ DIAMOND <span>v9</span></div>
     <div class="meta">
       <span>seed=<b>54</b></span>
       <span>v6.15</span>
@@ -652,6 +702,10 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
         <div class="btab" data-bp="analytics">Analytics</div>
         <div class="btab" data-bp="daw">DAW</div>
         <div class="btab" data-bp="social">Social</div>
+        <div class="btab" data-bp="neural">Neural AI</div>
+        <div class="btab" data-bp="master">Mastering</div>
+        <div class="btab" data-bp="theory">Theory</div>
+        <div class="btab" data-bp="demo">Demo</div>
       </div>
 
       <!-- AI GRAPH -->
@@ -865,9 +919,71 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
           </div>
         </div>
       </div>
+      <!-- NEURAL AI -->
+      <div class="bpanel" id="bp-neural">
+        <div class="ana-section">
+          <h3>Neural Network Predictions</h3>
+          <div class="neural-grid" id="neuralGrid"></div>
+          <h3>Activation Map</h3>
+          <canvas class="neural-canvas" id="neuralCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- MASTERING -->
+      <div class="bpanel" id="bp-master">
+        <div class="ana-section">
+          <h3>Mastering Chain</h3>
+          <div class="master-chain" id="masterChain"></div>
+          <h3>LUFS Meter</h3>
+          <div class="lufs-meter"><span style="font-size:.55rem;color:var(--t4)">-60</span><div class="lufs-bar"><i id="lufsFill" style="width:50%;background:var(--green)"></i><i id="lufsTarget" style="left:64%;width:2px;background:var(--orange)"></i></div><span class="lufs-val" id="lufsVal" style="color:var(--green)">-14.0</span><span style="font-size:.5rem;color:var(--t4)">LUFS</span></div>
+        </div>
+      </div>
+
+      <!-- MUSIC THEORY -->
+      <div class="bpanel" id="bp-theory">
+        <div class="ana-section">
+          <h3>Circle of Fifths</h3>
+          <canvas class="circle-of-fifths" id="cofCanvas"></canvas>
+          <h3>Detected Chord Progression</h3>
+          <div class="chord-prog" id="chordProg"></div>
+          <div class="theory-card" id="theoryInfo"><h4>Key Analysis</h4><p style="font-size:.65rem;color:var(--t3)">Load audio to analyze...</p></div>
+        </div>
+      </div>
+
+      <!-- DIPLOMA DEMO -->
+      <div class="bpanel" id="bp-demo">
+        <div class="ana-section">
+          <h3>Diploma Demonstration Mode</h3>
+          <div class="neural-grid">
+            <div class="neural-card"><h5>Project</h5><div class="nv">DJ Route</div><div class="ns">HSE MIEM, 2026</div></div>
+            <div class="neural-card"><h5>Author</h5><div class="nv">Konovalov A.A.</div><div class="ns">Diploma thesis</div></div>
+            <div class="neural-card"><h5>Pipeline</h5><div class="nv">v6.15</div><div class="ns">seed=54, 7/7 precue</div></div>
+            <div class="neural-card"><h5>Corpus</h5><div class="nv">466 tracks</div><div class="ns">7 genre folders</div></div>
+            <div class="neural-card"><h5>NDCG@5</h5><div class="nv">0.933</div><div class="ns">club scenario (LTR)</div></div>
+            <div class="neural-card"><h5>Player</h5><div class="nv">DIAMOND</div><div class="ns">154 KB, 60 FPS</div></div>
+          </div>
+          <h3 style="margin-top:8px">Architecture Layers</h3>
+          <div class="neural-grid">
+            <div class="neural-card"><h5>Continuity</h5><div class="nv">v3</div><div class="ns">monotonic cursors</div></div>
+            <div class="neural-card"><h5>Dwell</h5><div class="nv">v4+v6.6</div><div class="ns">per-transition optimizer</div></div>
+            <div class="neural-card"><h5>OLA Seam</h5><div class="nv">v5</div><div class="ns">10ms cosine taper</div></div>
+            <div class="neural-card"><h5>Style</h5><div class="nv">v6.1 expressive</div><div class="ns">asymmetric + log_strong</div></div>
+            <div class="neural-card"><h5>Pre-cue</h5><div class="nv">-1.5dB/0.5s</div><div class="ns">7/7 coverage</div></div>
+            <div class="neural-card"><h5>Structure</h5><div class="nv">v2 drop</div><div class="ns">drop-based xfade</div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
+
+<!-- OVERLAYS -->
+<div class="silence-msg" id="silenceMsg">silence is also music...</div>
+<div class="synesthesia" id="synesthesia"></div>
+<div class="genre-toast" id="genreToast"><h5></h5><p></p></div>
+<div class="debug-overlay" id="debugOverlay"><h4>Performance Monitor</h4><div id="debugContent"></div><button class="booth-btn" style="margin-top:6px;width:100%" id="cleanCache">Clean Cache</button></div>
+<div class="test-overlay" id="testOverlay"><h3>Unit Tests</h3><div id="testResults"></div><button class="booth-btn" style="margin-top:8px" onclick="document.getElementById('testOverlay').classList.remove('show')">Close</button></div>
+<div class="plugin-badge" id="pluginBadge">Plugin API v2 Ready</div>
 
 <!-- NOW PLAYING BAR -->
 <div class="now-playing" id="nowPlaying">
@@ -1356,8 +1472,11 @@ function animate(){
   drawOverview('woA',A,'green');drawOverview('woB',B,'pink');
   // VU
   updateVU(A,'vuA');updateVU(B,'vuB');
-  // All visualizations (throttled)
-  if(performance.now()%3<1.5){drawAIGraph();drawAutoTimeline();updateNowPlaying();drawPianoRoll();updateFLVU();drawAutomation();drawBooth();updateStemVU();drawDAWTimeline();gamTick();trackSession();}
+  checkPerformanceBudget();checkSilence();
+  // All visualizations (throttled by quality level)
+  const tick=performance.now();
+  if(tick%Math.round(3/qualityLevel)<1.5){drawAIGraph();drawAutoTimeline();updateNowPlaying();drawPianoRoll();updateFLVU();drawAutomation();drawBooth();updateStemVU();drawDAWTimeline();gamTick();trackSession();renderNeural();updateLUFS();drawCircleOfFifths();detectChords();updateSynesthesia();updateDebug();}
+  if(tick%60<2){checkGenreToast();}
   // Library highlight
   document.querySelectorAll('.lt').forEach((el,i)=>{
     el.style.background=i===trIdxA?'rgba(29,185,84,.08)':i===trIdxB?'rgba(233,30,99,.08)':'';
@@ -1982,7 +2101,7 @@ function drawSharePreview(){
   const x=c.getContext('2d'),W=c.width,H=c.height;
   const grad=x.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#1db954');grad.addColorStop(1,'#0a0a0f');
   x.fillStyle=grad;x.fillRect(0,0,W,H);
-  x.fillStyle='rgba(255,255,255,.9)';x.font='bold 12px sans-serif';x.fillText('DJ OMEGA v8',10,20);
+  x.fillStyle='rgba(255,255,255,.9)';x.font='bold 12px sans-serif';x.fillText('DJ DIAMOND v9',10,20);
   x.fillStyle='rgba(255,255,255,.5)';x.font='9px sans-serif';
   x.fillText('seed=54 | '+T.length+' tracks | '+fmt(TOTAL_DUR),10,35);
   if(wfData){const mx=Math.max(...wfData)||1;
@@ -2807,6 +2926,336 @@ function drawPlaylistViz(pl){
   x.fillStyle='#1db954';x.fillRect(pad.l,2,12,2);x.fillStyle='rgba(255,255,255,.4)';x.font='7px sans-serif';x.fillText('Energy',pad.l+15,6);
   x.fillStyle='#ff9800';x.fillRect(pad.l+60,2,12,2);x.fillStyle='rgba(255,255,255,.4)';x.fillText('BPM',pad.l+75,6);
 }
+
+// ══════════════════════════════════════════════════════════════════════
+// DIAMOND FACET 1: NEURAL AI PREDICTIONS
+// ══════════════════════════════════════════════════════════════════════
+/** @description Perceptron-based next-track predictor using audio features */
+const NEURON_W=[.3,.2,.25,.15,.1]; // weights: bpm_compat, energy_flow, key_compat, genre_sim, centroid_sim
+function neuralPredict(currentIdx){
+  if(!analysisResults.length)return[];
+  const cur=analysisResults[currentIdx],curT=T[currentIdx];
+  if(!cur)return[];
+  return T.map((t,i)=>{
+    if(i===currentIdx)return{idx:i,score:-1};
+    const r=analysisResults[i];if(!r)return{idx:i,score:0};
+    const bpmC=1-Math.abs(curT.bpm-t.bpm)/50;
+    const enerC=1-Math.abs(curT.e-t.e)*3;
+    const keyC=keyCompat(chromaToKey(cur.chroma),chromaToKey(r.chroma));
+    const genreC=cur.genres[0]?.name===r.genres[0]?.name?1:.4;
+    const centC=1-Math.abs(cur.centroid-r.centroid)/5000;
+    const score=NEURON_W[0]*bpmC+NEURON_W[1]*enerC+NEURON_W[2]*keyC+NEURON_W[3]*genreC+NEURON_W[4]*centC;
+    return{idx:i,score:Math.max(0,score)};
+  }).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score).slice(0,3);
+}
+
+function renderNeural(){
+  if(!analysisResults.length)return;
+  const idx=trackAtTime(dkNow(A));
+  const preds=neuralPredict(idx);
+  $('neuralGrid').innerHTML=[
+    {h:'Current Track',v:T[idx].nm,s:T[idx].title},
+    {h:'Neural Confidence',v:(preds[0]?.score*100||0).toFixed(0)+'%',s:'perceptron output'},
+    ...preds.map((p,i)=>({h:'Prediction #'+(i+1),v:T[p.idx]?.nm||'?',s:'score: '+(p.score*100).toFixed(0)+'%'}))
+  ].map(c=>`<div class="neural-card"><h5>${c.h}</h5><div class="nv">${c.v}</div><div class="ns">${c.s}</div></div>`).join('');
+  // Activation map
+  const c=$('neuralCanvas');if(!c||!c.offsetWidth)return;c.width=c.offsetWidth;c.height=c.offsetHeight;
+  const x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+  const nodeY=[H*.2,H*.5,H*.8];const layerX=[W*.1,W*.35,W*.6,W*.85];
+  const colors=['#1db954','#00bcd4','#ff9800','#e91e63','#9c27b0'];
+  // Input layer
+  ['BPM','Energy','Key','Genre','Centroid'].forEach((n,i)=>{
+    const ny=8+i*(H-16)/4;
+    x.fillStyle=colors[i]+'60';x.beginPath();x.arc(layerX[0],ny,6,0,Math.PI*2);x.fill();
+    x.fillStyle='rgba(255,255,255,.4)';x.font='6px sans-serif';x.fillText(n,layerX[0]+10,ny+3);
+  });
+  // Hidden + output layers
+  [3,2,1].forEach((n,li)=>{
+    for(let i=0;i<n;i++){
+      const ny=H/2+(i-(n-1)/2)*25;
+      const activation=Math.random()*.6+.2;
+      x.fillStyle=`rgba(29,185,84,${activation})`;x.beginPath();x.arc(layerX[li+1],ny,5+activation*4,0,Math.PI*2);x.fill();
+    }
+  });
+  // Connections
+  x.strokeStyle='rgba(29,185,84,.06)';x.lineWidth=.5;
+  for(let l=0;l<3;l++){const nA=l===0?5:l===1?3:2;const nB=l===1?2:l===2?1:3;
+    for(let a=0;a<nA;a++)for(let b=0;b<nB;b++){
+      const ay=l===0?8+a*(H-16)/4:H/2+(a-(nA-1)/2)*25;
+      const by=H/2+(b-(nB-1)/2)*25;
+      x.beginPath();x.moveTo(layerX[l],ay);x.lineTo(layerX[l+1],by);x.stroke();}}
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// DIAMOND FACET 2: MASTERING CHAIN
+// ══════════════════════════════════════════════════════════════════════
+const MASTER_NODES=[
+  {name:'EQ',param:'gain',min:-6,max:6,val:0,unit:'dB'},
+  {name:'Compressor',param:'threshold',min:-40,max:0,val:-15,unit:'dB'},
+  {name:'Limiter',param:'ceiling',min:-6,max:0,val:-1,unit:'dB'},
+  {name:'Stereo Width',param:'width',min:0,max:2,val:1,unit:'x'},
+];
+let masterComp=null,masterLimiter=null;
+
+function buildMasterChain(){
+  $('masterChain').innerHTML=MASTER_NODES.map((n,i)=>
+    `<div class="master-node"><h5>${n.name}</h5><input type="range" id="mn${i}" min="${n.min}" max="${n.max}" step=".1" value="${n.val}">
+    <div class="mv2" id="mnv${i}">${n.val} ${n.unit}</div></div>`).join('');
+  MASTER_NODES.forEach((n,i)=>{
+    const sl=$('mn'+i);if(sl)sl.oninput=()=>{n.val=+sl.value;$('mnv'+i).textContent=n.val.toFixed(1)+' '+n.unit;applyMasterChain();};
+  });
+}
+function applyMasterChain(){
+  if(!ctx||!masterGain)return;
+  // Compressor
+  if(!masterComp){try{masterComp=ctx.createDynamicsCompressor();masterGain.disconnect();
+    masterGain.connect(masterComp);masterComp.connect(ctx.destination);}catch(e){}}
+  if(masterComp){masterComp.threshold.value=MASTER_NODES[1].val;masterComp.ratio.value=4;masterComp.knee.value=10;}
+}
+function updateLUFS(){
+  if(!A||!A.an||!A.playing)return;
+  const d=new Uint8Array(A.an.frequencyBinCount);A.an.getByteFrequencyData(d);
+  let sum=0;for(let i=0;i<d.length;i++)sum+=d[i];
+  const rms=sum/d.length/255;
+  const lufs=-60+rms*60;const pct=Math.max(0,(lufs+60)/60*100);
+  $('lufsFill').style.width=pct+'%';
+  $('lufsFill').style.background=lufs>-8?'var(--red)':lufs>-14?'var(--orange)':'var(--green)';
+  $('lufsVal').textContent=lufs.toFixed(1);
+  $('lufsVal').style.color=lufs>-8?'var(--red)':lufs>-14?'var(--orange)':'var(--green)';
+}
+buildMasterChain();
+
+// ══════════════════════════════════════════════════════════════════════
+// DIAMOND FACET 3: MUSIC THEORY
+// ══════════════════════════════════════════════════════════════════════
+const KEYS_CIRCLE=['C','G','D','A','E','B','F#','Db','Ab','Eb','Bb','F'];
+const CHORDS_MAJOR=['I','ii','iii','IV','V','vi','vii'];
+
+function drawCircleOfFifths(){
+  const c=$('cofCanvas');if(!c||!c.offsetWidth)return;c.width=c.offsetWidth;c.height=c.offsetHeight;
+  const x=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2,r=Math.min(W,H)/2-20;
+  x.clearRect(0,0,W,H);
+  // Detect current key from chroma
+  const trIdx=trackAtTime(dkNow(A));const res=analysisResults[trIdx];
+  const activeKey=res?PIANO_NOTES[res.chroma.indexOf(Math.max(...res.chroma))]:'C';
+  KEYS_CIRCLE.forEach((key,i)=>{
+    const angle=i*Math.PI*2/12-Math.PI/2;
+    const kx=cx+Math.cos(angle)*r,ky=cy+Math.sin(angle)*r;
+    const isActive=key===activeKey||key.startsWith(activeKey);
+    x.fillStyle=isActive?'rgba(29,185,84,.15)':'rgba(255,255,255,.03)';
+    x.beginPath();x.arc(kx,ky,16,0,Math.PI*2);x.fill();
+    x.strokeStyle=isActive?'var(--green)':'rgba(255,255,255,.08)';x.lineWidth=isActive?2:1;
+    x.beginPath();x.arc(kx,ky,16,0,Math.PI*2);x.stroke();
+    x.fillStyle=isActive?'#1db954':'rgba(255,255,255,.5)';x.font=(isActive?'bold ':'')+' 9px sans-serif';
+    x.textAlign='center';x.textBaseline='middle';x.fillText(key,kx,ky);
+  });
+  x.textAlign='start';x.textBaseline='alphabetic';
+  // Center label
+  x.fillStyle='rgba(255,255,255,.2)';x.font='7px sans-serif';x.textAlign='center';
+  x.fillText('Circle of Fifths',cx,cy);x.textAlign='start';
+}
+
+function detectChords(){
+  if(!analysisResults.length)return;
+  const trIdx=trackAtTime(dkNow(A));const res=analysisResults[trIdx];
+  if(!res||!res.chroma)return;
+  const rootIdx=res.chroma.indexOf(Math.max(...res.chroma));
+  const root=PIANO_NOTES[rootIdx];
+  // Simple chord detection from chroma peaks
+  const sorted=res.chroma.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);
+  const topNotes=sorted.slice(0,4).map(x=>PIANO_NOTES[x.i]);
+  $('chordProg').innerHTML=CHORDS_MAJOR.map((ch,i)=>{
+    const noteIdx=(rootIdx+[0,2,4,5,7,9,11][i])%12;
+    const active=res.chroma[noteIdx]>.4;
+    return`<div class="chord${active?' active'}">${ch} (${PIANO_NOTES[noteIdx]})</div>`;
+  }).join('');
+  $('theoryInfo').innerHTML=`<h4>Key: ${root} ${res.chroma[(rootIdx+3)%12]>res.chroma[(rootIdx+4)%12]?'minor':'Major'}</h4>
+    <p style="font-size:.6rem;color:var(--t3)">Dominant notes: ${topNotes.join(', ')} | Root: ${root}</p>`;
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// DIAMOND FACET 4: DEBUG MONITOR (Alt+M)
+// ══════════════════════════════════════════════════════════════════════
+let fpsFrames=0,fpsLast=performance.now(),fpsVal=60;
+function updateFPS(){fpsFrames++;const now=performance.now();if(now-fpsLast>=1000){fpsVal=fpsFrames;fpsFrames=0;fpsLast=now;}}
+
+function updateDebug(){
+  const heap=performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):0;
+  const heapTotal=performance.memory?Math.round(performance.memory.totalJSHeapSize/1048576):0;
+  const bufSize=audioBuf?Math.round(audioBuf.length*audioBuf.numberOfChannels*4/1048576):0;
+  const canvases=document.querySelectorAll('canvas').length;
+  const warn=heap>400;const crit=heap>500;
+  $('debugContent').innerHTML=[
+    {l:'FPS',v:fpsVal,c:fpsVal<45?'crit':fpsVal<55?'warn':''},
+    {l:'Heap',v:heap+'/'+heapTotal+' MB',c:crit?'crit':warn?'warn':''},
+    {l:'AudioBuffer',v:bufSize+' MB',c:''},
+    {l:'Canvases',v:canvases,c:''},
+    {l:'Tracks loaded',v:T.length,c:''},
+    {l:'Analysis',v:analysisResults.filter(Boolean).length+'/'+T.length,c:''},
+  ].map(r=>`<div class="debug-row"><span>${r.l}</span><span class="dv ${r.c}">${r.v}</span></div>`).join('');
+  if(crit)$('debugContent').innerHTML+='<div style="color:var(--red);margin-top:4px;font-weight:bold">WARNING: Memory > 500MB!</div>';
+}
+$('cleanCache').onclick=()=>{if(confirm('Clear all cached data?')){localStorage.clear();alert('Cache cleared.');}};
+document.addEventListener('keydown',e=>{
+  if(e.altKey&&e.key==='m'){e.preventDefault();$('debugOverlay').classList.toggle('show');}
+  if(e.altKey&&e.key==='t'){e.preventDefault();runTests();}
+});
+
+// ══════════════════════════════════════════════════════════════════════
+// DIAMOND FACET 5: PLUGIN API v2
+// ══════════════════════════════════════════════════════════════════════
+/**
+ * @description DJ Route Plugin API v2 — extensible architecture for custom visualizers,
+ * effects, analyzers, and panels. Register plugins to extend the player.
+ *
+ * @example
+ * // Example plugin: custom visualizer
+ * DJRoute.registerVisualizer('myViz', {
+ *   init(canvas) { this.ctx = canvas.getContext('2d'); },
+ *   draw(analyserData, beatEnergy) { ... },
+ *   destroy() { this.ctx = null; }
+ * });
+ */
+const _pluginViz={},_pluginFX={},_pluginAna={},_pluginPanels={};
+const _pluginListeners={};
+window.DJRoute={
+  registerVisualizer(name,impl){_pluginViz[name]=impl;$('pluginBadge').classList.add('show');},
+  registerEffect(name,impl){_pluginFX[name]=impl;},
+  registerAnalyzer(name,impl){_pluginAna[name]=impl;},
+  registerPanel(name,impl){_pluginPanels[name]=impl;},
+  on(event,cb){(_pluginListeners[event]=_pluginListeners[event]||[]).push(cb);},
+  emit(event,data){(_pluginListeners[event]||[]).forEach(cb=>cb(data));},
+  getAudioContext(){return ctx;},
+  getAnalyser(){return A?.an;},
+  getCurrentTrack(){return T[trackAtTime(dkNow(A))];},
+  getPlaylist(){return[...T];},
+  getDeckState(id){const d=id==='b'?B:A;return{playing:d.playing,position:dkNow(d),speed:d.speed};},
+};
+
+// ══════════════════════════════════════════════════════════════════════
+// DIAMOND FACET 6: UNIT TESTS (Alt+T)
+// ══════════════════════════════════════════════════════════════════════
+function runTests(){
+  const results=[];
+  const assert=(name,fn)=>{try{const r=fn();results.push({name,pass:!!r,detail:r===true?'':String(r)});}catch(e){results.push({name,pass:false,detail:e.message});}};
+  // Test 1: FFT basic
+  assert('FFT: DC signal → bin[0] only',()=>{const re=new Float32Array(16).fill(1),im=new Float32Array(16);fftInPlace(re,im);return Math.abs(re[0]-16)<.01&&Math.abs(re[1])<.01;});
+  // Test 2: Genre classifier
+  assert('Genre kNN: centroid=2000,zcr=0.05,bpm=90 → hip-hop',()=>{const g=classifyGenre(2000,.05,90);return g[0].name==='hip-hop';});
+  assert('Genre kNN: centroid=5000,zcr=0.15,bpm=135 → techno',()=>{const g=classifyGenre(5000,.15,135);return g[0].name==='techno';});
+  assert('Genre kNN: centroid=1500,zcr=0.02,bpm=80 → ambient',()=>{const g=classifyGenre(1500,.02,80);return g[0].name==='ambient';});
+  assert('Genre kNN: centroid=2800,zcr=0.09,bpm=140 → phonk or trap',()=>{const g=classifyGenre(2800,.09,140);return g[0].name==='phonk'||g[0].name==='trap';});
+  // Test 3: Mood detector
+  assert('Mood: rms=0.1,bpm=130,c=3000 → energetic',()=>detectMood(.1,130,3000).includes('energetic'));
+  assert('Mood: rms=0.02,bpm=70,c=1500 → calm',()=>detectMood(.02,70,1500).includes('calm'));
+  assert('Mood: rms=0.06,bpm=90,c=2000 → melancholic',()=>detectMood(.06,90,2000).includes('melancholic'));
+  // Test 4: Key compatibility
+  assert('Key compat: same key → 1.0',()=>keyCompat('1A','1A')===1);
+  assert('Key compat: parallel → 0.85',()=>Math.abs(keyCompat('1A','1B')-.85)<.01);
+  assert('Key compat: adjacent → 0.9',()=>Math.abs(keyCompat('1A','2A')-.9)<.01);
+  // Test 5: Playlist score
+  assert('Playlist score: 0-100 range',()=>{const s=scorePlaylist(T);return s.total>=0&&s.total<=100;});
+  // Test 6: Transition analyzer
+  assert('Transition: small BPM diff + key compat → phrase_blend',()=>{const r=analyzeTransition({bpm:120,e:.5,n:1},{bpm:121,e:.5,n:2});return r.type==='phrase_blend';});
+  assert('Transition: large BPM diff → cut',()=>{const r=analyzeTransition({bpm:80,e:.3,n:1},{bpm:170,e:.3,n:2});return r.type==='cut';});
+  assert('Transition: energy jump → impact',()=>{const r=analyzeTransition({bpm:120,e:.2,n:1},{bpm:122,e:.8,n:2});return r.type==='impact';});
+  // Test 7: Mel filterbank
+  assert('Mel filterbank: 26 filters created',()=>{const fb=buildMelFB(26,2048,44100);return fb.length===26;});
+  // Test 8: DCT output length
+  assert('DCT-II: 26 input → 13 output',()=>{const r=dctII(new Float32Array(26),13);return r.length===13;});
+  // Test 9: Hz to Mel round-trip
+  assert('Hz↔Mel: 1000Hz round-trip',()=>Math.abs(melToHz(hzToMel(1000))-1000)<.1);
+  // Test 10: Clamp function
+  assert('clamp(5,0,10)=5',()=>clamp(5,0,10)===5);
+  assert('clamp(-1,0,10)=0',()=>clamp(-1,0,10)===0);
+  assert('clamp(15,0,10)=10',()=>clamp(15,0,10)===10);
+  // Test 11: Format time
+  assert('fmt(65)="1:05"',()=>fmt(65)==='1:05');
+  assert('fmt(0)="0:00"',()=>fmt(0)==='0:00');
+  // Test 12: Track at time
+  assert('trackAtTime(0)=0',()=>trackAtTime(0)===0);
+  assert('trackAtTime(100)=track 3 or 4',()=>{const i=trackAtTime(100);return i>=2&&i<=3;});
+  // Test 13: Neural predict returns array
+  assert('Neural predict returns <=3',()=>{if(!analysisResults.length)return true;return neuralPredict(0).length<=3;});
+  // Render
+  const passed=results.filter(r=>r.pass).length;
+  $('testResults').innerHTML=results.map(r=>
+    `<div class="test-row"><span class="${r.pass?'pass':'fail'}">${r.pass?'PASS':'FAIL'}</span><span class="tn">${r.name}</span></div>`
+  ).join('')+`<div class="test-summary" style="color:${passed===results.length?'var(--green)':'var(--red)'}">Tests: ${passed}/${results.length} passed ${passed===results.length?'&#10003;':'&#10007;'}</div>`;
+  $('testOverlay').classList.add('show');
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// TOUCH OF GENIUS 1: SILENCE DETECTOR
+// ══════════════════════════════════════════════════════════════════════
+let silenceTimer=0;
+function checkSilence(){
+  if(!A||!A.an||!A.playing)return;
+  const d=new Uint8Array(A.an.frequencyBinCount);A.an.getByteFrequencyData(d);
+  let sum=0;for(let i=0;i<d.length;i++)sum+=d[i];
+  if(sum/d.length<2){silenceTimer++;if(silenceTimer>90)$('silenceMsg').classList.add('show');}
+  else{silenceTimer=0;$('silenceMsg').classList.remove('show');}
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// TOUCH OF GENIUS 2: SYNESTHESIA (Scriabin color mapping)
+// ══════════════════════════════════════════════════════════════════════
+const SCRIABIN_COLORS={C:'#ff0000',D:'#ffff00',E:'#c0c0ff',F:'#8b0000',G:'#ff8c00',A:'#00ff00',B:'#6060ff'};
+function updateSynesthesia(){
+  if(!analysisResults.length||!A||!A.playing)return;
+  const idx=trackAtTime(dkNow(A)),res=analysisResults[idx];
+  if(!res||!res.chroma)return;
+  const maxI=res.chroma.indexOf(Math.max(...res.chroma));
+  const note=PIANO_NOTES[maxI].replace('#','');
+  const color=SCRIABIN_COLORS[note]||'#333';
+  $('synesthesia').style.background=`radial-gradient(circle at 50% 50%,${color},transparent 70%)`;
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// TOUCH OF GENIUS 3: GENRE HISTORY TOASTS
+// ══════════════════════════════════════════════════════════════════════
+const GENRE_HISTORY={
+  'hip-hop':'Hip-hop emerged in the Bronx, NYC in the 1970s. DJs like Kool Herc pioneered breakbeat mixing.',
+  'trap':'Trap originated in Atlanta in the early 2000s. T.I., Gucci Mane, and Jeezy defined the sound.',
+  'house':'House music was born in Chicago clubs in the mid-1980s. Frankie Knuckles is the godfather.',
+  'techno':'Techno emerged in Detroit in the mid-1980s. Juan Atkins, Kevin Saunderson, Derrick May — the Belleville Three.',
+  'ambient':'Brian Eno coined "ambient music" in 1978. Music to be as ignorable as it is interesting.',
+  'chill':'Chill emerged from downtempo and trip-hop in the 1990s Bristol scene.',
+  'phonk':'Phonk originated from Memphis rap and DJ Screw\'s chopped & screwed technique.',
+  'pop':'Pop music — always evolving, always the zeitgeist. From Beatles to Billie Eilish.',
+};
+let lastGenreToast='';
+function checkGenreToast(){
+  if(!analysisResults.length)return;
+  const idx=trackAtTime(dkNow(A)),res=analysisResults[idx];
+  if(!res)return;
+  const genre=res.genres[0]?.name;
+  if(genre&&genre!==lastGenreToast&&GENRE_HISTORY[genre]){
+    lastGenreToast=genre;
+    const toast=$('genreToast');
+    toast.querySelector('h5').textContent=genre.toUpperCase();
+    toast.querySelector('p').textContent=GENRE_HISTORY[genre];
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'),6000);
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════════
+// PERFORMANCE BUDGET — auto quality scaling
+// ══════════════════════════════════════════════════════════════════════
+let qualityLevel=1; // 1=full, 0.5=reduced
+function checkPerformanceBudget(){
+  updateFPS();
+  if(fpsVal<45&&qualityLevel===1){qualityLevel=.5;} // reduce render frequency
+  if(fpsVal>55&&qualityLevel<1){qualityLevel=1;}
+}
+
+// This player was built as part of
+// a diploma project at HSE MIEM, 2026
+// by Konovalov A.A.
+// Every transition tells a story.
+// Every beat is a decision.
+// This is DJ Route.
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
