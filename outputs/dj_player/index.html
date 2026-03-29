@@ -6,20 +6,28 @@
 <title>DJ Mix Player — COSMIC v2</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#0a0a0f;color:#e0e0e0;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+@keyframes gradTitle{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 8px 40px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05),0 0 0 rgba(29,185,84,0)}50%{box-shadow:0 8px 40px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05),0 0 30px rgba(29,185,84,.08)}}
+@keyframes vinylSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+body{background:#06060b;color:#e0e0e0;font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
 canvas#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .app{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding-bottom:40px}
-h1{font-size:1.6rem;margin:20px 0 2px;color:#fff;letter-spacing:2px;text-shadow:0 0 20px rgba(29,185,84,.4)}
-.subtitle{font-size:.82rem;color:#666;margin-bottom:16px;letter-spacing:.5px}
-.player-wrap{width:min(780px,95vw);background:rgba(14,14,22,.85);backdrop-filter:blur(16px);border-radius:20px;padding:24px;box-shadow:0 8px 40px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.04)}
+h1{font-size:1.7rem;margin:20px 0 2px;letter-spacing:3px;background:linear-gradient(135deg,#1db954,#1ed760,#a8e6cf,#1db954);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradTitle 4s ease infinite}
+.subtitle{font-size:.82rem;color:#555;margin-bottom:16px;letter-spacing:.5px}
+.player-wrap{width:min(780px,95vw);background:rgba(12,12,20,.88);backdrop-filter:blur(20px);border-radius:22px;padding:26px;border:1px solid rgba(255,255,255,.05);animation:pulseGlow 4s ease infinite,fadeIn .6s ease;transition:border-color .3s}
+.player-wrap:hover{border-color:rgba(29,185,84,.12)}
 
 /* Drop zone */
-.drop-zone{border:2px dashed #333;border-radius:14px;padding:48px 20px;text-align:center;color:#555;transition:.3s;position:relative;overflow:hidden}
-.drop-zone::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(29,185,84,.03),transparent 70%);pointer-events:none}
-.drop-zone.over{border-color:#1db954;color:#1db954;background:rgba(10,26,10,.5)}
+.drop-zone{border:2px dashed #2a2a3a;border-radius:16px;padding:52px 20px;text-align:center;color:#555;transition:.4s;position:relative;overflow:hidden}
+.drop-zone::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(29,185,84,.04),transparent 60%);pointer-events:none;transition:.4s}
+.drop-zone:hover{border-color:#1db954;transform:scale(1.01)}
+.drop-zone:hover::before{background:radial-gradient(circle at 50% 50%,rgba(29,185,84,.08),transparent 60%)}
+.drop-zone.over{border-color:#1db954;color:#1db954;background:rgba(10,26,10,.5);transform:scale(1.02)}
 .drop-zone input{display:none}
 .drop-zone label{cursor:pointer;display:block}
-.drop-zone .icon{font-size:2.5rem;margin-bottom:12px;display:block}
+.drop-zone .icon{font-size:3rem;margin-bottom:14px;display:block;filter:grayscale(.5);transition:.3s}
+.drop-zone:hover .icon{filter:grayscale(0)}
 
 /* Viz */
 .viz-main{position:relative;height:200px;margin-bottom:12px;border-radius:12px;overflow:hidden;background:#08080e}
@@ -30,9 +38,12 @@ canvas#waveform{width:100%;height:56px;border-radius:10px;background:rgba(13,13,
 /* Controls */
 .controls{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .btn{border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;font-family:inherit}
-.btn-play{width:48px;height:48px;background:linear-gradient(135deg,#1db954,#1ed760);color:#fff;font-size:1.3rem;box-shadow:0 4px 20px rgba(29,185,84,.3)}
-.btn-play:hover{transform:scale(1.1);box-shadow:0 4px 28px rgba(29,185,84,.5)}
+.btn-play{width:52px;height:52px;background:linear-gradient(135deg,#1db954,#1ed760);color:#fff;font-size:1.3rem;box-shadow:0 4px 20px rgba(29,185,84,.3);position:relative}
+.btn-play::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(29,185,84,.2);transition:.3s}
+.btn-play:hover{transform:scale(1.12);box-shadow:0 4px 30px rgba(29,185,84,.5)}
+.btn-play:hover::before{border-color:rgba(29,185,84,.5);inset:-6px}
 .btn-play.playing{background:linear-gradient(135deg,#e74c3c,#c0392b);box-shadow:0 4px 20px rgba(231,76,60,.3)}
+.btn-play.playing::before{border-color:rgba(231,76,60,.3);animation:vinylSpin 2s linear infinite}
 .btn-sm{width:32px;height:32px;background:rgba(255,255,255,.06);color:#aaa;font-size:.85rem}
 .btn-sm:hover{background:rgba(255,255,255,.12);color:#fff}
 .btn-sm.active{background:rgba(29,185,84,.2);color:#1db954;box-shadow:0 0 8px rgba(29,185,84,.3)}
@@ -69,10 +80,12 @@ canvas#waveform{width:100%;height:56px;border-radius:10px;background:rgba(13,13,
 /* Tracks */
 .tracks{margin-top:14px}
 .tracks h3{font-size:.78rem;color:#555;margin-bottom:8px;text-transform:uppercase;letter-spacing:1.5px}
-.track{display:flex;align-items:center;padding:7px 12px;border-radius:8px;margin-bottom:3px;transition:.2s;font-size:.82rem;cursor:pointer;border-left:3px solid transparent}
-.track:hover{background:rgba(255,255,255,.04)}
-.track.active{background:rgba(29,185,84,.08);border-left-color:#1db954}
-.track.active .name{color:#fff}
+.track{display:flex;align-items:center;padding:8px 12px;border-radius:10px;margin-bottom:3px;transition:.3s;font-size:.82rem;cursor:pointer;border-left:3px solid transparent;position:relative;overflow:hidden}
+.track::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,185,84,.08),transparent);opacity:0;transition:.3s;pointer-events:none}
+.track:hover{background:rgba(255,255,255,.04);transform:translateX(2px)}
+.track.active{background:rgba(29,185,84,.06);border-left-color:#1db954}
+.track.active::before{opacity:1}
+.track.active .name{color:#fff;text-shadow:0 0 8px rgba(29,185,84,.2)}
 .track .num{width:24px;color:#444;text-align:center;flex-shrink:0;font-size:.75rem}
 .track .name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#999}
 .track .energy-bar{width:40px;height:4px;background:rgba(255,255,255,.06);border-radius:2px;margin:0 8px;flex-shrink:0;overflow:hidden}
