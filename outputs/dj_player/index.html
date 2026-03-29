@@ -418,6 +418,20 @@ function drawRadial(){
     i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
   }
   ctx.closePath();ctx.stroke();
+
+  // Vinyl center disc
+  const vr=maxR*.12;
+  const vGrd=ctx.createRadialGradient(cx,cy,0,cx,cy,vr);
+  vGrd.addColorStop(0,'rgba(40,40,50,.9)');vGrd.addColorStop(.6,'rgba(25,25,35,.8)');vGrd.addColorStop(1,'rgba(15,15,20,.6)');
+  ctx.fillStyle=vGrd;ctx.beginPath();ctx.arc(cx,cy,vr,0,Math.PI*2);ctx.fill();
+  // Vinyl grooves
+  for(let r=vr*.3;r<vr;r+=3){
+    ctx.strokeStyle=`rgba(255,255,255,${.03+beatEnergy*.02})`;ctx.lineWidth=.5;
+    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+  }
+  // Center dot
+  ctx.fillStyle=`rgba(29,185,84,${.5+beatEnergy*.5})`;
+  ctx.beginPath();ctx.arc(cx,cy,3,0,Math.PI*2);ctx.fill();
 }
 
 // ─── SPECTROGRAM ─────────────────────────────────────────────────────
@@ -517,13 +531,20 @@ function drawBg(){
   const t=performance.now()/1000;
 
   for(const p of particles){
-    p.y-=p.speed+beatEnergy*p.speed*3;
+    p.y-=p.speed+beatEnergy*p.speed*4;
+    p.x+=Math.sin(t*.5+p.phase)*.15;
     if(p.y<0){p.y=H;p.x=Math.random()*W;}
     const twinkle=Math.sin(t*2+p.phase)*.3+.7;
-    const alpha=(p.brightness+beatEnergy*.3)*twinkle;
-    const hue=beatEnergy>.3?140:220;
+    const alpha=(p.brightness+beatEnergy*.4)*twinkle;
+    const hue=beatEnergy>.3?(140+Math.sin(t)*30):(220+p.phase*10);
+    const r=p.r+beatEnergy*2;
     ctx.fillStyle=`hsla(${hue},60%,70%,${alpha})`;
-    ctx.beginPath();ctx.arc(p.x,p.y,p.r+beatEnergy*1.5,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();
+    // Glow on beat
+    if(beatEnergy>.5&&p.brightness>.4){
+      ctx.fillStyle=`hsla(${hue},80%,60%,${alpha*.3})`;
+      ctx.beginPath();ctx.arc(p.x,p.y,r*3,0,Math.PI*2);ctx.fill();
+    }
   }
 }
 
