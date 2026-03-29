@@ -1,0 +1,17 @@
+{
+  "name": "DJ UNIVERSE v4",
+  "short_name": "DJ Universe",
+  "description": "AI-powered DJ mix player — seed=54, v6.15 production",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#06060b",
+  "theme_color": "#1db954",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%2306060b' stroke='%231db954' stroke-width='3'/><circle cx='50' cy='50' r='20' fill='none' stroke='%231db954' stroke-width='2'/><circle cx='50' cy='50' r='5' fill='%231db954'/></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
