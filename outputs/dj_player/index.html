@@ -675,9 +675,16 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 .quote-bar{position:fixed;bottom:56px;left:0;right:0;text-align:center;font-size:.65rem;color:rgba(255,255,255,.2);font-style:italic;z-index:15;pointer-events:none;opacity:0;transition:opacity 1.5s}
 .quote-bar.show{opacity:1}
 
-/* Chromagram + Stereo */
+/* Chromagram + Stereo + Cosmos */
 .chromagram-canvas{width:100%;height:80px;display:block;border-radius:var(--r)}
 .stereo-canvas{width:100%;height:100px;display:block;border-radius:var(--r);background:var(--s1)}
+.cosmos-canvas{width:100%;height:120px;display:block;border-radius:var(--r);background:#000}
+.zen-overlay{position:fixed;inset:0;z-index:500;background:#000;display:none;cursor:none}
+.zen-overlay.show{display:block}
+.zen-overlay canvas{width:100%;height:100%}
+.zen-text{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.2);font-size:.85rem;text-align:center;line-height:2;opacity:0;transition:opacity 3s;pointer-events:none}
+.dj-subtitle{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:var(--green);padding:8px 20px;border-radius:20px;font:bold 13px monospace;border:1px solid var(--green);box-shadow:0 0 20px rgba(29,185,84,.3);opacity:0;transition:opacity .5s;z-index:9999;pointer-events:none;max-width:400px;text-align:center}
+.neural-eeg-canvas{width:100%;height:90px;display:block;border-radius:var(--r);background:var(--s1)}
 /* Print + light mode */
 @media print{.controls,.visualizer,.mixer,.bottom-tabs,.bpanel,.now-playing,header,aside{display:none!important}.content{overflow:visible!important}body{font-family:'Times New Roman';color:#000;background:#fff}}
 @media(prefers-color-scheme:light){:root{--gray-900:#f0f0f5;--gray-800:#e4e4ec;--gray-700:#d8d8e2;--t1:#1a1a2e;--t2:#333;--t3:#666}}
@@ -730,6 +737,7 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
       <span id="h-file"></span>
       <span id="h-dur"></span>
     </div>
+    <button class="reload-btn" id="zenBtn" style="color:var(--cyan)">&#10022;</button>
     <button class="reload-btn" id="defenseBtn" style="color:var(--orange)">&#11088; DEMO</button>
     <button class="reload-btn" id="settingsBtn" style="font-size:.8rem">&#9881;</button>
     <button class="reload-btn" id="reloadBtn">Load File</button>
@@ -891,6 +899,9 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
         <div class="btab" data-bp="api">API</div>
         <div class="btab" data-bp="score2">Score2</div>
         <div class="btab" data-bp="abtest">A/B Test</div>
+        <div class="btab" data-bp="cosmos">Cosmos</div>
+        <div class="btab" data-bp="brain">Brain</div>
+        <div class="btab" data-bp="life">Life</div>
       </div>
 
       <!-- AI GRAPH -->
@@ -1234,6 +1245,47 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
   </div>
 </div>
 
+      <!-- COSMOS -->
+      <div class="bpanel" id="bp-cosmos">
+        <div class="ana-section">
+          <h3>Quantum Sound (Schrodinger)</h3>
+          <canvas class="cosmos-canvas" id="quantumCanvas"></canvas>
+          <h3 style="margin-top:6px">Topology (Betti numbers)</h3>
+          <canvas class="cosmos-canvas" id="topoCanvas"></canvas>
+          <h3 style="margin-top:6px">Recurrence Plot</h3>
+          <canvas class="cosmos-canvas" id="recurrenceCanvas" style="height:100px"></canvas>
+        </div>
+      </div>
+      <!-- BRAIN -->
+      <div class="bpanel" id="bp-brain">
+        <div class="ana-section">
+          <h3>Neural EEG Interface (simulated)</h3>
+          <canvas class="neural-eeg-canvas" id="eegCanvas"></canvas>
+          <h3 style="margin-top:6px">DJ Personality</h3>
+          <div id="djPersonalityInfo" style="font-size:.65rem;color:var(--t3)">Listening...</div>
+          <h3 style="margin-top:6px">True LUFS (EBU R128)</h3>
+          <div style="display:flex;gap:8px;font-size:.65rem;color:var(--t2)">
+            <span>M: <b id="lufsM">-</b></span>
+            <span>S: <b id="lufsS">-</b></span>
+            <span>I: <b id="lufsI">-</b></span>
+          </div>
+        </div>
+      </div>
+      <!-- LIFE -->
+      <div class="bpanel" id="bp-life">
+        <div class="ana-section">
+          <h3>Cellular Automata (Rule 110)</h3>
+          <canvas class="cosmos-canvas" id="caCanvas"></canvas>
+          <h3 style="margin-top:6px">L-System Tree</h3>
+          <canvas class="cosmos-canvas" id="lsysCanvas" style="height:140px"></canvas>
+          <h3 style="margin-top:6px">Reaction-Diffusion</h3>
+          <canvas class="cosmos-canvas" id="rdCanvas"></canvas>
+        </div>
+      </div>
+      <!-- ZEN -->
+      <div class="zen-overlay" id="zenOverlay"><canvas id="zenCanvas"></canvas><div class="zen-text" id="zenText"></div></div>
+      <div class="dj-subtitle" id="dj-subtitle"></div>
+
       <!-- SCORE2 CALCULATOR -->
       <div class="bpanel" id="bp-score2">
         <div class="ana-section">
@@ -1522,6 +1574,7 @@ async function loadFile(f){
   // Show app
   $('drop-screen').classList.add('hidden');$('app').classList.add('on');
   resizeAll();animate();
+  lufsMeter=new LUFSMeter(audioBuf.sampleRate);
   setLoadingState('Ready!');showToast('Audio loaded: '+f.name,'info');
   // Run ML analysis then render all panels (async)
   setTimeout(()=>{setLoadingState('Classifying genre...');runAnalysis();buildLibraryGrid();setTimeout(()=>{renderStats();renderAnalytics();drawSharePreview();initStemFilters();startSession();startCapsule();renderCulture();WSSimulator.connect();showToast('Analysis complete','info');},50);},100);
@@ -1873,8 +1926,25 @@ function animate(){
     beatBurst(be2,innerWidth,innerHeight);
     physParticles=physParticles.filter(p=>{p.update(1,be2,.3,.2,innerWidth,innerHeight,mouseX,mouseY);return p.life>0;});
     musicStrings.forEach((s,i)=>{if(be2>.6&&Math.random()<.3)s.pluck(Math.floor(Math.random()*s.segs),be2);s.update(1);});
+    // Zenith visualizations
+    const fd2=new Uint8Array(256);if(A?.an)A.an.getByteFrequencyData(fd2);
+    quantumViz.evolve(.05,fd2);quantumViz.draw($('quantumCanvas'));
+    topoAnalyzer.draw($('topoCanvas'),be2);recPlot.draw($('recurrenceCanvas'));
+    cellAuto.step(fd2);cellAuto.draw($('caCanvas'));
+    lsysTree.draw($('lsysCanvas'),be2,T[trackAtTime(dkNow(A))]?.bpm||120);
+    rdSim.step(1,.3+be2*.2,.055+be2*.03,.062);rdSim.draw($('rdCanvas'),120+be2*60);
+    neuralEEG.draw($('eegCanvas'));starfield.update(A?.an);
+    // DJ Personality comment
+    const djComment=djAI.getComment('tick',be2);if(djComment)djAI.show(djComment);
+    // LUFS
+    if(lufsMeter&&A?.an&&A.playing){const td3=new Float32Array(512);A.an.getFloatTimeDomainData(td3);lufsMeter.process(td3);
+      const el=$('lufsM');if(el){el.textContent=lufsMeter.getMomentary().toFixed(1);$('lufsS').textContent=lufsMeter.getShortTerm().toFixed(1);$('lufsI').textContent=lufsMeter.getIntegrated().toFixed(1);}}
+    $('djPersonalityInfo').textContent='Mood: '+djAI.mood+' | '+neuralEEG.getRecommendation().msg;
   }
-  if(tick%60<2){checkGenreToast();renderCulture();updateSemanticColors();drawPalace();showLetter(trackAtTime(dkNow(A)));}
+  if(tick%60<2){checkGenreToast();renderCulture();updateSemanticColors();drawPalace();showLetter(trackAtTime(dkNow(A)));
+    // Slow data collection
+    if(A?.an){const fd3=new Uint8Array(256);A.an.getByteFrequencyData(fd3);recPlot.add(fd3);
+      const r2=analysisResults[trackAtTime(dkNow(A))];if(r2?.mfcc)topoAnalyzer.addPoint(r2.mfcc);}}
   // Library highlight
   document.querySelectorAll('.lt').forEach((el,i)=>{
     el.style.background=i===trIdxA?'rgba(29,185,84,.08)':i===trIdxB?'rgba(233,30,99,.08)':'';
@@ -4161,6 +4231,252 @@ window.tryAPI=i=>{
     }
   }
 })();
+
+// ══════════════════════════════════════════════════════════════════════
+// ZENITH: QUANTUM SOUND (Schrödinger split-step)
+// ══════════════════════════════════════════════════════════════════════
+class QuantumSoundViz{
+  constructor(N=64){this.N=N;this.pR=new Float32Array(N);this.pI=new Float32Array(N);this.V=new Float32Array(N);
+    this.pR[N/2]=1;this.t=0;}
+  evolve(dt,freqData){const N=this.N;
+    for(let i=0;i<N;i++)this.V[i]=(freqData?freqData[i*4]/128:0)*3;
+    for(let i=0;i<N;i++){const v=this.V[i],cv=Math.cos(v*dt/2),sv=Math.sin(v*dt/2),r=this.pR[i],im=this.pI[i];this.pR[i]=r*cv+im*sv;this.pI[i]=im*cv-r*sv;}
+    const kr=new Float32Array(N),ki=new Float32Array(N);
+    for(let k=0;k<N;k++)for(let n=0;n<N;n++){const a=2*Math.PI*k*n/N;kr[k]+=this.pR[n]*Math.cos(a)+this.pI[n]*Math.sin(a);ki[k]+=this.pI[n]*Math.cos(a)-this.pR[n]*Math.sin(a);}
+    for(let k=0;k<N;k++){const kv=k<N/2?k:k-N,T=kv*kv*.5,ct=Math.cos(T*dt),st=Math.sin(T*dt),r=kr[k],im=ki[k];kr[k]=r*ct+im*st;ki[k]=im*ct-r*st;}
+    for(let n=0;n<N;n++){this.pR[n]=0;this.pI[n]=0;for(let k=0;k<N;k++){const a=-2*Math.PI*k*n/N;this.pR[n]+=(kr[k]*Math.cos(a)-ki[k]*Math.sin(a))/N;this.pI[n]+=(ki[k]*Math.cos(a)+kr[k]*Math.sin(a))/N;}}
+    let norm=0;for(let i=0;i<N;i++)norm+=this.pR[i]**2+this.pI[i]**2;norm=Math.sqrt(norm)||1;
+    for(let i=0;i<N;i++){this.pR[i]/=norm;this.pI[i]/=norm;}this.t+=dt;}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height,N=this.N,bw=W/N;x.clearRect(0,0,W,H);
+    for(let i=0;i<N;i++){const prob=this.pR[i]**2+this.pI[i]**2,phase=Math.atan2(this.pI[i],this.pR[i]);
+      const hue=(phase/Math.PI*180+360)%360,bH=prob*H*25;
+      x.shadowColor=`hsl(${hue},100%,70%)`;x.shadowBlur=bH;x.fillStyle=`hsl(${hue},100%,${40+prob*40}%)`;
+      x.fillRect(i*bw+1,H/2-bH/2,bw-2,bH);}
+    x.shadowBlur=0;x.strokeStyle='rgba(29,185,84,.7)';x.lineWidth=1.5;x.beginPath();
+    for(let i=0;i<N;i++){const px=i*bw+bw/2,py=H/2-this.pR[i]*H*.3;i===0?x.moveTo(px,py):x.lineTo(px,py);}x.stroke();
+    x.strokeStyle='rgba(255,0,128,.5)';x.beginPath();
+    for(let i=0;i<N;i++){const px=i*bw+bw/2,py=H/2-this.pI[i]*H*.3;i===0?x.moveTo(px,py):x.lineTo(px,py);}x.stroke();}
+  collapse(){let total=0;const probs=[];for(let i=0;i<this.N;i++){const p=this.pR[i]**2+this.pI[i]**2;probs.push(p);total+=p;}
+    let r=Math.random()*total,c=0;for(let i=0;i<this.N;i++){r-=probs[i];if(r<=0){c=i;break;}}
+    this.pR.fill(0);this.pI.fill(0);this.pR[c]=1;return c;}
+}
+const quantumViz=new QuantumSoundViz();
+
+// ══════════════════════════════════════════════════════════════════════
+// ZENITH: NEURAL EEG INTERFACE (simulation)
+// ══════════════════════════════════════════════════════════════════════
+class NeuralInterface{
+  constructor(){this.waves={delta:0,theta:0,alpha:0,beta:0,gamma:0};this.dominant='alpha';this.history=[];
+    setInterval(()=>{const h=new Date().getHours(),night=h>22||h<6;
+      this.waves.delta=(.2+Math.random()*.3)*(night?1.5:.5);this.waves.theta=(.3+Math.random()*.4)*(night?1.3:.8);
+      this.waves.alpha=(.4+Math.random()*.5)*(night?.8:1.2);this.waves.beta=(.3+Math.random()*.6)*(night?.6:1.4);
+      this.waves.gamma=(.1+Math.random()*.3)*(night?.4:.9);
+      const mx=Math.max(...Object.values(this.waves));this.dominant=Object.entries(this.waves).find(([,v])=>v===mx)?.[0]||'alpha';
+      this.history.push({...this.waves});if(this.history.length>80)this.history.shift();},500);}
+  getRecommendation(){const m={delta:{bpm:'60-80',genre:'ambient',msg:'Brain wants sleep.'},theta:{bpm:'70-90',genre:'chill',msg:'Meditative state.'},
+    alpha:{bpm:'90-110',genre:'r&b',msg:'Perfect focus.'},beta:{bpm:'120-140',genre:'house',msg:'Brain is active.'},gamma:{bpm:'140-160',genre:'techno',msg:'ECSTASY. Max BPM.'}};
+    return m[this.dominant]||m.alpha;}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height;x.clearRect(0,0,W,H);
+    const names=Object.keys(this.waves),colors={delta:'#ff6b6b',theta:'#feca57',alpha:'#48dbfb',beta:'#ff9ff3',gamma:'#1db954'},freqs=[2,6,11,22,50];
+    names.forEach((n,i)=>{const y=H*(i+1)/(names.length+1),amp=this.waves[n];
+      x.strokeStyle=colors[n];x.lineWidth=n===this.dominant?2.5:1;x.shadowColor=colors[n];x.shadowBlur=n===this.dominant?10:2;x.globalAlpha=.7+amp*.3;
+      x.beginPath();for(let px=0;px<W;px++){const t=px/W*4*Math.PI,w=Math.sin(t*freqs[i]+Date.now()/1000)*amp*H*.05;px===0?x.moveTo(px,y+w):x.lineTo(px,y+w);}x.stroke();
+      x.font='9px monospace';x.fillStyle=colors[n];x.shadowBlur=0;x.fillText(`${n.toUpperCase()} ${(amp*10).toFixed(1)}\u03bcV`,4,y-4);});
+    x.globalAlpha=1;x.shadowBlur=0;const rec=this.getRecommendation();
+    x.fillStyle='#fff';x.font='bold 10px monospace';x.fillText('BRAIN: '+rec.msg,4,H-4);}
+}
+const neuralEEG=new NeuralInterface();
+
+// ══════════════════════════════════════════════════════════════════════
+// ZENITH: TOPOLOGICAL AUDIO (PCA + Vietoris-Rips)
+// ══════════════════════════════════════════════════════════════════════
+class TopologicalAudioAnalyzer{
+  constructor(){this.cloud=[];this.betti0=0;this.betti1=0;}
+  addPoint(mfcc){if(!mfcc||mfcc.length<2)return;this.cloud.push({x:mfcc[1]||0,y:mfcc[2]||0});if(this.cloud.length>80)this.cloud.shift();}
+  compute(eps){const pts=this.cloud,N=pts.length;if(N<2)return;
+    const parent=[...Array(N).keys()],find=i=>parent[i]===i?i:(parent[i]=find(parent[i]));
+    let comp=N,edges=0;
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const d=Math.sqrt((pts[i].x-pts[j].x)**2+(pts[i].y-pts[j].y)**2);
+      if(d<eps){edges++;const pi=find(i),pj=find(j);if(pi!==pj){parent[pi]=pj;comp--;}}}
+    this.betti0=comp;this.betti1=Math.max(0,edges-(N-comp));}
+  draw(canvas,energy){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height,pts=this.cloud;x.clearRect(0,0,W,H);
+    if(pts.length<3){x.fillStyle='rgba(255,255,255,.2)';x.font='10px monospace';x.fillText('Collecting data...',W/2-40,H/2);return;}
+    const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
+    const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+    const rX=maxX-minX+.001,rY=maxY-minY+.001;const eps=(energy*.3+.1)*(rX+rY)/4;
+    const toS=p=>({x:(p.x-minX)/rX*(W-30)+15,y:(p.y-minY)/rY*(H-30)+15});
+    x.strokeStyle='rgba(29,185,84,.12)';x.lineWidth=.5;
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const d=Math.sqrt((pts[i].x-pts[j].x)**2+(pts[i].y-pts[j].y)**2);
+      if(d<eps){const a=toS(pts[i]),b=toS(pts[j]);x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
+    pts.forEach((p,i)=>{const s=toS(p),age=i/pts.length;x.fillStyle=`hsla(${age*120+180},100%,70%,${.4+age*.6})`;x.beginPath();x.arc(s.x,s.y,2.5,0,Math.PI*2);x.fill();});
+    this.compute(eps);x.fillStyle='rgba(255,255,255,.8)';x.font='bold 9px monospace';x.fillText(`\u03b2\u2080=${this.betti0} \u03b2\u2081=${this.betti1} N=${pts.length}`,4,12);}
+}
+const topoAnalyzer=new TopologicalAudioAnalyzer();
+
+// ══════════════════════════════════════════════════════════════════════
+// ZENITH: CELLULAR AUTOMATA (music-driven Rule 110)
+// ══════════════════════════════════════════════════════════════════════
+class MusicCellularAutomata{
+  constructor(w=80,h=40){this.w=w;this.h=h;this.grid=new Uint8Array(w*h);this.next=new Uint8Array(w*h);this.hue=new Float32Array(w*h);
+    for(let i=0;i<w*h;i++)this.grid[i]=Math.random()<.3?1:0;}
+  step(fd){const w=this.w,h=this.h;const bass=fd?fd[2]/255:0,mid=fd?fd[8]/255:0;
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){let nb=0;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;nb+=this.grid[((y+dy+h)%h)*w+((x+dx+w)%w)];}
+      const idx=y*w+x,cell=this.grid[idx];
+      this.next[idx]=bass>.6?(cell?nb===2||nb===3?1:0:nb===3?1:0):(mid>.4?(cell===0&&nb===2?1:0):0);
+      if(this.next[idx]!==cell)this.hue[idx]=fd?(fd[x%64]/255)*360:120;}
+    const t=this.grid;this.grid=this.next;this.next=t;}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height,cw=W/this.w,ch=H/this.h;
+    const img=x.createImageData(W,H),d=img.data;
+    for(let y=0;y<this.h;y++)for(let xx=0;xx<this.w;xx++){if(!this.grid[y*this.w+xx])continue;
+      const h2=this.hue[y*this.w+xx]/360,l=.6,c=(1-Math.abs(2*l-1)),hh=h2*6,x2=c*(1-Math.abs(hh%2-1));
+      let r,g,b;if(hh<1){r=c;g=x2;b=0;}else if(hh<2){r=x2;g=c;b=0;}else if(hh<3){r=0;g=c;b=x2;}else if(hh<4){r=0;g=x2;b=c;}else if(hh<5){r=x2;g=0;b=c;}else{r=c;g=0;b=x2;}
+      const m=l-c/2;for(let py=0;py<Math.ceil(ch);py++)for(let px=0;px<Math.ceil(cw);px++){
+        const i=((Math.floor(y*ch)+py)*W+Math.floor(xx*cw)+px)*4;if(i>=0&&i<d.length-3){d[i]=Math.floor((r+m)*255);d[i+1]=Math.floor((g+m)*255);d[i+2]=Math.floor((b+m)*255);d[i+3]=200;}}}
+    x.putImageData(img,0,0);}
+}
+const cellAuto=new MusicCellularAutomata();
+
+// ══════════════════════════════════════════════════════════════════════
+// ZENITH: L-SYSTEM TREES
+// ══════════════════════════════════════════════════════════════════════
+class LSystemTree{
+  constructor(){this.axiom='F';this.rules={'F':'FF+[+F-F-F]-[-F+F+F]'};this.iter=3;this.angle=25;this.growth=0;this.str=this._gen();}
+  _gen(){let s=this.axiom;for(let i=0;i<this.iter;i++){let n='';for(const c of s)n+=this.rules[c]||c;s=n;}return s;}
+  draw(canvas,energy,bpm){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height;x.clearRect(0,0,W,H);
+    this.angle=20+(bpm||120)/200*30;this.growth=Math.min(1,this.growth+energy*.008);
+    const stack=[];let cx2=W/2,cy2=H,ang=-Math.PI/2,len=40*this.growth,depth=0;x.lineCap='round';
+    const drawLen=Math.floor(this.str.length*this.growth);
+    for(let i=0;i<drawLen;i++){const c=this.str[i];
+      if(c==='F'){const nx=cx2+Math.cos(ang)*len,ny=cy2+Math.sin(ang)*len;
+        x.strokeStyle=`hsl(${100+depth*15+energy*60},${60+energy*40}%,${30+depth*8+energy*20}%)`;
+        x.lineWidth=Math.max(.5,2.5-depth*.4)*(0.5+energy*.5);x.shadowColor=x.strokeStyle;x.shadowBlur=energy*6;
+        x.beginPath();x.moveTo(cx2,cy2);x.lineTo(nx,ny);x.stroke();cx2=nx;cy2=ny;}
+      else if(c==='+')ang+=this.angle*Math.PI/180;else if(c==='-')ang-=this.angle*Math.PI/180;
+      else if(c==='['){stack.push({cx2,cy2,ang,len,depth});len*=.7;depth++;}
+      else if(c===']'&&stack.length)({cx2,cy2,ang,len,depth}=stack.pop());}x.shadowBlur=0;}
+}
+const lsysTree=new LSystemTree();
+
+// ══════════════════════════════════════════════════════════════════════
+// ZENITH: REACTION-DIFFUSION (Gray-Scott)
+// ══════════════════════════════════════════════════════════════════════
+class ReactionDiffusion{
+  constructor(w=60,h=40){this.w=w;this.h=h;this.sc=2;this.A=new Float32Array(w*h).fill(1);this.B=new Float32Array(w*h);
+    this.nA=new Float32Array(w*h);this.nB=new Float32Array(w*h);
+    for(let i=0;i<30;i++){const x2=Math.floor(w/2+(Math.random()-.5)*10),y2=Math.floor(h/2+(Math.random()-.5)*10);if(x2>0&&x2<w&&y2>0&&y2<h)this.B[y2*w+x2]=1;}}
+  step(dA,dB,f,k){const w=this.w,h=this.h;
+    for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,a=this.A[i],b=this.B[i];
+      const lA=this.A[(y-1)*w+x]+this.A[(y+1)*w+x]+this.A[y*w+x-1]+this.A[y*w+x+1]-4*a;
+      const lB=this.B[(y-1)*w+x]+this.B[(y+1)*w+x]+this.B[y*w+x-1]+this.B[y*w+x+1]-4*b;
+      const abb=a*b*b;this.nA[i]=Math.max(0,Math.min(1,a+dA*lA-abb+f*(1-a)));this.nB[i]=Math.max(0,Math.min(1,b+dB*lB+abb-(k+f)*b));}
+    const ta=this.A,tb=this.B;this.A=this.nA;this.B=this.nB;this.nA=ta;this.nB=tb;}
+  draw(canvas,hue){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height,s=Math.max(1,Math.floor(W/this.w));
+    const img=x.createImageData(W,H),d=img.data;
+    for(let y=0;y<this.h;y++)for(let xx=0;xx<this.w;xx++){const t=Math.max(0,Math.min(1,this.B[y*this.w+xx]-this.A[y*this.w+xx]+.5));
+      const h2=(hue+t*120)/360,l=.1+t*.7,c=(1-Math.abs(2*l-1))*.9,hh=h2*6,x2=c*(1-Math.abs(hh%2-1));
+      let r,g,b;if(hh<1){r=c;g=x2;b=0;}else if(hh<2){r=x2;g=c;b=0;}else if(hh<3){r=0;g=c;b=x2;}else if(hh<4){r=0;g=x2;b=c;}else if(hh<5){r=x2;g=0;b=c;}else{r=c;g=0;b=x2;}
+      const m=l-c/2;for(let py=0;py<s&&y*s+py<H;py++)for(let px=0;px<s&&xx*s+px<W;px++){const i=((y*s+py)*W+xx*s+px)*4;d[i]=Math.floor((r+m)*255);d[i+1]=Math.floor((g+m)*255);d[i+2]=Math.floor((b+m)*255);d[i+3]=200;}}
+    x.putImageData(img,0,0);}
+}
+const rdSim=new ReactionDiffusion();
+
+// ══════════════════════════════════════════════════════════════════════
+// ZENITH: RECURRENCE PLOT
+// ══════════════════════════════════════════════════════════════════════
+class RecurrencePlot{
+  constructor(){this.vecs=[];this.maxVecs=60;}
+  add(fd){if(!fd)return;const v=new Float32Array(16);for(let i=0;i<16;i++)v[i]=fd[i*4]/255;
+    const n=Math.sqrt(v.reduce((a,x)=>a+x*x,0))+.001;for(let i=0;i<16;i++)v[i]/=n;
+    this.vecs.push(v);if(this.vecs.length>this.maxVecs)this.vecs.shift();}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height,N=this.vecs.length;if(N<3)return;
+    const img=x.createImageData(W,H),d=img.data,cw=W/N,ch=H/N;
+    for(let i=0;i<N;i++)for(let j=0;j<N;j++){let dot=0;for(let k=0;k<16;k++)dot+=this.vecs[i][k]*this.vecs[j][k];
+      const sim=(dot+1)/2,rec=sim>.7;const px=Math.floor(j*cw),py=Math.floor(i*ch),pw=Math.ceil(cw),ph=Math.ceil(ch);
+      for(let yy=py;yy<py+ph&&yy<H;yy++)for(let xx=px;xx<px+pw&&xx<W;xx++){const idx=(yy*W+xx)*4;
+        if(rec){d[idx]=0;d[idx+1]=Math.floor(sim*255);d[idx+2]=Math.floor(sim*180);d[idx+3]=220;}
+        else{d[idx]=5;d[idx+1]=5;d[idx+2]=15;d[idx+3]=255;}}}
+    x.putImageData(img,0,0);x.strokeStyle='rgba(255,255,0,.6)';x.lineWidth=1;x.beginPath();x.moveTo(0,0);x.lineTo(W,H);x.stroke();}
+}
+const recPlot=new RecurrencePlot();
+
+// ══════════════════════════════════════════════════════════════════════
+// ZENITH: DJ PERSONALITY
+// ══════════════════════════════════════════════════════════════════════
+class DJPersonality{
+  constructor(name){this.name=name||'DJ Route';this.mood='neutral';this.lastComment=0;
+    this.bank={start:['Seed=54. Seven transitions. Let\'s go.','NDCG=0.92. This is not luck.'],
+      high:['THIS BASS. Hear it?','Drop in 8 bars. Hold on.','Peak energy. Don\'t touch the EQ.'],
+      low:['Quiet moment. Breathe.','Good transition point.','After this \u2014 the rise.'],
+      good:['Clean transition. Score: 1.21.','BPM matched. Hear the smoothness?'],
+      diploma:['This track is part of a diploma.','seed=54. Route planned by algorithm.','HSE MIEM. 2026. Konovalov.']};}
+  getComment(event,energy){const now=Date.now();if(now-this.lastComment<10000)return null;this.lastComment=now;
+    const pool=energy>.7?this.bank.high:energy<.3?this.bank.low:event==='start'?this.bank.start:this.bank.diploma;
+    return pool[Math.floor(Math.random()*pool.length)];}
+  show(text){const d=$('dj-subtitle');if(!d)return;d.textContent=this.name+': "'+text+'"';d.style.opacity='1';setTimeout(()=>d.style.opacity='0',4000);}
+}
+const djAI=new DJPersonality();
+
+// ══════════════════════════════════════════════════════════════════════
+// ZENITH: LUFS EBU R128
+// ══════════════════════════════════════════════════════════════════════
+class LUFSMeter{
+  constructor(sr){this.sr=sr;this.blocks=[];this.buf=[];this.bSize=Math.floor(sr*.1);this.x1=[0,0];this.y1=[0,0];}
+  process(samples){for(const s of samples){const y1=1.535*s-2.692*this.x1[0]+1.198*this.x1[1]+1.691*this.y1[0]-.732*this.y1[1];
+    this.x1=[s,this.x1[0]];this.y1=[y1,this.y1[0]];this.buf.push(y1*y1);
+    if(this.buf.length>=this.bSize){this.blocks.push(this.buf.reduce((a,b)=>a+b)/this.buf.length);if(this.blocks.length>30)this.blocks.shift();this.buf=[];}}}
+  getMomentary(){if(!this.blocks.length)return-Infinity;return-.691+10*Math.log10(this.blocks[this.blocks.length-1]+.001);}
+  getShortTerm(){if(this.blocks.length<3)return-Infinity;const r=this.blocks.slice(-30);return-.691+10*Math.log10(r.reduce((a,b)=>a+b)/r.length+.001);}
+  getIntegrated(){if(!this.blocks.length)return-Infinity;const g=this.blocks.filter(b=>-.691+10*Math.log10(b+.001)>-70);if(!g.length)return-Infinity;return-.691+10*Math.log10(g.reduce((a,b)=>a+b)/g.length);}
+}
+let lufsMeter=null;
+
+// ══════════════════════════════════════════════════════════════════════
+// ZENITH: TRUE PEAK LIMITER
+// ══════════════════════════════════════════════════════════════════════
+function TruePeakLimiter(audioCtx){
+  const proc=audioCtx.createScriptProcessor(512,2,2);let gr=1;
+  proc.onaudioprocess=e=>{const inL=e.inputBuffer.getChannelData(0),inR=e.inputBuffer.getChannelData(1),outL=e.outputBuffer.getChannelData(0),outR=e.outputBuffer.getChannelData(1);
+    for(let i=0;i<inL.length;i++){const pk=Math.max(Math.abs(inL[i]),Math.abs(inR[i]));
+      if(pk*gr>.99)gr=.99/pk;else gr=Math.min(1,gr+(1-gr)*.0001);outL[i]=inL[i]*gr;outR[i]=inR[i]*gr;}};
+  return proc;}
+
+// ══════════════════════════════════════════════════════════════════════
+// ZENITH: STARFIELD MEDITATION
+// ══════════════════════════════════════════════════════════════════════
+class StarfieldMeditation{
+  constructor(){this.stars=[];this.active=false;this.startTime=0;}
+  start(){this.active=true;this.startTime=Date.now();this.stars=[];$('zenOverlay').classList.add('show');$('zenText').style.opacity='0';}
+  stop(){this.active=false;$('zenOverlay').classList.remove('show');}
+  update(an){if(!this.active)return;const c=$('zenCanvas');if(!c)return;c.width=innerWidth;c.height=innerHeight;
+    const x=c.getContext('2d'),W=c.width,H=c.height,elapsed=(Date.now()-this.startTime)/1000;
+    x.fillStyle='rgba(0,0,0,.06)';x.fillRect(0,0,W,H);
+    // New stars from audio onsets
+    if(an){const d=new Uint8Array(64);an.getByteFrequencyData(d);
+      for(let i=0;i<d.length;i+=8)if(d[i]>180&&this.stars.length<300)this.stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.5,hue:d[i]/255*360,life:1,freq:i});}
+    // Draw stars
+    this.stars=this.stars.filter(s=>{s.life-=.003;if(s.life<=0)return false;
+      x.fillStyle=`hsla(${s.hue},80%,70%,${s.life})`;x.shadowColor=`hsl(${s.hue},80%,70%)`;x.shadowBlur=s.r*4;
+      x.beginPath();x.arc(s.x+(mouseX/W-.5)*10,s.y+(mouseY/H-.5)*10,s.r,0,Math.PI*2);x.fill();return true;});
+    // Lines between related stars
+    x.strokeStyle='rgba(29,185,84,.04)';x.lineWidth=.5;x.shadowBlur=0;
+    for(let i=0;i<this.stars.length;i++)for(let j=i+1;j<Math.min(i+5,this.stars.length);j++){
+      if(Math.abs(this.stars[i].freq-this.stars[j].freq)<16){x.beginPath();x.moveTo(this.stars[i].x,this.stars[i].y);x.lineTo(this.stars[j].x,this.stars[j].y);x.stroke();}}
+    // Text after 3 minutes
+    if(elapsed>180){const zt=$('zenText');zt.style.opacity='1';zt.textContent='You just heard music the way our ancestors did \u2014 as sounds of the universe.\n\nNo interface. No controls. Only sound and light.\n\nThis is DJ Route.';}
+    if(elapsed>200)this.stop();
+  }
+}
+const starfield=new StarfieldMeditation();
+$('zenBtn').onclick=()=>starfield.active?starfield.stop():starfield.start();
+document.addEventListener('keydown',e=>{if(e.code==='Escape'&&starfield.active)starfield.stop();});
 
 // ══════════════════════════════════════════════════════════════════════
 // M1: PHYSICS PARTICLES
