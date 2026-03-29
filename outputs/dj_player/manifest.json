@@ -1,7 +1,7 @@
 {
-  "name": "DJ UNIVERSE v5",
-  "short_name": "DJ Universe",
-  "description": "Spotify × rekordbox × FL Studio — dual deck DJ player with AI DJ analysis",
+  "name": "DJ MEGAMIX v6",
+  "short_name": "DJ Megamix",
+  "description": "ML genre classifier, auto DJ transitions, Spotify UI, FL Studio sequencer",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0a0a0f",
