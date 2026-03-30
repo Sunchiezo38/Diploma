@@ -715,6 +715,31 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
 .thermo-canvas{width:100%;height:110px;display:block;border-radius:var(--r)}
 .game-canvas{width:100%;height:110px;display:block;border-radius:var(--r)}
 .crystal-canvas{width:100%;height:120px;display:block;border-radius:var(--r);background:rgba(5,5,15,.9)}
+.ddj-panel{display:grid;grid-template-columns:1fr 80px 1fr;gap:6px}
+@media(max-width:700px){.ddj-panel{grid-template-columns:1fr}}
+.ddj-deck{background:var(--s2);border-radius:var(--r);padding:8px}
+.ddj-deck h5{font-size:.55rem;color:var(--t4);text-transform:uppercase;margin-bottom:4px}
+.ddj-mixer{display:flex;flex-direction:column;gap:4px;align-items:center;padding:6px 4px;background:var(--s2);border-radius:var(--r)}
+.ddj-mixer label{font-size:.45rem;color:var(--t4);text-transform:uppercase}
+.ddj-mixer input{writing-mode:vertical-lr;direction:rtl;height:40px;width:12px}
+.ddj-cf{width:100%;accent-color:var(--t3)}
+.ddj-hc-row{display:flex;gap:2px;margin:3px 0}
+.ddj-hc{flex:1;height:18px;border-radius:3px;border:1px solid rgba(255,255,255,.06);background:var(--s3);color:var(--t4);font-size:.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.ddj-hc.set{border-color:var(--orange);color:var(--orange);background:rgba(255,152,0,.08)}
+.ddj-loop-row{display:flex;gap:2px;margin:2px 0}
+.ddj-loop-btn{flex:1;padding:2px;border-radius:3px;border:1px solid rgba(255,255,255,.05);background:var(--s3);color:var(--t4);font-size:.45rem;cursor:pointer;font-family:inherit;text-align:center}
+.ddj-loop-btn.on{border-color:var(--green);color:var(--green);background:rgba(29,185,84,.08)}
+.ddj-transport{display:flex;gap:3px;margin:4px 0}
+.ddj-tbtn{flex:1;padding:3px;border-radius:4px;border:none;font-size:.55rem;cursor:pointer;font-family:inherit;text-align:center}
+.ddj-tbtn.play{background:var(--green);color:#fff}
+.ddj-tbtn.cue{background:var(--s4);color:var(--t2)}
+.ddj-tbtn.sync{background:rgba(0,188,212,.15);color:var(--cyan);border:1px solid rgba(0,188,212,.3)}
+.party-row{display:flex;gap:3px;margin-top:6px;flex-wrap:wrap}
+.party-btn{padding:4px 8px;border-radius:4px;border:1px solid rgba(255,255,255,.06);background:var(--s2);color:var(--t3);font-size:.55rem;cursor:pointer;font-family:inherit}
+.party-btn.on{border-color:var(--green);color:var(--green);background:rgba(29,185,84,.08)}
+.party-btn.danger{border-color:var(--red);color:var(--red)}
+.ddj-log{max-height:60px;overflow-y:auto;font-size:.5rem;color:var(--t4);margin-top:4px;scrollbar-width:thin}
+.autoDJ-canvas{width:100%;height:80px;display:block;border-radius:var(--r)}
 /* Print + light mode */
 @media print{.controls,.visualizer,.mixer,.bottom-tabs,.bpanel,.now-playing,header,aside{display:none!important}.content{overflow:visible!important}body{font-family:'Times New Roman';color:#000;background:#fff}}
 @media(prefers-color-scheme:light){:root{--gray-900:#f0f0f5;--gray-800:#e4e4ec;--gray-700:#d8d8e2;--t1:#1a1a2e;--t2:#333;--t3:#666}}
@@ -959,6 +984,7 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
         <div class="btab" data-bp="thermo">Thermo</div>
         <div class="btab" data-bp="gametheory">Game</div>
         <div class="btab" data-bp="crystal">Crystal</div>
+        <div class="btab" data-bp="ddj">DDJ</div>
       </div>
 
       <!-- AI GRAPH -->
@@ -1380,6 +1406,65 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
           <h3>Loop Machine (8 slots)</h3>
           <canvas class="loop-canvas" id="loopCanvas"></canvas>
           <div style="display:flex;gap:4px;margin-top:6px"><button class="booth-btn" id="loopRec">REC</button><button class="booth-btn" id="loopStop">STOP</button><button class="booth-btn" id="loopClear">CLEAR</button><button class="booth-btn" id="genMixBtn">Infinite Mix</button></div>
+        </div>
+      </div>
+      <!-- DDJ -->
+      <div class="bpanel" id="bp-ddj">
+        <div class="ana-section">
+          <h3>DDJ-200 Transition Engine</h3>
+          <div class="ddj-panel">
+            <div class="ddj-deck" id="ddjDeckA">
+              <h5>DECK A</h5>
+              <div style="font-size:.7rem;color:var(--green);font-weight:700" id="ddjBpmA">--- BPM</div>
+              <div class="ddj-transport">
+                <button class="ddj-tbtn cue" id="ddjCueA">CUE</button>
+                <button class="ddj-tbtn play" id="ddjPlayA">PLAY</button>
+                <button class="ddj-tbtn sync" id="ddjSyncA">SYNC</button>
+              </div>
+              <div style="font-size:.45rem;color:var(--t4);margin:2px 0">HOT CUES</div>
+              <div class="ddj-hc-row" id="ddjHcA"></div>
+              <div style="font-size:.45rem;color:var(--t4);margin:2px 0">BEAT LOOP</div>
+              <div class="ddj-loop-row" id="ddjLoopA"></div>
+              <div class="ddj-loop-row"><button class="ddj-loop-btn" id="ddjLoopInA">IN</button><button class="ddj-loop-btn" id="ddjLoopOutA">OUT</button><button class="ddj-loop-btn" id="ddjLoopExitA">EXIT</button><button class="ddj-loop-btn" id="ddjHalveA">/2</button><button class="ddj-loop-btn" id="ddjDoubleA">x2</button></div>
+            </div>
+            <div class="ddj-mixer">
+              <label>HI</label><input type="range" id="ddjEqHiA" min="-12" max="12" step="1" value="0" style="accent-color:var(--green)">
+              <label>MID</label><input type="range" id="ddjEqMidA" min="-12" max="12" step="1" value="0" style="accent-color:var(--green)">
+              <label>LOW</label><input type="range" id="ddjEqLoA" min="-12" max="12" step="1" value="0" style="accent-color:var(--green)">
+              <label>CFX A</label><input type="range" id="ddjCfxA" min="-1" max="1" step=".01" value="0" style="width:60px;accent-color:var(--purple)">
+              <label>CF</label><input class="ddj-cf" type="range" id="ddjCF" min="0" max="1" step=".01" value=".5">
+              <label>CFX B</label><input type="range" id="ddjCfxB" min="-1" max="1" step=".01" value="0" style="width:60px;accent-color:var(--purple)">
+              <label>LOW</label><input type="range" id="ddjEqLoB" min="-12" max="12" step="1" value="0" style="accent-color:var(--pink)">
+              <label>MID</label><input type="range" id="ddjEqMidB" min="-12" max="12" step="1" value="0" style="accent-color:var(--pink)">
+              <label>HI</label><input type="range" id="ddjEqHiB" min="-12" max="12" step="1" value="0" style="accent-color:var(--pink)">
+            </div>
+            <div class="ddj-deck" id="ddjDeckB">
+              <h5>DECK B</h5>
+              <div style="font-size:.7rem;color:var(--pink);font-weight:700" id="ddjBpmB">--- BPM</div>
+              <div class="ddj-transport">
+                <button class="ddj-tbtn cue" id="ddjCueB">CUE</button>
+                <button class="ddj-tbtn play" id="ddjPlayB">PLAY</button>
+                <button class="ddj-tbtn sync" id="ddjSyncB">SYNC</button>
+              </div>
+              <div style="font-size:.45rem;color:var(--t4);margin:2px 0">HOT CUES</div>
+              <div class="ddj-hc-row" id="ddjHcB"></div>
+              <div style="font-size:.45rem;color:var(--t4);margin:2px 0">BEAT LOOP</div>
+              <div class="ddj-loop-row" id="ddjLoopB"></div>
+              <div class="ddj-loop-row"><button class="ddj-loop-btn" id="ddjLoopInB">IN</button><button class="ddj-loop-btn" id="ddjLoopOutB">OUT</button><button class="ddj-loop-btn" id="ddjLoopExitB">EXIT</button><button class="ddj-loop-btn" id="ddjHalveB">/2</button><button class="ddj-loop-btn" id="ddjDoubleB">x2</button></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:4px;margin-top:6px;align-items:center">
+            <span style="font-size:.55rem;color:var(--t3)">Transition:</span>
+            <select id="ddjTransMode" style="background:var(--s2);border:1px solid rgba(255,255,255,.06);color:var(--t2);padding:2px 6px;border-radius:4px;font-family:inherit;font-size:.55rem">
+              <option>phrase_aware</option><option>beat_sync_crossfade</option><option>filter_transition</option><option>simple_crossfade</option>
+            </select>
+            <button class="booth-btn" id="ddjGo">GO!</button>
+          </div>
+          <h3 style="margin-top:6px">Party Mode</h3>
+          <div class="party-row" id="partyRow"></div>
+          <div style="display:flex;gap:4px;margin-top:4px"><button class="booth-btn" id="partyStart">START Auto DJ</button><button class="booth-btn" id="partyStop">STOP</button></div>
+          <canvas class="autoDJ-canvas" id="autoDJCanvas"></canvas>
+          <div class="ddj-log" id="ddjLog"></div>
         </div>
       </div>
       <!-- CITY --><div class="bpanel" id="bp-city"><div class="ana-section"><h3>Sound City</h3><canvas class="city-canvas" id="cityCanvas"></canvas></div></div>
@@ -2108,6 +2193,9 @@ function animate(){
     soundCrystal.update(be2,.2);soundCrystal.draw($('crystalCanvas'));
     soundCity.draw($('cityCanvas'),trackAtTime(dkNow(A)));
     gameTheory.draw($('gameCanvas'));
+    // DDJ
+    ddj.tick();autoDJParty.draw($('autoDJCanvas'));
+    $('ddjBpmA').textContent=ddj.decks[1].bpm+' BPM';$('ddjBpmB').textContent=ddj.decks[2].bpm+' BPM';
   }
   if(tick%60<2){checkGenreToast();renderCulture();updateSemanticColors();drawPalace();showLetter(trackAtTime(dkNow(A)));
     // Slow data collection + translator
@@ -4404,6 +4492,140 @@ window.tryAPI=i=>{
     }
   }
 })();
+
+// ══════════════════════════════════════════════════════════════════════
+// DDJ-200: ENGINE + TRANSITION + PARTY
+// ══════════════════════════════════════════════════════════════════════
+class DDJ200Engine{
+  constructor(){this.decks={1:{playing:false,bpm:120,currentTime:0,duration:0,quantize:true},2:{playing:false,bpm:120,currentTime:0,duration:0,quantize:true}};
+    this.cue={hotCues:{1:[],2:[]},loopIn:{},loopOut:{},loopActive:{1:false,2:false},loopLength:{1:4,2:4}};
+    this.mixer={channelFader:{1:1,2:1},crossfader:.5,eq:{1:{hi:0,mid:0,low:0},2:{hi:0,mid:0,low:0}},cfx:{1:0,2:0}};}
+  jogScratch(dk,delta){if(!A||!B)return;const d=dk===1?A:B;if(d.src&&d.playing)d.src.playbackRate.value=1+delta*.5;
+    setTimeout(()=>{if(d.src&&d.playing)d.src.playbackRate.value=d.speed;},80);}
+  setCue(dk){const t=dk===1?dkNow(A):dkNow(B);this.cue.hotCues[dk].main=t;showToast(`CUE ${dk} @ ${t.toFixed(2)}s`,'info');}
+  backCue(dk){const t=this.cue.hotCues[dk].main||0;const d=dk===1?A:B;seekDeck(d,t);}
+  setHotCue(dk,idx){const t=dk===1?dkNow(A):dkNow(B);this.cue.hotCues[dk][idx]={time:t,type:'point'};showToast(`HC ${'ABCDEFGH'[idx]} set`,'info');}
+  triggerHotCue(dk,idx){const hc=this.cue.hotCues[dk][idx];if(!hc){this.setHotCue(dk,idx);return;}const d=dk===1?A:B;seekDeck(d,hc.time);if(!d.playing)playDeck(d);}
+  clearHotCue(dk,idx){delete this.cue.hotCues[dk][idx];}
+  startBeatLoop(dk,beats){const d=dk===1?A:B;const beatSec=60/(this.decks[dk].bpm||120);const start=this._snap(dk,dk===1?dkNow(A):dkNow(B));
+    this.cue.loopIn[dk]=start;this.cue.loopOut[dk]=start+beats*beatSec;this.cue.loopActive[dk]=true;this.cue.loopLength[dk]=beats;}
+  stopLoop(dk){this.cue.loopActive[dk]=false;}
+  toggleBeatLoop(dk,beats){if(this.cue.loopActive[dk]&&this.cue.loopLength[dk]===beats)this.stopLoop(dk);else this.startBeatLoop(dk,beats);}
+  setLoopIn(dk){this.cue.loopIn[dk]=this._snap(dk,dk===1?dkNow(A):dkNow(B));}
+  setLoopOut(dk){this.cue.loopOut[dk]=this._snap(dk,dk===1?dkNow(A):dkNow(B));this.cue.loopActive[dk]=true;}
+  exitLoop(dk){this.cue.loopActive[dk]=false;}
+  halveLoop(dk){if(!this.cue.loopActive[dk])return;const bs=60/(this.decks[dk].bpm||120);this.cue.loopLength[dk]=Math.max(.0625,this.cue.loopLength[dk]/2);this.cue.loopOut[dk]=this.cue.loopIn[dk]+this.cue.loopLength[dk]*bs;}
+  doubleLoop(dk){if(!this.cue.loopActive[dk])return;const bs=60/(this.decks[dk].bpm||120);this.cue.loopLength[dk]=Math.min(64,this.cue.loopLength[dk]*2);this.cue.loopOut[dk]=this.cue.loopIn[dk]+this.cue.loopLength[dk]*bs;}
+  syncDeck(dk,master){const dm=this.decks[master];this.decks[dk].bpm=dm.bpm;const d=dk===1?A:B;if(d.src&&d.playing)d.src.playbackRate.value=dm.bpm/(this.decks[dk].bpm||120);showToast(`Deck ${dk} synced`,'info');}
+  setEQ(dk,band,val){this.mixer.eq[dk][band]=val;const d=dk===1?A:B;if(!d)return;const f=band==='low'?d.eqL:band==='mid'?d.eqM:d.eqH;if(f)f.gain.value=val;}
+  setChannelFX(dk,val){this.mixer.cfx[dk]=val;/* uses existing CFX nodes */}
+  setCrossfader(val){this.mixer.crossfader=val;crossfade=val;$('cfSlider').value=val;applyCF();}
+  getPhraseCountdown(dk){const bs=60/(this.decks[dk].bpm||120),ps=bs*16,t=dk===1?dkNow(A):dkNow(B);return Math.ceil(((Math.floor(t/ps)+1)*ps-t)/bs);}
+  _snap(dk,t){if(!this.decks[dk].quantize)return t;const bs=60/(this.decks[dk].bpm||120);return Math.round(t/bs)*bs;}
+  checkLoops(){[1,2].forEach(dk=>{if(!this.cue.loopActive[dk])return;const t=dk===1?dkNow(A):dkNow(B);const d=dk===1?A:B;
+    if(this.cue.loopOut[dk]&&t>=this.cue.loopOut[dk])seekDeck(d,this.cue.loopIn[dk]);});}
+  tick(){this.decks[1].bpm=T[trackAtTime(dkNow(A))]?.bpm||120;this.decks[2].bpm=T[trackAtTime(dkNow(B))]?.bpm||120;
+    this.decks[1].currentTime=dkNow(A);this.decks[2].currentTime=dkNow(B);
+    if(audioBuf){this.decks[1].duration=audioBuf.duration;this.decks[2].duration=audioBuf.duration;}
+    this.checkLoops();}
+}
+const ddj=new DDJ200Engine();
+
+class TransitionEngine{
+  constructor(ddj){this.ddj=ddj;this.phase='idle';this.mode='phrase_aware';this.progress=0;this.fromDeck=1;this.toDeck=2;this.duration=8;}
+  selectMode(){const d1=this.ddj.decks[1],d2=this.ddj.decks[2];const diff=Math.abs(d1.bpm-d2.bpm);
+    if(diff<3&&this.ddj.getPhraseCountdown(1)<=4)return'phrase_aware';if(diff<8)return'beat_sync_crossfade';if(diff<15)return'filter_transition';return'simple_crossfade';}
+  start(from,to,mode){this.fromDeck=from;this.toDeck=to;this.mode=mode||this.selectMode();this.progress=0;this.phase='active';
+    playDeck(to===1?A:B);const dur=this.duration*1000;const startCF=from===1?0:1,endCF=to===1?0:1;const t0=Date.now();
+    const tick=()=>{this.progress=Math.min(1,(Date.now()-t0)/dur);const ease=this.progress<.5?2*this.progress*this.progress:-1+(4-2*this.progress)*this.progress;
+      this.ddj.setCrossfader(startCF+(endCF-startCF)*ease);
+      if(this.mode==='filter_transition'){this.ddj.setEQ(from,'low',-12*this.progress);this.ddj.setChannelFX(from,-this.progress*.9);}
+      if(this.progress<1)requestAnimationFrame(tick);else{this.phase='idle';this.ddj.setEQ(from,'low',0);this.ddj.setChannelFX(from,0);showToast('Transition complete','info');}};
+    requestAnimationFrame(tick);showToast(`Transition: ${this.mode} (${from}\u2192${to})`,'info');}
+}
+const transEngine=new TransitionEngine(ddj);
+
+const PARTY_MODES={skrillex:{name:'SKRILLEX',bpmRange:[128,150],transBeats:16,mode:'filter_transition',loopOnDrop:true,loopLen:2,backspin:false,desc:'Aggressive drops'},
+  techno:{name:'TECHNO',bpmRange:[130,145],transBeats:32,mode:'phrase_aware',loopOnDrop:false,loopLen:8,backspin:false,desc:'Phrase-aligned, hypnotic'},
+  rap:{name:'RAP',bpmRange:[85,100],transBeats:8,mode:'beat_sync_crossfade',loopOnDrop:false,loopLen:4,backspin:true,desc:'Smooth sync, backspin'},
+  party:{name:'PARTY',bpmRange:[100,130],transBeats:16,mode:'beat_sync_crossfade',loopOnDrop:false,loopLen:4,backspin:false,desc:'Safe and fun'},
+  forest:{name:'FOREST',bpmRange:[140,180],transBeats:8,mode:'filter_transition',loopOnDrop:true,loopLen:1,backspin:true,desc:'MAXIMUM CHAOS'}};
+
+class AutoDJPartyMode{
+  constructor(ddj,trans){this.ddj=ddj;this.trans=trans;this.mode=null;this.active=false;this.timer=null;this.log=[];this.prevEnergy=.5;this.lastDrop=0;}
+  setMode(key){this.mode=PARTY_MODES[key];showToast(`Party: ${this.mode.name}`,'info');}
+  start(){if(!this.mode)this.setMode('party');this.active=true;this._tick();showToast('AUTO DJ ON','info');}
+  stop(){this.active=false;if(this.timer)clearTimeout(this.timer);showToast('AUTO DJ OFF','info');}
+  _tick(){if(!this.active)return;const d1=this.ddj.decks[1],m=this.mode;if(!m||!d1)return;
+    const bs=60/(d1.bpm||120),timeLeft=d1.duration-d1.currentTime;
+    // Drop detection
+    let be3=0;if(A?.an){const dd=new Uint8Array(32);A.an.getByteFrequencyData(dd);be3=(dd[0]+dd[1]+dd[2]+dd[3])/4/255;}
+    if(m.loopOnDrop&&this.prevEnergy>.6&&be3<.4&&Date.now()-this.lastDrop>8000){
+      this.ddj.startBeatLoop(1,m.loopLen);this.lastDrop=Date.now();this._log('DROP \u2192 Loop '+m.loopLen);
+      setTimeout(()=>{this.ddj.stopLoop(1);this._log('Loop released');},m.loopLen*4*bs*1000);}
+    this.prevEnergy=be3;
+    // Backspin
+    if(m.backspin&&timeLeft<4*bs&&!this._bsDone){this._bsDone=true;this.ddj.jogScratch(1,-6);setTimeout(()=>this.ddj.jogScratch(1,0),300);this._log('Backspin');}
+    // Start transition
+    if(timeLeft<m.transBeats*bs&&this.trans.phase==='idle'){this.trans.start(1,2,m.mode);this._log('Transition \u2192 '+m.mode);this._bsDone=false;}
+    this.timer=setTimeout(()=>this._tick(),100);}
+  _log(msg){this.log.push({t:new Date().toLocaleTimeString('ru'),msg});if(this.log.length>30)this.log.shift();
+    const el=$('ddjLog');if(el)el.innerHTML=this.log.slice(-6).map(e=>`<div>[${e.t}] ${e.msg}</div>`).join('');}
+  draw(canvas){if(!canvas||!canvas.offsetWidth)return;canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+    const x=canvas.getContext('2d'),W=canvas.width,H=canvas.height;x.clearRect(0,0,W,H);
+    if(!this.mode){x.fillStyle='rgba(255,255,255,.3)';x.font='10px monospace';x.textAlign='center';x.fillText('Select a Party Mode',W/2,H/2);x.textAlign='left';return;}
+    x.fillStyle=this.active?'#1db954':'rgba(255,255,255,.3)';x.font='bold 11px monospace';x.fillText(`${this.mode.name} ${this.active?'\u25cf ACTIVE':'\u25cb OFF'}`,5,14);
+    x.fillStyle='rgba(255,255,255,.4)';x.font='8px monospace';x.fillText(this.mode.desc,5,26);x.fillText(`Phase: ${this.trans.phase} | Trans: ${this.trans.mode}`,5,38);}
+}
+const autoDJParty=new AutoDJPartyMode(ddj,transEngine);
+
+// DDJ UI WIRING
+function buildDDJUI(){
+  // Hot cues A-H
+  [['ddjHcA',1],['ddjHcB',2]].forEach(([id,dk])=>{const el=$(id);el.innerHTML='';
+    'ABCDEFGH'.split('').forEach((c,i)=>{const b=document.createElement('button');b.className='ddj-hc';b.textContent=c;
+      b.onclick=()=>{ddj.triggerHotCue(dk,i);b.classList.add('set');};b.ondblclick=()=>{ddj.clearHotCue(dk,i);b.classList.remove('set');};el.appendChild(b);});});
+  // Beat loop buttons
+  [['ddjLoopA',1],['ddjLoopB',2]].forEach(([id,dk])=>{const el=$(id);el.innerHTML='';
+    [.25,.5,1,2,4,8].forEach(len=>{const b=document.createElement('button');b.className='ddj-loop-btn';b.textContent=len<1?'1/'+(1/len):len;
+      b.onclick=()=>{ddj.toggleBeatLoop(dk,len);b.classList.toggle('on');};el.appendChild(b);});});
+  // Transport
+  $('ddjPlayA').onclick=()=>toggleDeck(A);$('ddjPlayB').onclick=()=>toggleDeck(B);
+  $('ddjCueA').onclick=()=>ddj.setCue(1);$('ddjCueB').onclick=()=>ddj.setCue(2);
+  $('ddjSyncA').onclick=()=>ddj.syncDeck(1,2);$('ddjSyncB').onclick=()=>ddj.syncDeck(2,1);
+  // Loop manual
+  $('ddjLoopInA').onclick=()=>ddj.setLoopIn(1);$('ddjLoopOutA').onclick=()=>ddj.setLoopOut(1);$('ddjLoopExitA').onclick=()=>ddj.exitLoop(1);
+  $('ddjHalveA').onclick=()=>ddj.halveLoop(1);$('ddjDoubleA').onclick=()=>ddj.doubleLoop(1);
+  $('ddjLoopInB').onclick=()=>ddj.setLoopIn(2);$('ddjLoopOutB').onclick=()=>ddj.setLoopOut(2);$('ddjLoopExitB').onclick=()=>ddj.exitLoop(2);
+  $('ddjHalveB').onclick=()=>ddj.halveLoop(2);$('ddjDoubleB').onclick=()=>ddj.doubleLoop(2);
+  // EQ
+  ['Hi','Mid','Lo'].forEach(b=>{$('ddjEq'+b+'A').oninput=()=>ddj.setEQ(1,b.toLowerCase(),+$('ddjEq'+b+'A').value);
+    $('ddjEq'+b+'B').oninput=()=>ddj.setEQ(2,b.toLowerCase(),+$('ddjEq'+b+'B').value);});
+  // CFX
+  $('ddjCfxA').oninput=()=>ddj.setChannelFX(1,+$('ddjCfxA').value);
+  $('ddjCfxB').oninput=()=>ddj.setChannelFX(2,+$('ddjCfxB').value);
+  // Crossfader
+  $('ddjCF').oninput=()=>ddj.setCrossfader(+$('ddjCF').value);
+  // Transition GO
+  $('ddjGo').onclick=()=>transEngine.start(1,2,$('ddjTransMode').value);
+  // Party modes
+  const pr=$('partyRow');pr.innerHTML='';Object.keys(PARTY_MODES).forEach(k=>{const b=document.createElement('button');b.className='party-btn';b.textContent=PARTY_MODES[k].name;
+    b.onclick=()=>{document.querySelectorAll('.party-btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');autoDJParty.setMode(k);};pr.appendChild(b);});
+  $('partyStart').onclick=()=>autoDJParty.start();$('partyStop').onclick=()=>autoDJParty.stop();
+}
+buildDDJUI();
+
+// DDJ keyboard shortcuts
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(e.key==='a')ddj.triggerHotCue(1,0);if(e.key==='s')ddj.triggerHotCue(1,1);if(e.key==='d')ddj.triggerHotCue(1,2);
+  if(e.key==='j')ddj.triggerHotCue(2,0);if(e.key==='k')ddj.triggerHotCue(2,1);if(e.key==='l')ddj.triggerHotCue(2,2);
+  if(e.key==='q')ddj.toggleBeatLoop(1,4);if(e.key==='p')ddj.toggleBeatLoop(2,4);
+  if(e.key==='t'&&!e.shiftKey)transEngine.start(1,2,$('ddjTransMode')?.value);
+  if(e.key==='T'&&e.shiftKey){autoDJParty.active?autoDJParty.stop():autoDJParty.start();}
+});
+
+// DDJ tick in animation
+// (hook into existing loop)
 
 // ══════════════════════════════════════════════════════════════════════
 // LEGEND: SOUND CITY
