@@ -3,7 +3,7 @@
     "selfmade_slowed_090_reverb_medium_v3_seed54",
     "selfmade_slowed_090_reverb_light_v3_seed54"
   ],
-  "avg_quality": 0.5995281098022658,
+  "avg_quality": 0.35639758804401545,
   "seed": 54,
   "transitions": [
     {
@@ -19,14 +19,18 @@
         "bpm_b": 135.99917763157896,
         "transition_type": "phrase_blend",
         "transition_bars": 8,
-        "beat_aligned": true
+        "beat_aligned": true,
+        "lufs_gain_a": 4.495632391231155,
+        "lufs_gain_b": 4.537074575363736
       },
       "metrics": {
-        "quality": 0.5995281098022658,
-        "loudness_jump_db": 1.1447521754661825,
-        "spectral_continuity": 0.8287242694571878,
-        "bass_conflict": 1.9697935529846353,
-        "abruptness": 0.04592578113079071
+        "quality": 0.35639758804401545,
+        "loudness_jump_db": 1.0920451527897086,
+        "spectral_continuity": 0.7565826453756279,
+        "bass_conflict": 1.9835713375389714,
+        "abruptness": 0.08390729874372482,
+        "beat_alignment": 0.0,
+        "energy_continuity": 0.11562341451644897
       }
     }
   ]

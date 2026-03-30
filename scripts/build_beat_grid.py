@@ -5,6 +5,44 @@ import json
 from pathlib import Path
 import sys
 
+def detect_vocal_segments(y, sr, threshold=0.6):
+    """Approximate vocal detection via spectral flatness + centroid + ZCR."""
+    hop, frame_len = 512, 2048
+    flatness = librosa.feature.spectral_flatness(y=y, hop_length=hop)[0]
+    centroid = librosa.feature.spectral_centroid(y=y, sr=sr, hop_length=hop)[0]
+    zcr = librosa.feature.zero_crossing_rate(y, frame_length=frame_len, hop_length=hop)[0]
+    rms = librosa.feature.rms(y=y, frame_length=frame_len, hop_length=hop)[0]
+    rms_norm = rms / (rms.max() + 1e-8)
+
+    n = min(len(flatness), len(centroid), len(zcr), len(rms_norm))
+    vocal_prob = np.zeros(n)
+    for i in range(n):
+        s = 0
+        if flatness[i] < 0.15: s += 0.3
+        if 400 < centroid[i] < 3500: s += 0.3
+        if 0.04 < zcr[i] < 0.3: s += 0.2
+        if rms_norm[i] > 0.15: s += 0.2
+        vocal_prob[i] = s
+
+    vocal_smooth = np.convolve(vocal_prob, np.ones(10)/10, mode='same')[:n]
+    times = librosa.frames_to_time(np.arange(n), sr=sr, hop_length=hop)
+
+    segments, in_v, seg_start = [], False, 0.0
+    for i, (t, vp) in enumerate(zip(times, vocal_smooth)):
+        if vp > threshold and not in_v:
+            in_v, seg_start = True, t
+        elif vp <= threshold and in_v:
+            in_v = False
+            if t - seg_start > 1.0:
+                segments.append({'start': float(seg_start), 'end': float(t),
+                    'avg_prob': float(vocal_smooth[max(0,int(seg_start/max(times[1],0.001))):i].mean())})
+    return segments
+
+def filter_vocal_free_entries(candidates, vocal_segs, margin=2.0):
+    """Keep only entry points without vocal activity nearby."""
+    safe = [t for t in candidates if not any(s['start']-margin < t < s['end']+margin for s in vocal_segs)]
+    return safe if safe else candidates
+
 def analyze_track(audio_path):
     print(f"Analyzing: {Path(audio_path).name}")
     y, sr = librosa.load(audio_path, sr=22050, mono=True)
@@ -71,9 +109,15 @@ def analyze_track(audio_path):
     camelot_minor = {'A':'8A','E':'9A','B':'10A','F#':'11A','C#':'12A','G#':'1A','D#':'2A','A#':'3A','F':'4A','C':'5A','G':'6A','D':'7A'}
     camelot = (camelot_major if mode == 'major' else camelot_minor).get(key, '?')
 
+    # Vocal detection
+    vocal_segments = detect_vocal_segments(y, sr)
+
     # Transition candidates
     entry_candidates = [float(b) for b in downbeats if intro_end <= b <= intro_end + 16*60/tempo][:3]
     exit_candidates = [float(b) for b in downbeats if outro_start - 8*60/tempo <= b <= outro_start][:3]
+
+    # Filter out vocal-heavy entry points
+    entry_candidates = filter_vocal_free_entries(entry_candidates, vocal_segments)
 
     return {
         'path': str(audio_path), 'name': Path(audio_path).stem, 'duration': float(duration),
@@ -83,6 +127,7 @@ def analyze_track(audio_path):
         'section_bounds': bound_times.tolist(),
         'energy_curve': {'times': times_rms.tolist(), 'values': rms_norm.tolist()},
         'entry_candidates': entry_candidates, 'exit_candidates': exit_candidates,
+        'vocal_segments': vocal_segments,
     }
 
 def main():
