@@ -1789,7 +1789,7 @@ async function loadFile(f){
   // Show app
   $('drop-screen').classList.add('hidden');$('app').classList.add('on');
   resizeAll();animate();
-  lufsMeter=new LUFSMeter(audioBuf.sampleRate);timeMachine.init(audioBuf.sampleRate);musicAgent.adaptToTime();
+  lufsMeter=new LUFSMeter(audioBuf.sampleRate);timeMachine.init(audioBuf.sampleRate);musicAgent.adaptToTime();initDualAudio();
   // Populate vector DB + market + city + game theory
   T.forEach((t,i)=>{const r=analysisResults[i];if(r?.mfcc)vectorDB.add(r.mfcc,{name:t.nm,idx:i});soundMarket.list(i,t.nm,50+Math.random()*100);
     soundCity.addTrack(t,r?.genres?.[0]?.name||'chill');});
@@ -4582,6 +4582,71 @@ class AutoDJPartyMode{
     x.fillStyle='rgba(255,255,255,.4)';x.font='8px monospace';x.fillText(this.mode.desc,5,26);x.fillText(`Phase: ${this.trans.phase} | Trans: ${this.trans.mode}`,5,38);}
 }
 const autoDJParty=new AutoDJPartyMode(ddj,transEngine);
+
+// ══════════════════════════════════════════════════════════════════════
+// DUAL DECK REAL AUDIO ENGINE
+// ══════════════════════════════════════════════════════════════════════
+class DualDeckAudio{
+  constructor(audioCtx){this.ctx=audioCtx;this.bufs={1:null,2:null};this.startTimes={1:0,2:0};this.startedAt={1:0,2:0};this.isPlaying={1:false,2:false};this.dk={};this._build();}
+  _build(){const c=this.ctx;this.master=c.createGain();this.master.connect(c.destination);
+    [1,2].forEach(d=>{const xf=c.createGain(),cg=c.createGain(),lo=c.createBiquadFilter(),mid=c.createBiquadFilter(),hi=c.createBiquadFilter(),cfx=c.createBiquadFilter(),an=c.createAnalyser();
+      an.fftSize=2048;lo.type='lowshelf';lo.frequency.value=320;mid.type='peaking';mid.frequency.value=1000;mid.Q.value=1.4;hi.type='highshelf';hi.frequency.value=3200;cfx.type='lowpass';cfx.frequency.value=20000;
+      cg.connect(lo);lo.connect(mid);mid.connect(hi);hi.connect(cfx);cfx.connect(an);an.connect(xf);xf.connect(this.master);
+      this.dk[d]={src:null,cg,lo,mid,hi,cfx,an,xf,bpm:120};});
+    this.setCrossfader(0);}
+  async loadFile(deck,file){const ab=await file.arrayBuffer();const buf=await this.ctx.decodeAudioData(ab);this.bufs[deck]=buf;
+    this.dk[deck].bpm=this._detectBPM(buf);return{duration:buf.duration,bpm:this.dk[deck].bpm};}
+  loadBuffer(deck,buf){this.bufs[deck]=buf;this.dk[deck].bpm=this._detectBPM(buf);}
+  play(deck,offset){if(this.isPlaying[deck])this.stop(deck);const d=this.dk[deck],buf=this.bufs[deck];if(!buf)return;
+    const src=this.ctx.createBufferSource();src.buffer=buf;src.playbackRate.value=1;src.connect(d.cg);src.start(0,offset||0);
+    d.src=src;this.startTimes[deck]=offset||0;this.startedAt[deck]=this.ctx.currentTime;this.isPlaying[deck]=true;
+    src.onended=()=>{this.isPlaying[deck]=false;};}
+  stop(deck){try{this.dk[deck].src?.stop();}catch(e){}this.isPlaying[deck]=false;}
+  now(deck){if(!this.isPlaying[deck])return this.startTimes[deck];return this.startTimes[deck]+(this.ctx.currentTime-this.startedAt[deck])*(this.dk[deck].src?.playbackRate.value||1);}
+  dur(deck){return this.bufs[deck]?.duration||0;}
+  seek(deck,t){const was=this.isPlaying[deck];if(was)this.stop(deck);this.startTimes[deck]=Math.max(0,Math.min(t,this.dur(deck)));if(was)this.play(deck,this.startTimes[deck]);}
+  setCrossfader(v){const a=v*Math.PI/2;this.dk[1].xf.gain.value=Math.cos(a);this.dk[2].xf.gain.value=Math.sin(a);}
+  setGain(deck,v){this.dk[deck].cg.gain.value=v;}
+  setEQ(deck,band,v){this.dk[deck][band].gain.value=v;}
+  setCFX(deck,v){const cfx=this.dk[deck].cfx;if(Math.abs(v)<.05){cfx.frequency.value=20000;return;}
+    if(v<0){cfx.type='lowpass';cfx.frequency.value=200+1800*(1+v);}else{cfx.type='highpass';cfx.frequency.value=200+1800*v;}}
+  syncBPM(slave,master){const mb=this.dk[master].bpm,sb=this.dk[slave].bpm;if(sb>0&&this.dk[slave].src)this.dk[slave].src.playbackRate.value=mb/sb;this.dk[slave].bpm=mb;}
+  getFreqData(deck){const d=new Uint8Array(this.dk[deck].an.frequencyBinCount);this.dk[deck].an.getByteFrequencyData(d);return d;}
+  _detectBPM(buf){const data=buf.getChannelData(0),sr=buf.sampleRate,hop=512,en=[];
+    for(let i=0;i<data.length-hop;i+=hop){let e=0;for(let j=0;j<hop;j++)e+=data[i+j]**2;en.push(Math.sqrt(e/hop));}
+    const mnL=Math.floor(sr*60/200/hop),mxL=Math.floor(sr*60/60/hop);let best=mnL,bc=0;
+    for(let lag=mnL;lag<Math.min(mxL,en.length);lag++){let c=0;for(let i=0;i<en.length-lag;i++)c+=en[i]*en[i+lag];if(c>bc){bc=c;best=lag;}}
+    return Math.round(sr*60/hop/best);}
+}
+let dualAudio=null;
+let autoTransitioning=false;
+
+// Init dual audio after main AudioContext exists
+function initDualAudio(){
+  if(!ctx)return;
+  dualAudio=new DualDeckAudio(ctx);
+  // Share main buffer with deck 1
+  if(audioBuf){dualAudio.loadBuffer(1,audioBuf);dualAudio.loadBuffer(2,audioBuf);}
+}
+
+// Auto-transition: check every 100ms
+setInterval(()=>{
+  if(!dualAudio||!dualAudio.isPlaying[1]||autoTransitioning)return;
+  const timeLeft=dualAudio.dur(1)-dualAudio.now(1);
+  if(timeLeft<8&&timeLeft>0&&dualAudio.bufs[2]&&!dualAudio.isPlaying[2]){
+    autoTransitioning=true;
+    // Start deck 2 from beginning
+    dualAudio.play(2,0);
+    const t0=dualAudio.ctx.currentTime;
+    const tick=()=>{const el=dualAudio.ctx.currentTime-t0,p=Math.min(1,el/8);
+      dualAudio.setCrossfader(p);
+      const cf=$('ddjCF');if(cf)cf.value=p;
+      if(p<1)requestAnimationFrame(tick);
+      else{autoTransitioning=false;showToast('Auto-transition complete','info');}};
+    requestAnimationFrame(tick);
+    showToast('Auto-transition started (8s)','info');
+  }
+},100);
 
 // DDJ UI WIRING
 function buildDDJUI(){
