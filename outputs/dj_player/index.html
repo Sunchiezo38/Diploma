@@ -3810,7 +3810,7 @@ function detectChords(){
   $('chordProg').innerHTML=CHORDS_MAJOR.map((ch,i)=>{
     const noteIdx=(rootIdx+[0,2,4,5,7,9,11][i])%12;
     const active=res.chroma[noteIdx]>.4;
-    return`<div class="chord${active?' active'}">${ch} (${PIANO_NOTES[noteIdx]})</div>`;
+    return`<div class="chord${active?' active':''}">${ch} (${PIANO_NOTES[noteIdx]})</div>`;
   }).join('');
   $('theoryInfo').innerHTML=`<h4>Key: ${root} ${res.chroma[(rootIdx+3)%12]>res.chroma[(rootIdx+4)%12]?'minor':'Major'}</h4>
     <p style="font-size:.6rem;color:var(--t3)">Dominant notes: ${topNotes.join(', ')} | Root: ${root}</p>`;
