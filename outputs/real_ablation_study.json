@@ -1,0 +1,82 @@
+{
+  "corpus": "selfmade_v2 (60 tracks)",
+  "n_seeds": 100,
+  "n_tracks": 8,
+  "baseline_quality_mean": 0.7733420263937518,
+  "baseline_quality_std": 0.03949696314535373,
+  "baseline_ndcg_mean": 0.9779666258772187,
+  "bootstrap_ci_95": [
+    0.7654497043852154,
+    0.7809845904369855
+  ],
+  "random_quality_mean": 0.42970163412801526,
+  "improvement_vs_random": 0.34364039226573656,
+  "components": [
+    {
+      "component": "boundary",
+      "delta_quality": -0.03784571758641464,
+      "ci_lo": 0.0318815040297359,
+      "ci_hi": 0.043828942714561406,
+      "t_stat": 12.42026662365778,
+      "p_value": 6.532832195696319e-22,
+      "cohens_d": 1.2482837591205174,
+      "significance": "***",
+      "importance": "CRITICAL"
+    },
+    {
+      "component": "timbre",
+      "delta_quality": 0.017615069615005585,
+      "ci_lo": -0.023438331442416364,
+      "ci_hi": -0.011760070065545046,
+      "t_stat": -5.935765324441668,
+      "p_value": 4.334945383938887e-08,
+      "cohens_d": -0.5965668593364404,
+      "significance": "***",
+      "importance": "NEGLIGIBLE"
+    },
+    {
+      "component": "key",
+      "delta_quality": 0.083814090539725,
+      "ci_lo": -0.09031290687643323,
+      "ci_hi": -0.07729497338530873,
+      "t_stat": -24.6752102803565,
+      "p_value": 4.430053310611694e-44,
+      "cohens_d": -2.4799519357852535,
+      "significance": "***",
+      "importance": "NEGLIGIBLE"
+    },
+    {
+      "component": "chroma",
+      "delta_quality": 0.08894418543853233,
+      "ci_lo": -0.09518850994593302,
+      "ci_hi": -0.08278206321732845,
+      "t_stat": -28.005246204651513,
+      "p_value": 7.586354060774345e-49,
+      "cohens_d": -2.814633137225041,
+      "significance": "***",
+      "importance": "NEGLIGIBLE"
+    },
+    {
+      "component": "bpm",
+      "delta_quality": 0.09607521861361468,
+      "ci_lo": -0.10441804675003086,
+      "ci_hi": -0.08852838745859988,
+      "t_stat": -23.398137104910063,
+      "p_value": 3.981522673631234e-42,
+      "cohens_d": -2.3516012539494953,
+      "significance": "***",
+      "importance": "NEGLIGIBLE"
+    },
+    {
+      "component": "energy",
+      "delta_quality": 0.09874759093961394,
+      "ci_lo": -0.10541631089717021,
+      "ci_hi": -0.09214289304456144,
+      "t_stat": -28.6381451353808,
+      "p_value": 1.0561512186133853e-49,
+      "cohens_d": -2.8782418736045896,
+      "significance": "***",
+      "importance": "NEGLIGIBLE"
+    }
+  ]
+}
