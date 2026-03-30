@@ -1415,6 +1415,7 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
           <div class="ddj-panel">
             <div class="ddj-deck" id="ddjDeckA">
               <h5>DECK A</h5>
+              <canvas id="ddjJogA" style="width:80px;height:80px;display:block;margin:0 auto 4px"></canvas>
               <div style="font-size:.7rem;color:var(--green);font-weight:700" id="ddjBpmA">--- BPM</div>
               <div class="ddj-transport">
                 <button class="ddj-tbtn cue" id="ddjCueA">CUE</button>
@@ -1440,6 +1441,7 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
             </div>
             <div class="ddj-deck" id="ddjDeckB">
               <h5>DECK B</h5>
+              <canvas id="ddjJogB" style="width:80px;height:80px;display:block;margin:0 auto 4px"></canvas>
               <div style="font-size:.7rem;color:var(--pink);font-weight:700" id="ddjBpmB">--- BPM</div>
               <div class="ddj-transport">
                 <button class="ddj-tbtn cue" id="ddjCueB">CUE</button>
@@ -2193,9 +2195,11 @@ function animate(){
     soundCrystal.update(be2,.2);soundCrystal.draw($('crystalCanvas'));
     soundCity.draw($('cityCanvas'),trackAtTime(dkNow(A)));
     gameTheory.draw($('gameCanvas'));
-    // DDJ
+    // DDJ + virtual controller
     ddj.tick();autoDJParty.draw($('autoDJCanvas'));
     $('ddjBpmA').textContent=ddj.decks[1].bpm+' BPM';$('ddjBpmB').textContent=ddj.decks[2].bpm+' BPM';
+    ddjCtrl.drawJog('ddjJogA',1,A?.playing,ddj.decks[1].bpm);ddjCtrl.drawJog('ddjJogB',2,B?.playing,ddj.decks[2].bpm);
+    ddjCtrl.drawCFXKnob('ddjCfxKnobA',ddjCtrl.cfxVal[1],1);ddjCtrl.drawCFXKnob('ddjCfxKnobB',ddjCtrl.cfxVal[2],2);
   }
   if(tick%60<2){checkGenreToast();renderCulture();updateSemanticColors();drawPalace();showLetter(trackAtTime(dkNow(A)));
     // Slow data collection + translator
@@ -4624,8 +4628,96 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.
   if(e.key==='T'&&e.shiftKey){autoDJParty.active?autoDJParty.stop():autoDJParty.start();}
 });
 
-// DDJ tick in animation
-// (hook into existing loop)
+// ══════════════════════════════════════════════════════════════════════
+// DDJ: VIRTUAL CONTROLLER (jog wheels, CFX knobs, animations)
+// ══════════════════════════════════════════════════════════════════════
+class VirtualDJController{
+  constructor(){this.jogAngle={1:0,2:0};this.cfxVal={1:0,2:0};}
+  drawJog(canvasId,dk,playing,bpm){const c=$(canvasId);if(!c||!c.offsetWidth)return;c.width=c.offsetWidth;c.height=c.offsetHeight;
+    const x=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H/2,r=Math.min(W,H)/2-3;
+    if(playing)this.jogAngle[dk]+=(bpm||120)/120*2;
+    x.clearRect(0,0,W,H);x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.strokeStyle=dk===1?'#48dbfb44':'#ff6b6b44';x.lineWidth=4;x.stroke();
+    const g=x.createRadialGradient(cx,cy,0,cx,cy,r-6);g.addColorStop(0,'#2a2a2a');g.addColorStop(1,'#1a1a1a');
+    x.beginPath();x.arc(cx,cy,r-6,0,Math.PI*2);x.fillStyle=g;x.fill();
+    const a=this.jogAngle[dk]*Math.PI/180;for(let i=0;i<8;i++){const ia=a+i/8*Math.PI*2;
+      x.strokeStyle=i===0?(dk===1?'#48dbfb':'#ff6b6b'):'#444';x.lineWidth=i===0?2:1;
+      x.beginPath();x.moveTo(cx+Math.cos(ia)*(r-16),cy+Math.sin(ia)*(r-16));x.lineTo(cx+Math.cos(ia)*(r-8),cy+Math.sin(ia)*(r-8));x.stroke();}
+    x.beginPath();x.arc(cx,cy,14,0,Math.PI*2);x.fillStyle='#333';x.fill();
+    if(playing){x.fillStyle=dk===1?'#48dbfb':'#ff6b6b';x.font='10px monospace';x.textAlign='center';x.fillText('\u25b6',cx,cy+3);x.textAlign='left';}}
+  drawCFXKnob(canvasId,val,dk){const c=$(canvasId);if(!c)return;c.width=44;c.height=44;
+    const x=c.getContext('2d'),cx=22,cy=22,r=18;x.clearRect(0,0,44,44);
+    x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.strokeStyle='#333';x.lineWidth=2;x.stroke();
+    const sa=Math.PI*.75,ea=sa+(val+1)/2*Math.PI*1.5,col=val<-.05?'#48dbfb':val>.05?'#ff9f43':'#555';
+    x.beginPath();x.arc(cx,cy,r,sa,ea);x.strokeStyle=col;x.lineWidth=2;x.stroke();
+    x.beginPath();x.arc(cx,cy,r-6,0,Math.PI*2);x.fillStyle='#222';x.fill();
+    const ka=sa+(val+1)/2*Math.PI*1.5;x.strokeStyle=col;x.lineWidth=1.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(ka)*12,cy+Math.sin(ka)*12);x.stroke();
+    x.fillStyle='rgba(255,255,255,.3)';x.font='6px monospace';x.textAlign='center';x.fillText(val>.05?'HPF':val<-.05?'LPF':'OFF',cx,cy+3);x.textAlign='left';}
+  flashButton(id,color){const b=$(id);if(!b)return;const orig=b.style.background;b.style.background=(color||'#1db954')+'88';b.style.boxShadow=`0 0 10px ${color||'#1db954'}`;
+    setTimeout(()=>{b.style.background=orig;b.style.boxShadow='';},250);}
+  animateCrossfader(target,dur){const el=$('ddjCF');if(!el)return;const start=+el.value,d=target-start,t0=Date.now();
+    const tick=()=>{const t=Math.min(1,(Date.now()-t0)/dur);el.value=start+d*(t<.5?2*t*t:-1+(4-2*t)*t);ddj.setCrossfader(+el.value);if(t<1)requestAnimationFrame(tick);};tick();}
+  animateCFX(dk,target,dur){const t0=Date.now(),start=this.cfxVal[dk];
+    const tick=()=>{const t=Math.min(1,(Date.now()-t0)/dur);this.cfxVal[dk]=start+(target-start)*t;ddj.setChannelFX(dk,this.cfxVal[dk]);
+      this.drawCFXKnob(dk===1?'ddjCfxKnobA':'ddjCfxKnobB',this.cfxVal[dk],dk);if(t<1)requestAnimationFrame(tick);};tick();}
+  setAIThought(text){const el=$('ddjAIThought');if(el)el.textContent=text;}
+  logAction(text,color){const el=$('ddjLog');if(!el)return;const d=document.createElement('div');d.style.color=color||'#1db954';
+    d.textContent='['+new Date().toLocaleTimeString('ru')+'] '+text;el.appendChild(d);while(el.children.length>8)el.removeChild(el.firstChild);el.scrollTop=el.scrollHeight;}
+}
+const ddjCtrl=new VirtualDJController();
+
+// ══════════════════════════════════════════════════════════════════════
+// DDJ: AI DJ BRAIN (autonomous decisions with explanations)
+// ══════════════════════════════════════════════════════════════════════
+class AIDJBrain{
+  constructor(){this.active=false;this.mode=null;this.phase='idle';this.ticker=null;this.thoughts=[];this.currentTrackIdx=0;this.prevEnergy=.5;this.lastBuild=0;}
+  think(msg,color){ddjCtrl.setAIThought(msg);ddjCtrl.logAction(msg,color||'#1db954');this.thoughts.push({msg,t:Date.now()});}
+  doSync(dk,target){this.think(`Sync Deck ${dk}\u2192${target}`);ddj.syncDeck(dk,target);ddjCtrl.flashButton(dk===1?'ddjSyncA':'ddjSyncB');}
+  doCrossfade(from,to,dur){this.think(`Crossfade ${from}\u2192${to} (${(dur/1000).toFixed(0)}s)`);ddjCtrl.animateCrossfader(to===1?0:1,dur);}
+  doEQKill(dk,band){this.think(`EQ Kill: Deck ${dk} ${band} \u2192 -12dB`,'#ff9f43');ddj.setEQ(dk,band,-12);}
+  doEQRestore(dk,band){ddj.setEQ(dk,band,0);}
+  doCFXSweep(dk,dir,dur){this.think(`CFX Sweep Deck ${dk}: ${dir.toUpperCase()}`,'#48dbfb');ddjCtrl.animateCFX(dk,dir==='lpf'?-.9:.9,dur);setTimeout(()=>ddjCtrl.animateCFX(dk,0,400),dur);}
+  doLoop(dk,beats){this.think(`Loop Deck ${dk}: ${beats} beats`,'#a29bfe');ddj.startBeatLoop(dk,beats);}
+  doBackspin(dk){this.think('Backspin!','#ff006e');ddj.jogScratch(dk,-6);setTimeout(()=>ddj.jogScratch(dk,0),300);}
+  doBuildUp(dk,beats){this.think(`BUILD UP ${beats} beats`,'#ffd700');const bs=60/(ddj.decks[dk].bpm||120);ddjCtrl.animateCFX(dk,-.9,beats*bs*1000);
+    setTimeout(()=>{ddjCtrl.animateCFX(dk,0,150);this.think('DROP!','#ff4757');},beats*bs*1000);this.lastBuild=Date.now();}
+  start(modeName){this.mode=PARTY_MODES[modeName]||PARTY_MODES.party;this.active=true;this.phase='playing';this.currentTrackIdx=0;
+    this.think(`AI DJ: ${this.mode.name}. Let's go.`);this._loop();}
+  stop(){this.active=false;if(this.ticker)clearTimeout(this.ticker);this.think('AI DJ stopped.','#888');}
+  _loop(){if(!this.active)return;const dk1=ddj.decks[1],bs=60/(dk1.bpm||120),timeLeft=dk1.duration-dk1.currentTime,m=this.mode;
+    let be3=0;if(A?.an){const dd=new Uint8Array(32);A.an.getByteFrequencyData(dd);be3=(dd[0]+dd[1]+dd[2]+dd[3])/4/255;}
+    if(this.phase==='playing'){
+      // Build up detection (Skrillex/Forest)
+      if((m===PARTY_MODES.skrillex||m===PARTY_MODES.forest)&&ddj.getPhraseCountdown(1)<=2&&Date.now()-this.lastBuild>25000){this.doBuildUp(1,8);this.phase='buildup';}
+      // Transition prep
+      if(timeLeft<m.transBeats*bs&&transEngine.phase==='idle'){this.phase='transition';
+        this.think(`Preparing transition: ${m.mode}`);
+        if(m.cfxSweep)setTimeout(()=>this.doCFXSweep(1,'lpf',m.transBeats*bs*500),bs*1000);
+        if(m.eqKillLow)setTimeout(()=>this.doEQKill(1,'low'),bs*2000);
+        if(m.backspin&&timeLeft<4*bs)this.doBackspin(1);
+        this.doSync(2,1);setTimeout(()=>{transEngine.start(1,2,m.mode);this.think('Transition GO!');},bs*3000);
+        setTimeout(()=>{this.doEQRestore(1,'low');this.phase='playing';this.think('Transition complete. Next track playing.');},m.transBeats*bs*1000+3000);}}
+    if(this.phase==='buildup')setTimeout(()=>{this.phase='playing';},8*bs*1000);
+    this.ticker=setTimeout(()=>this._loop(),150);}
+}
+const aiBrain=new AIDJBrain();
+
+// Add CFX knob canvases + AI thought to DDJ panel
+(function(){
+  const mixer=$('ddjDeckA')?.parentElement?.querySelector('.ddj-mixer');
+  if(!mixer)return;
+  // Insert CFX knob canvases before crossfader label
+  const cfxDiv=document.createElement('div');cfxDiv.style.cssText='display:flex;gap:8px;justify-content:center;align-items:center;margin:4px 0';
+  cfxDiv.innerHTML='<canvas id="ddjCfxKnobA" width="44" height="44" style="cursor:pointer"></canvas><span style="font-size:.45rem;color:var(--t4)">CFX</span><canvas id="ddjCfxKnobB" width="44" height="44" style="cursor:pointer"></canvas>';
+  const cfLabel=mixer.querySelector('label');if(cfLabel)mixer.insertBefore(cfxDiv,cfLabel);
+  // AI thought bubble
+  const thought=document.createElement('div');thought.id='ddjAIThought';thought.style.cssText='background:rgba(29,185,84,.05);border:1px solid rgba(29,185,84,.2);border-radius:6px;padding:4px 6px;font:7px monospace;color:rgba(255,255,255,.5);min-height:30px;margin-top:4px;line-height:1.3';
+  thought.textContent='AI DJ ready...';
+  const logEl=$('ddjLog');if(logEl)logEl.parentElement.insertBefore(thought,logEl);
+  // Wire AI brain to party start/stop
+  const origStart=$('partyStart'),origStop=$('partyStop');
+  if(origStart)origStart.onclick=()=>{const mode=document.querySelector('.party-btn.on')?.textContent?.toLowerCase()||'party';aiBrain.start(mode);autoDJParty.start();};
+  if(origStop)origStop.onclick=()=>{aiBrain.stop();autoDJParty.stop();};
+})();
 
 // ══════════════════════════════════════════════════════════════════════
 // LEGEND: SOUND CITY
