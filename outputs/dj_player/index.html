@@ -1415,6 +1415,8 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
           <div class="ddj-panel">
             <div class="ddj-deck" id="ddjDeckA">
               <h5>DECK A</h5>
+              <div id="deckDropA" style="border:1px dashed rgba(29,185,84,.3);border-radius:var(--r);padding:6px;text-align:center;font-size:.5rem;color:var(--t4);margin-bottom:4px;cursor:pointer;transition:.2s">Drop WAV here for Deck A<input type="file" id="deckFileA" accept=".wav,.mp3,.flac,.ogg" style="display:none"></div>
+              <canvas id="ddjWaveA" style="width:100%;height:24px;display:block;border-radius:4px;background:var(--s1);margin-bottom:3px;cursor:pointer"></canvas>
               <canvas id="ddjJogA" style="width:80px;height:80px;display:block;margin:0 auto 4px"></canvas>
               <div style="font-size:.7rem;color:var(--green);font-weight:700" id="ddjBpmA">--- BPM</div>
               <div class="ddj-transport">
@@ -1441,6 +1443,8 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
             </div>
             <div class="ddj-deck" id="ddjDeckB">
               <h5>DECK B</h5>
+              <div id="deckDropB" style="border:1px dashed rgba(233,30,99,.3);border-radius:var(--r);padding:6px;text-align:center;font-size:.5rem;color:var(--t4);margin-bottom:4px;cursor:pointer;transition:.2s">Drop WAV here for Deck B<input type="file" id="deckFileB" accept=".wav,.mp3,.flac,.ogg" style="display:none"></div>
+              <canvas id="ddjWaveB" style="width:100%;height:24px;display:block;border-radius:4px;background:var(--s1);margin-bottom:3px;cursor:pointer"></canvas>
               <canvas id="ddjJogB" style="width:80px;height:80px;display:block;margin:0 auto 4px"></canvas>
               <div style="font-size:.7rem;color:var(--pink);font-weight:700" id="ddjBpmB">--- BPM</div>
               <div class="ddj-transport">
@@ -1461,6 +1465,7 @@ input[type=range]{-webkit-appearance:auto;appearance:auto}
               <option>phrase_aware</option><option>beat_sync_crossfade</option><option>filter_transition</option><option>simple_crossfade</option>
             </select>
             <button class="booth-btn" id="ddjGo">GO!</button>
+            <button class="booth-btn" id="ddjAutoMix" style="color:var(--orange)">AUTO MIX</button>
           </div>
           <h3 style="margin-top:6px">Party Mode</h3>
           <div class="party-row" id="partyRow"></div>
@@ -2198,8 +2203,10 @@ function animate(){
     // DDJ + virtual controller
     ddj.tick();autoDJParty.draw($('autoDJCanvas'));
     $('ddjBpmA').textContent=ddj.decks[1].bpm+' BPM';$('ddjBpmB').textContent=ddj.decks[2].bpm+' BPM';
-    ddjCtrl.drawJog('ddjJogA',1,A?.playing,ddj.decks[1].bpm);ddjCtrl.drawJog('ddjJogB',2,B?.playing,ddj.decks[2].bpm);
+    ddjCtrl.drawJog('ddjJogA',1,A?.playing||dualAudio?.isPlaying[1],ddj.decks[1].bpm);ddjCtrl.drawJog('ddjJogB',2,B?.playing||dualAudio?.isPlaying[2],ddj.decks[2].bpm);
     ddjCtrl.drawCFXKnob('ddjCfxKnobA',ddjCtrl.cfxVal[1],1);ddjCtrl.drawCFXKnob('ddjCfxKnobB',ddjCtrl.cfxVal[2],2);
+    drawDeckWave('ddjWaveA',1,'#1db954');drawDeckWave('ddjWaveB',2,'#e91e63');
+    updateAIThoughts();
   }
   if(tick%60<2){checkGenreToast();renderCulture();updateSemanticColors();drawPalace();showLetter(trackAtTime(dkNow(A)));
     // Slow data collection + translator
@@ -4647,6 +4654,90 @@ setInterval(()=>{
     showToast('Auto-transition started (8s)','info');
   }
 },100);
+
+// ══════════════════════════════════════════════════════════════════════
+// DECK DROP ZONES + WAVEFORMS + AUTO MIX + AI REAL THOUGHTS
+// ══════════════════════════════════════════════════════════════════════
+let deckWaveData={1:null,2:null};
+
+function setupDeckDrop(deck,dropId,fileId){
+  const drop=$(dropId),fi=$(fileId);if(!drop||!fi)return;
+  drop.onclick=()=>fi.click();
+  drop.ondragover=e=>{e.preventDefault();drop.style.borderColor=deck===1?'var(--green)':'var(--pink)';};
+  drop.ondragleave=()=>{drop.style.borderColor=deck===1?'rgba(29,185,84,.3)':'rgba(233,30,99,.3)';};
+  drop.ondrop=e=>{e.preventDefault();drop.style.borderColor='';if(e.dataTransfer.files[0])loadDeckFile(deck,e.dataTransfer.files[0]);};
+  fi.onchange=e=>{if(e.target.files[0])loadDeckFile(deck,e.target.files[0]);};
+}
+
+async function loadDeckFile(deck,file){
+  if(!dualAudio)initDualAudio();if(!dualAudio)return;
+  try{
+    const info=await dualAudio.loadFile(deck,file);
+    const drop=$(deck===1?'deckDropA':'deckDropB');
+    if(drop)drop.textContent=file.name.slice(0,20)+' ('+info.bpm+' BPM)';
+    $(deck===1?'ddjBpmA':'ddjBpmB').textContent=info.bpm+' BPM';
+    // Compute waveform data
+    const ch=dualAudio.bufs[deck].getChannelData(0),N=600,bs=ch.length/N|0;
+    const wd=new Float32Array(N);for(let i=0;i<N;i++){let s=0;const o=i*bs;for(let j=0;j<bs;j++)s+=Math.abs(ch[o+j]);wd[i]=s/bs;}
+    deckWaveData[deck]=wd;
+    showToast(`Deck ${deck}: ${file.name} loaded (${info.bpm} BPM)`,'info');
+    ddjCtrl.setAIThought(`Deck ${deck} loaded: ${file.name}, ${info.bpm} BPM, ${info.duration.toFixed(0)}s`);
+  }catch(e){showToast('Error: '+e.message,'error');}
+}
+
+function drawDeckWave(canvasId,deck,color){
+  const c=$(canvasId);if(!c||!c.offsetWidth)return;c.width=c.offsetWidth;c.height=c.offsetHeight;
+  const x=c.getContext('2d'),W=c.width,H=c.height,wd=deckWaveData[deck];if(!wd||!dualAudio)return;
+  const mx=Math.max(...wd)||1,dur=dualAudio.dur(deck),pos=dualAudio.now(deck)/dur,bw=W/wd.length;
+  for(let i=0;i<wd.length;i++){const v=wd[i]/mx,h=v*H*.85;
+    x.fillStyle=i/wd.length<pos?color:`rgba(255,255,255,${.04+v*.06})`;
+    x.fillRect(i*bw,(H-h)/2,Math.max(bw-.3,.5),h);}
+  // Playhead
+  x.fillStyle=color;x.shadowColor=color;x.shadowBlur=4;x.fillRect(pos*W-1,0,2,H);x.shadowBlur=0;
+}
+
+// AUTO MIX button
+$('ddjAutoMix')?.addEventListener('click',()=>{
+  if(!dualAudio||!dualAudio.bufs[1])return;
+  // If deck 2 has no buffer, copy deck 1
+  if(!dualAudio.bufs[2]&&dualAudio.bufs[1])dualAudio.loadBuffer(2,dualAudio.bufs[1]);
+  if(!dualAudio.isPlaying[1])dualAudio.play(1,0);
+  if(!dualAudio.isPlaying[2]){
+    // Start deck 2 from a random later position
+    const dur2=dualAudio.dur(2);dualAudio.play(2,dur2*.4+Math.random()*dur2*.3);}
+  dualAudio.syncBPM(2,1);
+  // Auto crossfade 8s
+  autoTransitioning=true;
+  const t0=dualAudio.ctx.currentTime;
+  const tick=()=>{const el=dualAudio.ctx.currentTime-t0,p=Math.min(1,el/8);
+    dualAudio.setCrossfader(p);const cf=$('ddjCF');if(cf)cf.value=p;
+    if(p<1)requestAnimationFrame(tick);else{autoTransitioning=false;showToast('AUTO MIX complete','info');}};
+  requestAnimationFrame(tick);
+  showToast('AUTO MIX: 8s crossfade started','info');
+  ddjCtrl.setAIThought('AUTO MIX: crossfading Deck 1 → Deck 2 over 8 seconds. BPM synced.');
+});
+
+// Waveform click-to-seek
+$('ddjWaveA')?.addEventListener('click',e=>{if(!dualAudio||!dualAudio.bufs[1])return;dualAudio.seek(1,e.offsetX/$('ddjWaveA').offsetWidth*dualAudio.dur(1));});
+$('ddjWaveB')?.addEventListener('click',e=>{if(!dualAudio||!dualAudio.bufs[2])return;dualAudio.seek(2,e.offsetX/$('ddjWaveB').offsetWidth*dualAudio.dur(2));});
+
+// AI thoughts from real audio data
+function updateAIThoughts(){
+  if(!dualAudio||!dualAudio.isPlaying[1])return;
+  const t1=dualAudio.now(1),dur1=dualAudio.dur(1),left=dur1-t1;
+  const bpm1=dualAudio.dk[1].bpm,bpm2=dualAudio.dk[2].bpm;
+  const d1=dualAudio.getFreqData(1);let bass1=(d1[0]+d1[1]+d1[2]+d1[3])/4/255;
+  let thought='';
+  if(left<12&&left>8)thought=`Transition window approaching. ${left.toFixed(0)}s left on Deck 1.`;
+  else if(left<=8&&left>0&&!autoTransitioning)thought=`TRANSITION NOW! Only ${left.toFixed(0)}s remaining.`;
+  else if(bass1>.7)thought=`High bass energy (${(bass1*100|0)}%). Peak moment at ${bpm1} BPM.`;
+  else if(bass1<.2)thought=`Low energy zone. Good transition point. BPM: ${bpm1}/${bpm2}.`;
+  else thought=`Playing at ${bpm1} BPM. Energy: ${(bass1*100|0)}%. ${left.toFixed(0)}s remaining.`;
+  ddjCtrl.setAIThought(thought);
+}
+
+setupDeckDrop(1,'deckDropA','deckFileA');
+setupDeckDrop(2,'deckDropB','deckFileB');
 
 // DDJ UI WIRING
 function buildDDJUI(){
