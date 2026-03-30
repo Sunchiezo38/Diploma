@@ -1767,16 +1767,19 @@ function updateDeckUI(d){
 // FILE LOADING
 // ══════════════════════════════════════════════════════════════════════
 const dz=$('dz'),fi=$('fi');
-dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};
-dz.ondragleave=()=>dz.classList.remove('over');
-dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');if(e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0])};
-fi.onchange=e=>{if(e.target.files[0])loadFile(e.target.files[0])};
+if(dz){
+  dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};
+  dz.ondragleave=()=>dz.classList.remove('over');
+  dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');if(e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0])};
+  dz.onclick=e=>{if(e.target.tagName!=='INPUT'&&e.target.tagName!=='LABEL')fi.click()};
+}
+if(fi)fi.onchange=e=>{if(e.target.files[0])loadFile(e.target.files[0])};
 $('reloadBtn').onclick=()=>{$('drop-screen').classList.remove('hidden');$('app').classList.remove('on');};
 
 async function loadFile(f){
   try{
   setLoadingState('Loading...');
-  dz.querySelector('p').textContent=f.name;
+  const pEl=dz.querySelector('p');if(pEl)pEl.textContent=f.name;
   const ab=await f.arrayBuffer();
   setLoadingState('Decoding...');
   initEngine();initReverb();
@@ -6414,6 +6417,7 @@ buildScore2UI();
 // L4: ONBOARDING FLOW
 // ══════════════════════════════════════════════════════════════════════
 let djName=localStorage.getItem('dj_name')||'';
+const GENRES=['phonk','trap','hip-hop','house','techno','dnb','ambient','r&b','chill','pop'];
 function showOnboarding(){
   const ob=$('onboard');ob.style.display='flex';
   ob.innerHTML=`<h1>DJ ROUTE</h1><p>Welcome. What's your DJ name?</p>
@@ -6429,8 +6433,9 @@ function showOnboarding(){
     uiSound('success');showToast('Welcome, '+djName+'!','info');
   };
 }
-if(!localStorage.getItem('dj_onboarded'))showOnboarding();
-const GENRES=['phonk','trap','hip-hop','house','techno','dnb','ambient','r&b','chill','pop'];
+// Onboarding disabled — goes straight to drop zone
+// if(!localStorage.getItem('dj_onboarded'))showOnboarding();
+localStorage.setItem('dj_onboarded','1');
 
 // ══════════════════════════════════════════════════════════════════════
 // L4: GESTURE RECOGNITION
